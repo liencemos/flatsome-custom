@@ -87,7 +87,7 @@ function gl_loop_details() {
 	if ( ! $product instanceof WC_Product ) {
 		return;
 	}
-	echo '<div class="gl-card-price">' . wp_kses_post( gl_price_line( $product ) ) . '</div>';
+	echo '<div class="gl-card-price">' . wp_kses_post( gl_price_line( $product, true ) ) . '</div>';
 	$meta = gl_product_meta_line( $product );
 	if ( $meta ) {
 		echo '<div class="gl-card-meta">' . esc_html( $meta ) . '</div>';

@@ -62,8 +62,15 @@ foreach ( $gl_catalog['designs'] as $gl_design ) {
 		$gl_default_matches += $gl_product->get_default_attributes() == $gl_options ? 1 : 0;
 	}
 	gl_demo_expect( count( $gl_expected ) === count( $gl_seen ) && 1 === $gl_default_matches, 'Incomplete variation matrix or invalid default: ' . $gl_design['slug'] );
+	$gl_card_price = gl_price_line( $gl_product, true );
+	gl_demo_expect(
+		str_contains( $gl_card_price, wc_price( $gl_product->get_variation_price( 'min', true ) ) ) &&
+		( min( $gl_expected ) !== max( $gl_expected ) ) === str_contains( $gl_card_price, 'gl-price__from' ),
+		'Card price does not match the variation minimum: ' . $gl_design['slug']
+	);
 	WP_CLI::log( sprintf( '%s: %d variations', $gl_design['name'], count( $gl_seen ) ) );
 }
+gl_demo_expect( '' === gl_price_line( new WC_Product_Variable(), true ), 'An unpriced variable product must not show a card price.' );
 foreach ( array( 'footer', 'mega-apparel', 'mega-wall-art', 'pdp-story', 'page-404', 'bag-empty' ) as $gl_slug ) {
 	$gl_block = get_page_by_path( $gl_slug, OBJECT, 'blocks' );
 	gl_demo_expect( $gl_block && 'publish' === $gl_block->post_status && str_contains( $gl_block->post_content, '[section' ) && ! str_contains( $gl_block->post_content, '{{' ), 'Invalid UX Block: ' . $gl_slug );

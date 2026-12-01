@@ -90,7 +90,7 @@ function gl_archive_toolbar() {
 	echo '</div></div>';
 }
 
-// Cards show the lowest (default pack) price. WooCommerce sorts "high to low", filters and sizes the price slider by the highest variation price.
+// Match the minimum variation price shown on cards when sorting and filtering by price.
 if ( ! is_admin() ) {
 	add_filter(
 		'posts_clauses',

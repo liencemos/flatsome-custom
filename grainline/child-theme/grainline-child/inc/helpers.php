@@ -74,10 +74,18 @@ function gl_savings_label( $product, $pack_count = 1 ) {
 /**
  * Price line for cards and the product page: price, struck regular price and savings.
  */
-function gl_price_line( $product ) {
+function gl_price_line( $product, $is_card = false ) {
 	$target = $product;
 	$count  = 1;
 	if ( $product->is_type( 'variable' ) ) {
+		$min = $product->get_variation_price( 'min' );
+		$max = $product->get_variation_price( 'max' );
+		if ( $is_card && ( false === $min || '' === $min ) ) {
+			return '';
+		}
+		if ( $min !== $max && ( $is_card || gl_style_count( $product ) > 1 ) ) {
+			return '<span class="gl-price__from">' . esc_html__( 'From', 'grainline' ) . '</span> <span class="gl-price__now">' . wc_price( $product->get_variation_price( 'min', true ) ) . '</span>';
+		}
 		$variation = gl_default_variation( $product );
 		if ( $variation ) {
 			$target = $variation;
@@ -86,10 +94,6 @@ function gl_price_line( $product ) {
 		}
 	}
 	$html = '';
-	// A design sold on several garments has no single price until a product and size are picked.
-	if ( gl_style_count( $product ) > 1 && $product->get_variation_price( 'min' ) !== $product->get_variation_price( 'max' ) ) {
-		return '<span class="gl-price__from">' . esc_html__( 'From', 'grainline' ) . '</span> <span class="gl-price__now">' . wc_price( $product->get_variation_price( 'min', true ) ) . '</span>';
-	}
 	$html .= '<span class="gl-price__now">' . wc_price( wc_get_price_to_display( $target ) ) . '</span>';
 	if ( $target->is_on_sale() ) {
 		$html .= ' <del class="gl-price__was">' . wc_price( wc_get_price_to_display( $target, array( 'price' => $target->get_regular_price() ) ) ) . '</del>';
