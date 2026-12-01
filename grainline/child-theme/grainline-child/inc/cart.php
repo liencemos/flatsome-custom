@@ -93,7 +93,7 @@ function gl_bag_empty() {
 		return;
 	}
 	remove_action( 'woocommerce_cart_is_empty', 'wc_empty_cart_message', 10 );
-	echo '<div class="woocommerce-notices-wrapper wc-empty-cart-message"><div class="gl-bag-empty">' . $content . '</div></div>';
+	echo '<div class="woocommerce-notices-wrapper wc-empty-cart-message gl-bag-empty">' . $content . '</div>';
 }
 add_action( 'woocommerce_cart_is_empty', 'gl_bag_empty', 9 );
 
