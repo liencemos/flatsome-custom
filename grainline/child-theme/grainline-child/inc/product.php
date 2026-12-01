@@ -248,7 +248,9 @@ function gl_product_info_card() {
 		}
 		if ( 'description' === $key && 'woocommerce_product_description_tab' === $tab['callback'] ) {
 			$title = __( 'Details & Care', 'grainline' );
-			$body  = wp_kses_post( wpautop( $product->get_short_description() ) ) . wp_kses_post( $product->get_description() );
+			ob_start();
+			the_content();
+			$body = wp_kses_post( wpautop( $product->get_short_description() ) ) . ob_get_clean();
 		} else {
 			$title = apply_filters( 'woocommerce_product_' . $key . '_tab_title', $tab['title'], $key );
 			ob_start();

@@ -122,6 +122,27 @@ while ( $gl_color_swatches->next_tag( array( 'class_name' => 'ux-swatch--color' 
 	);
 }
 gl_demo_expect( $gl_color_count > 0, 'No Flatsome color radios were rendered.' );
+
+global $post, $product;
+$gl_previous_post = $post;
+$gl_previous_product = $product;
+$product = clone $gl_hoodie;
+$post = clone get_post( $product->get_id() );
+$post->post_content = '[gallery ids="' . (int) $product->get_image_id() . '"]';
+$product->set_description( $post->post_content );
+setup_postdata( $post );
+ob_start();
+gl_product_info_card();
+$gl_product_info = ob_get_clean();
+$post = $gl_previous_post;
+$product = $gl_previous_product;
+wp_reset_postdata();
+gl_demo_expect(
+	1 === preg_match_all( '/class=[\'"]gallery\s/', $gl_product_info ) && ! str_contains( $gl_product_info, '[gallery' ),
+	'Details & Care must render the product description gallery exactly once.'
+);
+WP_CLI::log( 'Details & Care rendered the product description gallery exactly once.' );
+
 foreach ( array( 'footer', 'mega-apparel', 'mega-wall-art', 'pdp-story', 'page-404', 'bag-empty' ) as $gl_slug ) {
 	$gl_block = get_page_by_path( $gl_slug, OBJECT, 'blocks' );
 	gl_demo_expect( $gl_block && 'publish' === $gl_block->post_status && str_contains( $gl_block->post_content, '[section' ) && ! str_contains( $gl_block->post_content, '{{' ), 'Invalid UX Block: ' . $gl_slug );
