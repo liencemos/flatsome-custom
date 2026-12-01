@@ -30,7 +30,11 @@
 .gl-store .gl-action.button:hover, .gl-store .gl-newsletter button:hover { background-color: #FF8F45; color: #201100; }
 .gl-store .single_add_to_cart_button.button { min-height: 50px; border-radius: 5px; font-size: 18px; }
 .gl-store .gl-banner, .gl-editorial img { border-radius: 12px; overflow: hidden; }
-.gl-hero-art .gl-banner .bg { background-position: left center; }
+.gl-hero-art .col-inner { background-color: #FFE7D2; border-radius: 12px; overflow: hidden; text-align: center; }
+.gl-hero-art .gl-hero__image img { aspect-ratio: 16 / 9; border-radius: 0; }
+.gl-hero-art h2 { font-size: clamp(22px, 2.4vw, 30px); line-height: 1.2; margin: 14px 10px 8px; }
+.gl-hero-art .button { margin-inline: 0; }
+.gl-gallery .slider { max-width: 760px; margin-inline: auto; }
 .gl-banner h3 { font-size: 17px; }
 .gl-banner h3 span { display: inline-block; background: #FFF5E9; color: #201100; border-radius: 999px; padding: 7px 16px; }
 .gl-home-section .col, .gl-home-hero .col, .gl-footer .col, .gl-footer-reassurance .col { padding-bottom: 15px; }
@@ -155,7 +159,7 @@
 .gl-newsletter__message.is-error { color: #ff9c8f; }
 
 /* ---------- Welcome offer ---------- */
-.gl-offer-pill { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 90; display: flex; align-items: center; gap: 6px; background: var(--gl-page); border-radius: 24px; padding: 6px 8px 6px 18px; box-shadow: 0 6px 24px rgba(3, 3, 2, .18); }
+.gl-offer-pill { display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 6px; background: var(--gl-page); border-radius: 24px; padding: 2px 8px 2px 14px; }
 .gl-offer-pill[hidden] { display: none; }
 .gl-offer-pill a { font-weight: 800; font-size: 16px; color: var(--gl-ink); }
 .gl-offer-pill button { margin: 0; padding: 0 8px; min-height: 32px; line-height: 32px; font-size: 22px; background: none; border: 0; color: var(--gl-ink); }
@@ -588,13 +592,12 @@
 	.gl-chip h3 { color: var(--gl-ink) !important; font-size: 13px; }
 	.product-small .box-text .ux-swatches { gap: 4px; }
 	.product-small .ux-swatches .ux-swatch { width: 22px; height: 22px; min-width: 22px; margin: 0; }
-	.single-product .gl-offer-pill { bottom: 84px; }
 	.gl-hero__copy > .col-inner { padding: 22px 8px 12px; }
 	.gl-hero__eyebrow { font-size: 20px; margin-bottom: 8px; }
 	.gl-hero__title { font-size: 40px; margin-bottom: 14px; }
 	.gl-statement__title { font-size: 34px; }
 	.gl-rail__title { font-size: 28px; margin-bottom: 12px; }
-	.gl-quick-view { font-size: 14px; }
+	.product-small a.gl-quick-view { min-width: 0; max-width: 100%; margin-inline: 0; padding-inline: 6px; font-size: 13px; }
 	.gl-footer__col { margin-top: 8px; }
 	.gl-impact__text { max-width: none; margin-top: 18px; }
 }
@@ -612,9 +615,9 @@
 .gl-hero__sticker span { font-size: 13px; }
 .gl-hero__sticker em { font-style: normal; font-weight: 800; font-size: 13px; letter-spacing: .06em; }
 .gl-ticker { overflow: hidden; }
-.gl-ticker__track { display: flex; width: max-content; animation: gl-ticker 36s linear infinite; }
-.gl-ticker:hover .gl-ticker__track { animation-play-state: paused; }
-.gl-ticker__group { display: flex; flex-shrink: 0; }
+.gl-ticker__track { display: flex; width: max-content; animation: gl-ticker 52s linear infinite; }
+.gl-ticker:hover .gl-ticker__track, .gl-ticker:focus .gl-ticker__track { animation-play-state: paused; }
+.gl-ticker__group, .gl-ticker__repeat { display: flex; flex: none; }
 .gl-ticker__item { display: flex; align-items: center; padding: 13px 0; font-family: var(--gl-display); font-size: 17px; text-transform: uppercase; color: #fff; white-space: nowrap; }
 .gl-ticker__item::after { content: "\2726"; margin: 0 26px; color: var(--gl-yellow); font-size: 14px; }
 @keyframes gl-ticker { to { transform: translateX(-50%); } }
@@ -636,9 +639,9 @@
 .gl-color-nav__dot { width: 58px; height: 58px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .14); transition: transform .15s ease, box-shadow .15s ease; }
 .gl-color-nav a:hover .gl-color-nav__dot { transform: translateY(-3px); box-shadow: 0 0 0 2px var(--gl-page), 0 0 0 4px var(--gl-ink); }
 @media (prefers-reduced-motion: reduce) {
-	.gl-ticker__track { display: block; animation: none; width: auto; }
-	.gl-ticker__group[aria-hidden] { display: none; }
-	.gl-ticker__group { flex-wrap: wrap; justify-content: center; }
+	.gl-ticker { overflow-x: auto; }
+	.gl-ticker__track { animation: none; }
+	.gl-ticker__group[aria-hidden], .gl-ticker__repeat { display: none; }
 }
 @media (max-width: 849px) {
 	.gl-hero__sticker { left: auto; right: 10px; bottom: 10px; width: 112px; height: 112px; }

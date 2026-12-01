@@ -121,19 +121,18 @@ add_action( 'wp_ajax_gl_newsletter', 'gl_newsletter_submit' );
 add_action( 'wp_ajax_nopriv_gl_newsletter', 'gl_newsletter_submit' );
 
 /**
- * Floating welcome-offer pill that opens a Flatsome lightbox.
+ * Inline welcome offer for the seasonal UX Builder section.
  */
-add_action(
-	'wp_footer',
+add_shortcode(
+	'gl_welcome_offer',
 	function () {
-		if ( ! gl_setting( 'welcome_code' ) || ! is_front_page() ) {
-			return;
+		if ( ! gl_setting( 'welcome_code' ) ) {
+			return '';
 		}
 		$percent = (int) gl_setting( 'welcome_percent' );
-		echo '<div class="gl-offer-pill" hidden><a href="#gl-offer">' . esc_html( sprintf( /* translators: %d: discount percentage. */ __( 'Get %d%% Off', 'grainline' ), $percent ) ) . '</a><button type="button" aria-label="' . esc_attr__( 'Dismiss offer', 'grainline' ) . '">×</button></div>';
+		$pill = '<div class="gl-offer-pill" hidden><a href="#gl-offer">' . esc_html( sprintf( /* translators: %d: discount percentage. */ __( 'Get %d%% Off', 'grainline' ), $percent ) ) . '</a><button type="button" aria-label="' . esc_attr__( 'Dismiss offer', 'grainline' ) . '">×</button></div>';
 		$body  = '<div class="gl-offer"><p class="gl-offer__eyebrow">' . esc_html__( 'New here?', 'grainline' ) . '</p><h3>' . esc_html( sprintf( /* translators: %d: discount percentage. */ __( 'Get %d%% Off', 'grainline' ), $percent ) ) . '</h3><p>' . esc_html__( 'Join the list for your welcome code and news about the studio.', 'grainline' ) . '</p>';
 		$body .= gl_newsletter_form( array( 'button' => sprintf( /* translators: %d: discount percentage. */ __( 'Get My %d%% Off', 'grainline' ), $percent ) ) ) . '</div>';
-		echo do_shortcode( '[lightbox id="gl-offer" width="460px" padding="36px"]' . $body . '[/lightbox]' );
-	},
-	6
+		return $pill . do_shortcode( '[lightbox id="gl-offer" width="460px" padding="36px"]' . $body . '[/lightbox]' );
+	}
 );

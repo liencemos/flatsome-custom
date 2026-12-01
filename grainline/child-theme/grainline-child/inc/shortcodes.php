@@ -34,7 +34,7 @@ add_shortcode(
 	}
 );
 
-// Scrolling strip: [gl_ticker text="First phrase|Second phrase"]. The second copy only fills the loop.
+// Scrolling strip: [gl_ticker text="First phrase|Second phrase"].
 add_shortcode(
 	'gl_ticker',
 	function ( $atts ) {
@@ -47,7 +47,8 @@ add_shortcode(
 		foreach ( $items as $item ) {
 			$group .= '<span class="gl-ticker__item">' . esc_html( $item ) . '</span>';
 		}
-		return '<div class="gl-ticker__track"><div class="gl-ticker__group">' . $group . '</div><div class="gl-ticker__group" aria-hidden="true">' . $group . '</div></div>';
+		$repeat = '<span class="gl-ticker__repeat" aria-hidden="true">' . str_repeat( $group, 2 ) . '</span>';
+		return '<div class="gl-ticker" tabindex="0" role="region" aria-label="' . esc_attr__( 'Store highlights', 'grainline' ) . '"><div class="gl-ticker__track"><div class="gl-ticker__group">' . $group . $repeat . '</div><div class="gl-ticker__group" aria-hidden="true">' . $group . $repeat . '</div></div></div>';
 	}
 );
 

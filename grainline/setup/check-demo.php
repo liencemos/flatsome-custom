@@ -15,6 +15,7 @@ gl_demo_expect( 'USD' === get_option( 'woocommerce_currency' ) && 'US:NY' === ge
 gl_demo_expect( '/%postname%/' === get_option( 'permalink_structure' ), 'Permalink mismatch.' );
 gl_demo_expect( get_theme_mod( 'smof_init' ) && get_theme_mod( 'swatches' ) && ! get_theme_mod( 'disable_quick_view' ), 'Flatsome commerce options were not applied.' );
 gl_demo_expect( get_theme_mod( 'cart_auto_refresh' ) && get_theme_mod( 'cart_sticky_sidebar' ), 'Cart options were not applied.' );
+gl_demo_expect( 2 === (int) get_theme_mod( 'category_row_count_mobile' ) && 2 === (int) get_theme_mod( 'related_products_pr_row_mobile' ), 'Mobile product grids must have two columns.' );
 
 $gl_catalog = json_decode( (string) file_get_contents( __DIR__ . '/catalog.json' ), true );
 gl_demo_expect( ! empty( $gl_catalog['designs'] ), 'Missing or invalid demo catalog.' );

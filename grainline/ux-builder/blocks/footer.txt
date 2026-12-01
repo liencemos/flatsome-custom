@@ -14,7 +14,7 @@
 [section class="gl-strip" padding="0px"]
 [row style="small" v_align="middle"]
 [col span="12" span__sm="12"]
-[gl_ticker text="Original studio graphics|Printed to order|Free US shipping at $75|Find your everyday favorites|Original studio graphics|Printed to order"]
+[gl_ticker text="Original studio graphics|Printed to order|Free US shipping at $75|Find your everyday favorites"]
 [/col]
 [/row]
 [/section]

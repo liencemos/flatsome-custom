@@ -98,6 +98,32 @@ def composition(name, label, color, index, size=(1080,640)):
     save(img, name)
 
 
+def studio_art(name, background, index):
+    width, height = 960, 540
+    img = Image.new("RGB", (width, height), background)
+    d = ImageDraw.Draw(img)
+    a, b, c = PALETTES[index % len(PALETTES)]
+    if index == 0:
+        artwork(d, 245, 44, 470, 452, 0)
+    elif index == 1:
+        artwork(d, 245, 44, 470, 452, 1)
+    elif index == 2:
+        for x, y, color in [(315, 245, a), (502, 304, b), (653, 191, c)]:
+            d.regular_polygon((x, y, 153), 6, rotation=x % 90, fill=color, outline="#201100", width=3)
+    elif index == 3:
+        for n in range(8):
+            points = [(x, 145 + n * 31 + int(math.sin(x / 70 + n * .24) * 60)) for x in range(105, 856, 5)]
+            d.line(points, fill=(a, c, "#201100")[n % 3], width=13)
+    elif index == 4:
+        for y in range(92, 500, 85):
+            for x in range(150 + (y % 2) * 42, 850, 85):
+                d.ellipse((x - 25, y - 25, x + 25, y + 25), fill=(a, b, c)[(x + y) % 3])
+    else:
+        for offset in range(0, 270, 45):
+            d.arc((225 + offset, 48, 695 + offset, 493), 80, 265, fill=(a, b, c)[offset // 45 % 3], width=20)
+    save(img, name)
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     variants = {}
@@ -127,12 +153,19 @@ def main():
                 composition("sub-" + child, "THE|COLLECTION", BACKGROUNDS[i], i, (640,680))
 
     for name, label, color, index in [
-        ("hero-trails", "TAKE THE|LONG WAY", "#FBB56F", 0),
-        ("hero-objects", "GOOD|THINGS", "#EF9C78", 1),
-        ("editorial", "THE OPEN|ROAD", "#C3ACCA", 2),
         ("studio-story", "DRAWN|FROM LIFE", "#EAC986", 3),
     ]:
         composition(name, label, color, index)
+
+    for name, color, index in [
+        ("hero-trail-art", "#FBB56F", 0),
+        ("hero-object-art", "#EF9C78", 1),
+        ("studio-cutouts", "#DBC1D7", 2),
+        ("studio-ink", "#F2C69C", 3),
+        ("studio-pattern", "#ECD4AD", 4),
+        ("editorial-art", "#C3ACCA", 5),
+    ]:
+        studio_art(name, color, index)
 
     logo = Image.new("RGBA", (640,148))
     draw = ImageDraw.Draw(logo)
