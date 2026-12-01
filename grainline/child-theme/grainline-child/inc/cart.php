@@ -81,15 +81,21 @@ function gl_bag_heading() {
 add_action( 'woocommerce_before_cart_table', 'gl_bag_heading', 1 );
 
 /**
- * Editable empty-bag content: UX Block "bag-empty" (Flatsome > UX Blocks), shown under WooCommerce's own message.
+ * Replace WooCommerce's empty-cart message with the editable "bag-empty" UX Block.
  */
 function gl_bag_empty() {
 	$block = get_page_by_path( 'bag-empty', OBJECT, 'blocks' );
-	if ( $block && 'publish' === $block->post_status ) {
-		echo '<div class="gl-bag-empty">' . do_shortcode( '[block id="' . (int) $block->ID . '"]' ) . '</div>';
+	if ( ! $block || 'publish' !== $block->post_status || '' === trim( $block->post_content ) || ! shortcode_exists( 'block' ) ) {
+		return;
 	}
+	$content = do_shortcode( '[block id="' . (int) $block->ID . '"]' );
+	if ( '' === trim( $content ) ) {
+		return;
+	}
+	remove_action( 'woocommerce_cart_is_empty', 'wc_empty_cart_message', 10 );
+	echo '<div class="woocommerce-notices-wrapper wc-empty-cart-message"><div class="gl-bag-empty">' . $content . '</div></div>';
 }
-add_action( 'woocommerce_cart_is_empty', 'gl_bag_empty', 20 );
+add_action( 'woocommerce_cart_is_empty', 'gl_bag_empty', 9 );
 
 // Cross-sells stay where Flatsome prints them, under the items; three fit that column.
 add_filter( 'woocommerce_cross_sells_columns', function () { return 3; } );
