@@ -10,12 +10,31 @@ function gl_demo_expect( $condition, $description ) {
 	}
 }
 
+function gl_demo_check_accordion( $content, $panels, $open = 0 ) {
+	$markup = new WP_HTML_Tag_Processor( do_shortcode( $content ) );
+	$name = null;
+	$count = 0;
+	$open_count = 0;
+	while ( $markup->next_tag( 'DETAILS' ) ) {
+		$group = $markup->get_attribute( 'name' );
+		$name = $name ?? $group;
+		gl_demo_expect( is_string( $group ) && '' !== $group && $name === $group && true === $markup->get_attribute( 'data-module-accordion' ), 'Accordion panels must share a native group.' );
+		$count++;
+		$open_count += (int) ( true === $markup->get_attribute( 'open' ) );
+		gl_demo_expect( $markup->next_tag() && 'SUMMARY' === $markup->get_tag(), 'Accordion panel is missing its summary.' );
+	}
+	gl_demo_expect( $panels === $count && $open === $open_count, 'Incorrect accordion panel count or initial state.' );
+}
+
 gl_demo_expect( 'grainline-child' === get_stylesheet() && 'flatsome' === get_template(), 'Active theme is not Grainline + Flatsome.' );
 gl_demo_expect( 'USD' === get_option( 'woocommerce_currency' ) && 'US:NY' === get_option( 'woocommerce_default_country' ), 'Store currency or country mismatch.' );
 gl_demo_expect( '/%postname%/' === get_option( 'permalink_structure' ), 'Permalink mismatch.' );
 gl_demo_expect( get_theme_mod( 'smof_init' ) && get_theme_mod( 'swatches' ) && ! get_theme_mod( 'disable_quick_view' ), 'Flatsome commerce options were not applied.' );
 gl_demo_expect( get_theme_mod( 'cart_auto_refresh' ) && get_theme_mod( 'cart_sticky_sidebar' ), 'Cart options were not applied.' );
 gl_demo_expect( 2 === (int) get_theme_mod( 'category_row_count_mobile' ) && 2 === (int) get_theme_mod( 'related_products_pr_row_mobile' ), 'Mobile product grids must have two columns.' );
+gl_demo_expect( shortcode_exists( 'gl_accordion' ) && shortcode_exists( 'gl_accordion_item' ), 'Missing accordion shortcodes.' );
+gl_demo_check_accordion( '[gl_accordion][/gl_accordion]', 0 );
+gl_demo_check_accordion( '[gl_accordion][gl_accordion_item title="One" open="true"]First[/gl_accordion_item][gl_accordion_item title="Two" open="true"]Second[/gl_accordion_item][/gl_accordion]', 2, 1 );
 
 $gl_catalog = json_decode( (string) file_get_contents( __DIR__ . '/catalog.json' ), true );
 gl_demo_expect( ! empty( $gl_catalog['designs'] ), 'Missing or invalid demo catalog.' );
@@ -77,10 +96,17 @@ foreach ( array( 'footer', 'mega-apparel', 'mega-wall-art', 'pdp-story', 'page-4
 	if ( in_array( $gl_slug, array( 'footer', 'page-404' ), true ) ) {
 		gl_demo_expect( (int) get_theme_mod( 'footer' === $gl_slug ? 'footer_block' : '404_block' ) === $gl_block->ID, 'Unassigned UX Block: ' . $gl_slug );
 	}
+	if ( 'footer' === $gl_slug ) {
+		gl_demo_check_accordion( $gl_block->post_content, 5 );
+	}
 }
 foreach ( array( 'home', 'our-story', 'help', 'shipping-returns', 'size-guide', 'contact', 'privacy-policy', 'terms-of-service', 'return-refund-policy', 'dmca', 'ip-claim' ) as $gl_slug ) {
 	$gl_page = get_page_by_path( $gl_slug, OBJECT, 'page' );
 	gl_demo_expect( $gl_page && 'publish' === $gl_page->post_status && str_contains( $gl_page->post_content, '[section' ) && ! str_contains( $gl_page->post_content, '{{' ), 'Invalid UX Builder page: ' . $gl_slug );
+	if ( in_array( $gl_slug, array( 'home', 'help', 'size-guide' ), true ) ) {
+		preg_match( '/\[gl_accordion\b[^\]]*\].*?\[\/gl_accordion\]/s', $gl_page->post_content, $gl_accordion );
+		gl_demo_check_accordion( $gl_accordion[0] ?? '', 'size-guide' === $gl_slug ? 2 : 4, 'size-guide' === $gl_slug ? 1 : 0 );
+	}
 	if ( 'home' === $gl_slug ) {
 		gl_demo_expect( 'page' === get_option( 'show_on_front' ) && (int) get_option( 'page_on_front' ) === $gl_page->ID, 'Home is not the front page.' );
 	}

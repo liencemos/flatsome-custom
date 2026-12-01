@@ -1,17 +1,17 @@
 [section class="gl-footer-reassurance" padding="0px"]
 [row style="small" v_align="middle"]
-[col span="4" span__sm="12"]
+[col span="4" span__sm="4"]
 <div class="gl-panel"><span class="gl-kicker">01</span><h3>Studio originals</h3><p>Artwork made for Grainline.</p></div>
 [/col]
-[col span="4" span__sm="12"]
+[col span="4" span__sm="4"]
 <div class="gl-panel"><span class="gl-kicker">02</span><h3>Printed for you</h3><p>Made to order.</p></div>
 [/col]
-[col span="4" span__sm="12"]
+[col span="4" span__sm="4"]
 <div class="gl-panel"><span class="gl-kicker">03</span><h3>Free US shipping</h3><p>On orders of $75 or more.</p></div>
 [/col]
 [/row]
 [/section]
-[section class="gl-strip" padding="0px"]
+[section class="gl-strip gl-footer-strip" padding="0px"]
 [row style="small" v_align="middle"]
 [col span="12" span__sm="12"]
 [gl_ticker text="Original studio graphics|Printed to order|Free US shipping at $75|Find your everyday favorites"]
@@ -19,33 +19,53 @@
 [/row]
 [/section]
 [section class="gl-footer" padding="0px"]
-[row style="small" v_align="middle"]
-[col span="2" span__sm="6" class="gl-footer-links"]
-<h3>Shop</h3><ul><li><a href="{{url:/product-category/apparel/}}">Apparel</a></li><li><a href="{{url:/product-category/headwear/}}">Headwear</a></li><li><a href="{{url:/product-category/accessories/}}">Accessories</a></li><li><a href="{{url:/product-category/wall-art/}}">Wall Art</a></li><li><a href="{{url:/product-category/home-decor/}}">Home Decor</a></li></ul>
-[/col]
-[col span="2" span__sm="6" class="gl-footer-links"]
-<h3>Explore</h3><ul><li><a href="{{url:/shop/?orderby=date}}">New In</a></li><li><a href="{{url:/our-story/}}">Studio Story</a></li><li><a href="{{url:/shop/}}">All Products</a></li></ul>
-[/col]
-[col span="2" span__sm="6" class="gl-footer-links"]
-<h3>Support</h3><ul><li><a href="{{url:/contact/}}">Contact</a></li><li><a href="{{url:/shipping-returns/}}">Shipping &amp; Returns</a></li><li><a href="{{url:/size-guide/}}">Size Guide</a></li><li><a href="{{url:/help/}}">Help &amp; FAQ</a></li></ul>
-[/col]
-[col span="2" span__sm="6" class="gl-footer-links"]
-<h3>Account</h3><ul><li><a href="{{url:/my-account/}}">My Account</a></li><li><a href="{{url:/cart/}}">Shopping Bag</a></li><li><a href="{{url:/checkout/}}">Checkout</a></li></ul>
-[/col]
-[col span="2" span__sm="6" class="gl-footer-links"]
-<h3>Policies</h3><ul><li>[gl_privacy_link text="Privacy Policy"]</li><li><a href="{{url:/terms-of-service/}}">Terms of Service</a></li><li><a href="{{url:/dmca/}}">DMCA</a></li><li><a href="{{url:/ip-claim/}}">IP Claim</a></li></ul>
-[/col]
-[col span="2" span__sm="12" class="gl-footer-news"]
-<h3>Studio notes</h3><p>New artwork, restocks, and 10% off your first order.</p>
+[row style="small" class="gl-footer-main"]
+[col span="3" span__md="12" span__sm="12" class="gl-footer-news"]
+[ux_text]
+<h3>Studio notes</h3>
+<p>New artwork, restocks, and 10% off your first order.</p>
+[/ux_text]
 [gl_newsletter]
-<p class="gl-footer-social"><a href="https://www.instagram.com/" aria-label="Instagram">Instagram</a> <a href="https://www.pinterest.com/" aria-label="Pinterest">Pinterest</a></p>
+[ux_text]
+<p class="gl-footer-social"><a href="https://www.instagram.com/">Instagram</a> <a href="https://www.pinterest.com/">Pinterest</a></p>
+[/ux_text]
 [/col]
-[/row][row style="small" v_align="middle" class="gl-footer-bottom"]
+[col span="9" span__md="12" span__sm="12" class="gl-footer-links"]
+[gl_accordion name="footer-links" layout="footer"]
+[gl_accordion_item title="Shop"]
+[ux_text]
+<ul><li><a href="{{url:/product-category/apparel/}}">Apparel</a></li><li><a href="{{url:/product-category/headwear/}}">Headwear</a></li><li><a href="{{url:/product-category/accessories/}}">Accessories</a></li><li><a href="{{url:/product-category/wall-art/}}">Wall Art</a></li><li><a href="{{url:/product-category/home-decor/}}">Home Decor</a></li></ul>
+[/ux_text]
+[/gl_accordion_item]
+[gl_accordion_item title="Explore"]
+[ux_text]
+<ul><li><a href="{{url:/shop/?orderby=date}}">New In</a></li><li><a href="{{url:/our-story/}}">Studio Story</a></li><li><a href="{{url:/shop/}}">All Products</a></li></ul>
+[/ux_text]
+[/gl_accordion_item]
+[gl_accordion_item title="Support"]
+[ux_text]
+<ul><li><a href="{{url:/contact/}}">Contact</a></li><li><a href="{{url:/shipping-returns/}}">Shipping &amp; Returns</a></li><li><a href="{{url:/size-guide/}}">Size Guide</a></li><li><a href="{{url:/help/}}">Help &amp; FAQ</a></li></ul>
+[/ux_text]
+[/gl_accordion_item]
+[gl_accordion_item title="Account"]
+[ux_text]
+<ul><li><a href="{{url:/my-account/}}">My Account</a></li><li><a href="{{url:/cart/}}">Shopping Bag</a></li><li><a href="{{url:/checkout/}}">Checkout</a></li></ul>
+[/ux_text]
+[/gl_accordion_item]
+[gl_accordion_item title="Policies"]
+[ux_text]
+<ul><li>[gl_privacy_link text="Privacy Policy"]</li><li><a href="{{url:/terms-of-service/}}">Terms of Service</a></li><li><a href="{{url:/dmca/}}">DMCA</a></li><li><a href="{{url:/ip-claim/}}">IP Claim</a></li></ul>
+[/ux_text]
+[/gl_accordion_item]
+[/gl_accordion]
+[/col]
+[/row]
+[row style="small" class="gl-footer-bottom"]
 [col span="7" span__sm="12"]
 <p>© [gl_year] Grainline. All rights reserved.</p>
 [/col]
 [col span="5" span__sm="12"]
-<p class="gl-payment"><span aria-hidden="true">$</span> Cash on delivery <small>(demo)</small></p>
+<p class="gl-payment"><svg viewBox="0 0 20 14" width="20" height="14" fill="none" stroke="currentColor" aria-hidden="true" focusable="false"><rect x="1" y="1" width="18" height="12" rx="2"></rect><circle cx="10" cy="7" r="3"></circle></svg> Cash on delivery <small>(demo)</small></p>
 [/col]
 [/row]
 [/section]

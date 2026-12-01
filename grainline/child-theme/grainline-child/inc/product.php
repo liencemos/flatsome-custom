@@ -207,25 +207,45 @@ function gl_product_info_card() {
 	$highlight = (string) $product->get_meta( '_gl_highlight' );
 	$help_url  = get_permalink( get_page_by_path( 'shipping-returns' ) );
 
-	$rows  = '[accordion-item title="' . esc_attr( sprintf( /* translators: %s: order value. */ __( 'Free US shipping from %s', 'grainline' ), wp_strip_all_tags( wc_price( $threshold, array( 'decimals' => 0 ) ) ) ) ) . '"]';
-	$rows .= '<p>' . esc_html__( 'Made to order. Allow 2–4 business days before dispatch; see the policy for return eligibility.', 'grainline' ) . '</p>';
+	$group = gl_accordion_group( 'product-info' );
+	$title = sprintf( /* translators: %s: order value. */ __( 'Free US shipping from %s', 'grainline' ), wp_strip_all_tags( wc_price( $threshold, array( 'decimals' => 0 ) ) ) );
+	$shipping = '<p>' . esc_html__( 'Made to order. Allow 2–4 business days before dispatch; see the policy for return eligibility.', 'grainline' ) . '</p>';
 	if ( $help_url ) {
-		$rows .= '<p><a href="' . esc_url( $help_url ) . '">' . esc_html__( 'Shipping & Return Details', 'grainline' ) . '</a></p>';
+		$shipping .= '<p><a href="' . esc_url( $help_url ) . '">' . esc_html__( 'Shipping & Return Details', 'grainline' ) . '</a></p>';
 	}
-	$rows .= '[/accordion-item]';
+	$rows = gl_accordion_panel( $title, $shipping, $group );
+
 	if ( $highlight || $weight ) {
-		$rows .= '[accordion-item title="' . esc_attr__( 'Product Highlight', 'grainline' ) . '"]';
-		$rows .= '<div class="gl-highlight"><span class="gl-highlight__icon" aria-hidden="true"></span><p><strong>' . esc_html( $weight && ! is_wp_error( $weight ) ? $weight[0] : __( 'Made to last', 'grainline' ) ) . '</strong>' . esc_html( $highlight ) . '</p></div>';
-		$rows .= '[/accordion-item]';
+		$body = '<div class="gl-highlight"><span class="gl-highlight__icon" aria-hidden="true"></span><p><strong>' . esc_html( $weight && ! is_wp_error( $weight ) ? $weight[0] : __( 'Made to last', 'grainline' ) ) . '</strong>' . esc_html( $highlight ) . '</p></div>';
+		$rows .= gl_accordion_panel( __( 'Product Highlight', 'grainline' ), $body, $group );
 	}
-	if ( $product->get_short_description() || $product->get_description() ) {
-		$rows .= '[accordion-item title="' . esc_attr__( 'Details & Care', 'grainline' ) . '"]' . wp_kses_post( wpautop( $product->get_short_description() ) ) . wp_kses_post( $product->get_description() ) . '[/accordion-item]';
+
+	$tabs = apply_filters( 'woocommerce_product_tabs', array() );
+	if ( ! isset( $tabs['description'] ) && $product->get_short_description() ) {
+		$rows .= gl_accordion_panel( __( 'Details & Care', 'grainline' ), wp_kses_post( wpautop( $product->get_short_description() ) ), $group );
+	}
+	foreach ( $tabs as $key => $tab ) {
+		if ( 'reviews' === $key || ! is_callable( $tab['callback'] ?? null ) ) {
+			continue;
+		}
+		if ( 'description' === $key && 'woocommerce_product_description_tab' === $tab['callback'] ) {
+			$title = __( 'Details & Care', 'grainline' );
+			$body  = wp_kses_post( wpautop( $product->get_short_description() ) ) . wp_kses_post( $product->get_description() );
+		} else {
+			$title = apply_filters( 'woocommerce_product_' . $key . '_tab_title', $tab['title'], $key );
+			ob_start();
+			call_user_func( $tab['callback'], $key, $tab );
+			$body = ob_get_clean();
+		}
+		if ( '' !== trim( $body ) ) {
+			$rows .= gl_accordion_panel( $title, $body, $group );
+		}
 	}
 	echo '<div class="gl-info-card">';
 	if ( $reviews ) {
 		echo '<a class="gl-info-card__reviews" href="#reviews"><span class="gl-star" aria-hidden="true">★</span><strong>' . esc_html( number_format_i18n( $rating, 1 ) ) . '</strong><span>' . esc_html( sprintf( /* translators: %s: review count. */ _n( '%s Review', '%s Reviews', $reviews, 'grainline' ), number_format_i18n( $reviews ) ) ) . '</span></a>';
 	}
-	echo do_shortcode( '[accordion]' . $rows . '[/accordion]' );
+	echo '<div class="gl-accordion">' . $rows . '</div>';
 	echo '</div>';
 }
 
