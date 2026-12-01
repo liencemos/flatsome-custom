@@ -90,6 +90,28 @@ foreach ( $gl_catalog['designs'] as $gl_design ) {
 	WP_CLI::log( sprintf( '%s: %d variations', $gl_design['name'], count( $gl_seen ) ) );
 }
 gl_demo_expect( '' === gl_price_line( new WC_Product_Variable(), true ), 'An unpriced variable product must not show a card price.' );
+$gl_hoodie = wc_get_product( wc_get_product_id_by_sku( 'GL-NIGHT-SHIFT-HOODIE' ) );
+ob_start();
+wc_dropdown_variation_attribute_options(
+	array(
+		'options'   => $gl_hoodie->get_variation_attributes()['pa_color'],
+		'attribute' => 'pa_color',
+		'product'   => $gl_hoodie,
+	)
+);
+$gl_color_swatches = new WP_HTML_Tag_Processor( ob_get_clean() );
+$gl_color_count = 0;
+while ( $gl_color_swatches->next_tag( array( 'class_name' => 'ux-swatch--color' ) ) ) {
+	$gl_color_count++;
+	$gl_color_name = (string) $gl_color_swatches->get_attribute( 'data-name' );
+	gl_demo_expect(
+		'radio' === $gl_color_swatches->get_attribute( 'role' ) &&
+		'' !== $gl_color_name &&
+		$gl_color_name === $gl_color_swatches->get_attribute( 'aria-label' ),
+		'Flatsome color radios must have accessible term names.'
+	);
+}
+gl_demo_expect( $gl_color_count > 0, 'No Flatsome color radios were rendered.' );
 foreach ( array( 'footer', 'mega-apparel', 'mega-wall-art', 'pdp-story', 'page-404', 'bag-empty' ) as $gl_slug ) {
 	$gl_block = get_page_by_path( $gl_slug, OBJECT, 'blocks' );
 	gl_demo_expect( $gl_block && 'publish' === $gl_block->post_status && str_contains( $gl_block->post_content, '[section' ) && ! str_contains( $gl_block->post_content, '{{' ), 'Invalid UX Block: ' . $gl_slug );

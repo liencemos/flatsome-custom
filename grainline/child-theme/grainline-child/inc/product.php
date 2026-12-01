@@ -88,6 +88,24 @@ function gl_product_gallery_badge() {
 	}
 }
 
+add_filter(
+	'flatsome_swatch_html',
+	function ( $html, $term, $type ) {
+		if ( 'ux_color' !== $type || '' === $html ) {
+			return $html;
+		}
+
+		$swatch = new WP_HTML_Tag_Processor( $html );
+		if ( $swatch->next_tag( array( 'class_name' => 'ux-swatch--color' ) ) && 'radio' === $swatch->get_attribute( 'role' ) && ! $swatch->get_attribute( 'aria-label' ) && ! $swatch->get_attribute( 'aria-labelledby' ) ) {
+			$swatch->set_attribute( 'aria-label', wp_specialchars_decode( $term->name, ENT_QUOTES ) );
+		}
+
+		return $swatch->get_updated_html();
+	},
+	10,
+	3
+);
+
 // The Size label gets a Size Guide link. Flatsome's stacked swatch layout prints the selected value next to each label.
 add_action(
 	'woocommerce_before_variations_form',
