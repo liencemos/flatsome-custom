@@ -1,0 +1,22 @@
+[section class="gl-home-section" padding="0px"]
+[row style="small" v_align="middle"]
+[col span="12" span__sm="12"]
+<h1>Help &amp; FAQ</h1>
+[accordion]
+[accordion-item title="How soon will my order ship?"]
+<p>Allow 2–4 business days for production before dispatch.</p>
+[/accordion-item]
+[accordion-item title="How do I pick the right size?"]
+<p>Choose your style and color first to see available sizes, then check the <a href="{{url:/size-guide/}}">size guide</a>.</p>
+[/accordion-item]
+[accordion-item title="Where do you ship?"]
+<p>This demo is set up for US shipping in USD.</p>
+[/accordion-item]
+[accordion-item title="Can I return an order?"]
+<p>See <a href="{{url:/shipping-returns/}}">Shipping &amp; Returns</a> for eligibility and next steps.</p>
+[/accordion-item]
+[/accordion]
+[button text="Contact us" link="{{url:/contact/}}" class="gl-action"]
+[/col]
+[/row]
+[/section]

@@ -1,0 +1,87 @@
+<?php
+/**
+ * Verify the installed Grainline demo. Run with WP-CLI eval-file.
+ */
+defined( 'ABSPATH' ) || exit;
+
+function gl_demo_expect( $condition, $description ) {
+	if ( ! $condition ) {
+		WP_CLI::error( $description );
+	}
+}
+
+gl_demo_expect( 'grainline-child' === get_stylesheet() && 'flatsome' === get_template(), 'Active theme is not Grainline + Flatsome.' );
+gl_demo_expect( 'USD' === get_option( 'woocommerce_currency' ) && 'US:NY' === get_option( 'woocommerce_default_country' ), 'Store currency or country mismatch.' );
+gl_demo_expect( '/%postname%/' === get_option( 'permalink_structure' ), 'Permalink mismatch.' );
+gl_demo_expect( get_theme_mod( 'smof_init' ) && get_theme_mod( 'swatches' ) && ! get_theme_mod( 'disable_quick_view' ), 'Flatsome commerce options were not applied.' );
+gl_demo_expect( get_theme_mod( 'cart_auto_refresh' ) && get_theme_mod( 'cart_sticky_sidebar' ), 'Cart options were not applied.' );
+
+$gl_catalog = json_decode( (string) file_get_contents( __DIR__ . '/catalog.json' ), true );
+gl_demo_expect( ! empty( $gl_catalog['designs'] ), 'Missing or invalid demo catalog.' );
+$gl_attributes = array_column( wc_get_attribute_taxonomies(), 'attribute_type', 'attribute_name' );
+foreach ( array( 'style' => 'ux_image', 'color' => 'ux_color', 'size' => 'ux_label' ) as $gl_name => $gl_type ) {
+	gl_demo_expect( ( $gl_attributes[ $gl_name ] ?? '' ) === $gl_type, 'Wrong swatch type: ' . $gl_name );
+}
+foreach ( $gl_catalog['categories'] as $gl_slug => $gl_category ) {
+	$gl_parent = get_term_by( 'slug', $gl_slug, 'product_cat' );
+	gl_demo_expect( $gl_parent && ! $gl_parent->parent, 'Missing department: ' . $gl_slug );
+	foreach ( $gl_category['children'] as $gl_key => $gl_unused ) {
+		$gl_child = get_term_by( 'slug', $gl_key, 'product_cat' );
+		gl_demo_expect( $gl_child && (int) $gl_parent->term_id === (int) $gl_child->parent, 'Missing or misplaced collection: ' . $gl_key );
+	}
+}
+foreach ( $gl_catalog['designs'] as $gl_design ) {
+	$gl_product = wc_get_product( wc_get_product_id_by_sku( 'GL-' . strtoupper( $gl_design['slug'] ) ) );
+	gl_demo_expect( $gl_product instanceof WC_Product_Variable && 'publish' === $gl_product->get_status(), 'Missing variable product: ' . $gl_design['slug'] );
+	gl_demo_expect( wp_attachment_is_image( $gl_product->get_image_id() ) && $gl_product->get_gallery_image_ids(), 'Missing product image or gallery: ' . $gl_design['slug'] );
+	$gl_expected = array();
+	foreach ( $gl_design['styles'] as $gl_style ) {
+		$gl_spec = $gl_catalog['styles'][ $gl_style ];
+		$gl_term = get_term_by( 'slug', $gl_style, 'pa_style' );
+		gl_demo_expect( $gl_term && wp_attachment_is_image( (int) get_term_meta( $gl_term->term_id, 'ux_image', true ) ), 'Missing style image: ' . $gl_style );
+		foreach ( $gl_spec['colors'] as $gl_color ) {
+			foreach ( $gl_spec['size_limits'][ $gl_color ] ?? $gl_spec['sizes'] as $gl_size ) {
+				$gl_key = implode( '/', array( $gl_style, $gl_color, sanitize_title( $gl_size ) ) );
+				$gl_expected[ $gl_key ] = wc_format_decimal( $gl_spec['price'] + ( $gl_spec['size_extra'][ $gl_size ] ?? 0 ), 2 );
+			}
+		}
+	}
+	$gl_seen = array();
+	$gl_default_matches = 0;
+	foreach ( $gl_product->get_children() as $gl_id ) {
+		$gl_variation = wc_get_product( $gl_id );
+		if ( ! $gl_variation || 'publish' !== $gl_variation->get_status() ) {
+			continue;
+		}
+		$gl_options = $gl_variation->get_attributes();
+		$gl_key = implode( '/', array( $gl_options['pa_style'] ?? '', $gl_options['pa_color'] ?? 'artwork', $gl_options['pa_size'] ?? '' ) );
+		gl_demo_expect( isset( $gl_expected[ $gl_key ] ) && ! isset( $gl_seen[ $gl_key ] ), 'Invalid or duplicate variation: ' . $gl_key );
+		gl_demo_expect( $gl_expected[ $gl_key ] === wc_format_decimal( $gl_variation->get_regular_price(), 2 ) && wp_attachment_is_image( $gl_variation->get_image_id() ), 'Wrong price or image: ' . $gl_key );
+		$gl_seen[ $gl_key ] = true;
+		$gl_default_matches += $gl_product->get_default_attributes() == $gl_options ? 1 : 0;
+	}
+	gl_demo_expect( count( $gl_expected ) === count( $gl_seen ) && 1 === $gl_default_matches, 'Incomplete variation matrix or invalid default: ' . $gl_design['slug'] );
+	WP_CLI::log( sprintf( '%s: %d variations', $gl_design['name'], count( $gl_seen ) ) );
+}
+foreach ( array( 'footer', 'mega-apparel', 'mega-wall-art', 'pdp-story', 'page-404', 'bag-empty' ) as $gl_slug ) {
+	$gl_block = get_page_by_path( $gl_slug, OBJECT, 'blocks' );
+	gl_demo_expect( $gl_block && 'publish' === $gl_block->post_status && str_contains( $gl_block->post_content, '[section' ) && ! str_contains( $gl_block->post_content, '{{' ), 'Invalid UX Block: ' . $gl_slug );
+	if ( in_array( $gl_slug, array( 'footer', 'page-404' ), true ) ) {
+		gl_demo_expect( (int) get_theme_mod( 'footer' === $gl_slug ? 'footer_block' : '404_block' ) === $gl_block->ID, 'Unassigned UX Block: ' . $gl_slug );
+	}
+}
+foreach ( array( 'home', 'our-story', 'help', 'shipping-returns', 'size-guide', 'contact', 'privacy-policy', 'terms-of-service', 'return-refund-policy', 'dmca', 'ip-claim' ) as $gl_slug ) {
+	$gl_page = get_page_by_path( $gl_slug, OBJECT, 'page' );
+	gl_demo_expect( $gl_page && 'publish' === $gl_page->post_status && str_contains( $gl_page->post_content, '[section' ) && ! str_contains( $gl_page->post_content, '{{' ), 'Invalid UX Builder page: ' . $gl_slug );
+	if ( 'home' === $gl_slug ) {
+		gl_demo_expect( 'page' === get_option( 'show_on_front' ) && (int) get_option( 'page_on_front' ) === $gl_page->ID, 'Home is not the front page.' );
+	}
+}
+foreach ( array( 'cart', 'checkout' ) as $gl_slug ) {
+	gl_demo_expect( has_shortcode( get_post_field( 'post_content', wc_get_page_id( $gl_slug ) ), 'woocommerce_' . $gl_slug ), 'Missing classic WooCommerce ' . $gl_slug );
+}
+gl_demo_expect( 10.0 === (float) ( new WC_Coupon( 'HELLO10' ) )->get_amount(), 'Demo coupon mismatch.' );
+$gl_zone = WC_Shipping_Zones::get_zone_matching_package( array( 'destination' => array( 'country' => 'US', 'state' => 'NY', 'postcode' => '10001' ) ) );
+$gl_rates = wp_list_pluck( $gl_zone->get_shipping_methods( true ), 'id' );
+gl_demo_expect( in_array( 'flat_rate', $gl_rates, true ) && in_array( 'free_shipping', $gl_rates, true ), 'Demo US shipping methods missing.' );
+WP_CLI::success( 'Grainline demo checks passed: variations, swatches, media, departments, UX Builder, and commerce settings.' );

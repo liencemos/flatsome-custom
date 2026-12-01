@@ -1,0 +1,932 @@
+{
+  "colors": {
+    "black": [
+      "Black",
+      "#272631"
+    ],
+    "navy": [
+      "Navy",
+      "#273958"
+    ],
+    "royal-blue": [
+      "Royal Blue",
+      "#324CAA"
+    ],
+    "purple": [
+      "Purple",
+      "#634786"
+    ],
+    "chocolate": [
+      "Chocolate",
+      "#6F4439"
+    ],
+    "heather-navy": [
+      "Heather Navy",
+      "#526281"
+    ],
+    "heather-royal": [
+      "Heather Royal",
+      "#4F72A4"
+    ],
+    "heather-cornflower": [
+      "Heather Cornflower",
+      "#829CC8"
+    ],
+    "storm": [
+      "Storm",
+      "#646470"
+    ],
+    "heather-team-purple": [
+      "Heather Team Purple",
+      "#7F6194"
+    ],
+    "heather-mauve": [
+      "Heather Mauve",
+      "#B47784"
+    ],
+    "charcoal": [
+      "Charcoal",
+      "#54515A"
+    ],
+    "heather-indigo": [
+      "Heather Indigo",
+      "#555781"
+    ],
+    "white": [
+      "White",
+      "#FFFDF3"
+    ],
+    "clear": [
+      "Clear",
+      "#E5E1D9"
+    ],
+    "natural": [
+      "Natural",
+      "#E6D4AB"
+    ],
+    "brick": [
+      "Brick",
+      "#B85440"
+    ],
+    "artwork": [
+      "Artwork",
+      "#FF6500"
+    ]
+  },
+  "styles": {
+    "classic-tee": {
+      "name": "Classic Tee",
+      "kind": "tee",
+      "colors": [
+        "black",
+        "navy",
+        "royal-blue",
+        "purple"
+      ],
+      "price": 12,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL",
+        "5XL"
+      ]
+    },
+    "regular-tee": {
+      "name": "Regular Tee",
+      "kind": "tee",
+      "colors": [
+        "black",
+        "navy",
+        "royal-blue",
+        "purple",
+        "chocolate",
+        "heather-navy",
+        "heather-royal",
+        "heather-cornflower"
+      ],
+      "price": 13,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL",
+        "5XL"
+      ],
+      "size_limits": {
+        "heather-navy": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "heather-royal": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ],
+        "heather-cornflower": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ]
+      }
+    },
+    "extra-soft-tee": {
+      "name": "Extra Soft Tee",
+      "kind": "tee",
+      "colors": [
+        "black",
+        "navy",
+        "royal-blue",
+        "storm",
+        "purple",
+        "heather-team-purple",
+        "heather-mauve",
+        "chocolate"
+      ],
+      "price": 15,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ]
+    },
+    "premium-tee": {
+      "name": "Premium Tee",
+      "kind": "tee",
+      "colors": [
+        "black",
+        "purple"
+      ],
+      "price": 29.95,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL",
+        "5XL"
+      ],
+      "size_limits": {
+        "purple": [
+          "S",
+          "M",
+          "L",
+          "XL",
+          "2XL",
+          "3XL"
+        ]
+      }
+    },
+    "classic-fleece": {
+      "name": "Classic Fleece",
+      "kind": "hoodie",
+      "colors": [
+        "black",
+        "navy",
+        "royal-blue"
+      ],
+      "price": 29,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL",
+        "4XL",
+        "5XL"
+      ]
+    },
+    "sponge-fleece": {
+      "name": "Sponge Fleece",
+      "kind": "hoodie",
+      "colors": [
+        "black",
+        "charcoal",
+        "navy",
+        "heather-indigo",
+        "heather-royal"
+      ],
+      "price": 45.95,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL"
+      ]
+    },
+    "regular-tank": {
+      "name": "Regular Tank",
+      "kind": "tank",
+      "colors": [
+        "black",
+        "navy",
+        "white"
+      ],
+      "price": 16.95,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ]
+    },
+    "long-sleeve": {
+      "name": "Long Sleeve Tee",
+      "kind": "long",
+      "colors": [
+        "black",
+        "navy",
+        "white"
+      ],
+      "price": 21,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "2XL",
+        "3XL"
+      ]
+    },
+    "kids-tee": {
+      "name": "Kids Tee",
+      "kind": "tee",
+      "colors": [
+        "black",
+        "royal-blue",
+        "white"
+      ],
+      "price": 12,
+      "sizes": [
+        "XS",
+        "S",
+        "M",
+        "L",
+        "XL"
+      ]
+    },
+    "baseball-cap": {
+      "name": "Baseball Cap",
+      "kind": "cap",
+      "colors": [
+        "black"
+      ],
+      "price": 17.95,
+      "sizes": [
+        "One Size"
+      ]
+    },
+    "trucker-hat": {
+      "name": "Trucker Hat",
+      "kind": "cap",
+      "colors": [
+        "black"
+      ],
+      "price": 17.95,
+      "sizes": [
+        "One Size"
+      ]
+    },
+    "cuffed-beanie": {
+      "name": "Cuffed Beanie",
+      "kind": "beanie",
+      "colors": [
+        "black",
+        "navy",
+        "brick"
+      ],
+      "price": 19.95,
+      "sizes": [
+        "One Size"
+      ]
+    },
+    "canvas-tote": {
+      "name": "Canvas Tote",
+      "kind": "tote",
+      "colors": [
+        "artwork"
+      ],
+      "price": 17.95,
+      "sizes": [
+        "13×13 in",
+        "16×16 in",
+        "18×18 in"
+      ],
+      "size_extra": {
+        "16×16 in": 2,
+        "18×18 in": 4
+      }
+    },
+    "vinyl-sticker": {
+      "name": "Vinyl Sticker",
+      "kind": "sticker",
+      "colors": [
+        "white",
+        "clear"
+      ],
+      "price": 2.95,
+      "sizes": [
+        "2 in",
+        "3 in",
+        "4 in",
+        "6 in"
+      ],
+      "size_extra": {
+        "3 in": 0.5,
+        "4 in": 1,
+        "6 in": 2
+      }
+    },
+    "framed-full-bleed": {
+      "name": "Framed Full Bleed",
+      "kind": "frame",
+      "colors": [
+        "black",
+        "white"
+      ],
+      "price": 49.95,
+      "sizes": [
+        "12×14 in",
+        "17×23 in",
+        "22×26 in",
+        "24×30 in",
+        "30×42 in",
+        "38×46 in"
+      ],
+      "size_extra": {
+        "17×23 in": 10,
+        "22×26 in": 30,
+        "24×30 in": 60,
+        "30×42 in": 95,
+        "38×46 in": 120
+      }
+    },
+    "unframed": {
+      "name": "Unframed",
+      "kind": "frame",
+      "colors": [
+        "artwork"
+      ],
+      "price": 7.95,
+      "sizes": [
+        "8×10 in",
+        "12×18 in",
+        "16×20 in",
+        "18×24 in",
+        "24×36 in",
+        "32×40 in"
+      ],
+      "size_extra": {
+        "12×18 in": 6,
+        "16×20 in": 9,
+        "18×24 in": 14,
+        "24×36 in": 25,
+        "32×40 in": 37
+      }
+    },
+    "unframed-full-bleed": {
+      "name": "Unframed Full Bleed",
+      "kind": "frame",
+      "colors": [
+        "artwork"
+      ],
+      "price": 7.95,
+      "sizes": [
+        "8×10 in",
+        "12×18 in",
+        "16×20 in",
+        "18×24 in",
+        "24×36 in",
+        "32×40 in"
+      ],
+      "size_extra": {
+        "12×18 in": 6,
+        "16×20 in": 9,
+        "18×24 in": 14,
+        "24×36 in": 25,
+        "32×40 in": 37
+      }
+    },
+    "stretched-canvas": {
+      "name": "Stretched Canvas",
+      "kind": "frame",
+      "colors": [
+        "artwork"
+      ],
+      "price": 49.95,
+      "sizes": [
+        "13×17 in",
+        "18×24 in",
+        "24×32 in"
+      ],
+      "size_extra": {
+        "18×24 in": 20,
+        "24×32 in": 65
+      }
+    },
+    "fleece-blanket": {
+      "name": "Fleece Blanket",
+      "kind": "blanket",
+      "colors": [
+        "artwork"
+      ],
+      "price": 26.95,
+      "sizes": [
+        "30×40 in",
+        "50×60 in",
+        "60×80 in"
+      ],
+      "size_extra": {
+        "50×60 in": 19,
+        "60×80 in": 38
+      }
+    },
+    "throw-pillow": {
+      "name": "Throw Pillow",
+      "kind": "pillow",
+      "colors": [
+        "artwork"
+      ],
+      "price": 18.95,
+      "sizes": [
+        "14×14 in",
+        "16×16 in",
+        "18×18 in",
+        "20×20 in",
+        "26×26 in"
+      ],
+      "size_extra": {
+        "16×16 in": 4,
+        "18×18 in": 6,
+        "20×20 in": 14,
+        "26×26 in": 21
+      }
+    }
+  },
+  "categories": {
+    "apparel": {
+      "name": "Apparel",
+      "blurb": "Original graphics for whatever’s on the calendar.",
+      "image": "dept-apparel.webp",
+      "children": {
+        "t-shirts": [
+          "T-Shirts",
+          "Browse Grainline t-shirts."
+        ],
+        "hoodies-sweatshirts": [
+          "Hoodies & Sweatshirts",
+          "Browse Grainline hoodies & sweatshirts."
+        ],
+        "tank-tops": [
+          "Tank Tops",
+          "Browse Grainline tank tops."
+        ],
+        "long-sleeve": [
+          "Long Sleeve",
+          "Browse Grainline long sleeve."
+        ],
+        "kids": [
+          "Kids",
+          "Browse Grainline kids."
+        ]
+      }
+    },
+    "headwear": {
+      "name": "Headwear",
+      "blurb": "An extra layer for days outside.",
+      "image": "dept-headwear.webp",
+      "children": {
+        "caps": [
+          "Caps",
+          "Browse Grainline caps."
+        ],
+        "beanies": [
+          "Beanies",
+          "Browse Grainline beanies."
+        ]
+      }
+    },
+    "accessories": {
+      "name": "Accessories",
+      "blurb": "Little things with a point of view.",
+      "image": "dept-accessories.webp",
+      "children": {
+        "tote-bags": [
+          "Tote Bags",
+          "Browse Grainline tote bags."
+        ],
+        "phone-cases": [
+          "Phone Cases",
+          "Browse Grainline phone cases."
+        ],
+        "stickers": [
+          "Stickers",
+          "Browse Grainline stickers."
+        ],
+        "pins": [
+          "Pins",
+          "Browse Grainline pins."
+        ],
+        "masks": [
+          "Masks",
+          "Browse Grainline masks."
+        ]
+      }
+    },
+    "wall-art": {
+      "name": "Wall Art",
+      "blurb": "Prints that change the feel of a room.",
+      "image": "dept-wall-art.webp",
+      "children": {
+        "art-prints": [
+          "Art Prints",
+          "Browse Grainline art prints."
+        ],
+        "posters": [
+          "Posters",
+          "Browse Grainline posters."
+        ],
+        "canvas": [
+          "Canvas",
+          "Browse Grainline canvas."
+        ],
+        "framed": [
+          "Framed",
+          "Browse Grainline framed."
+        ]
+      }
+    },
+    "home-decor": {
+      "name": "Home Decor",
+      "blurb": "Color and texture for the spaces you live in.",
+      "image": "dept-home-decor.webp",
+      "children": {
+        "mugs": [
+          "Mugs",
+          "Browse Grainline mugs."
+        ],
+        "pillows": [
+          "Pillows",
+          "Browse Grainline pillows."
+        ],
+        "blankets": [
+          "Blankets",
+          "Browse Grainline blankets."
+        ],
+        "shower-curtains": [
+          "Shower Curtains",
+          "Browse Grainline shower curtains."
+        ]
+      }
+    }
+  },
+  "designs": [
+    {
+      "slug": "switchback-tee",
+      "name": "Switchback Tee",
+      "cats": [
+        "apparel",
+        "t-shirts"
+      ],
+      "styles": [
+        "regular-tee",
+        "classic-tee",
+        "extra-soft-tee",
+        "premium-tee"
+      ],
+      "default": [
+        "regular-tee",
+        "navy",
+        "M"
+      ],
+      "short": "A sweeping trail graphic for taking the long way home.",
+      "highlight": "A sweeping trail graphic for taking the long way home.",
+      "tag": "graphic",
+      "badge": "Studio pick",
+      "featured": true
+    },
+    {
+      "slug": "night-shift-hoodie",
+      "name": "Night Shift Hoodie",
+      "cats": [
+        "apparel",
+        "hoodies-sweatshirts"
+      ],
+      "styles": [
+        "classic-fleece",
+        "sponge-fleece"
+      ],
+      "default": [
+        "classic-fleece",
+        "black",
+        "M"
+      ],
+      "short": "Soft fleece with a bold after-dark print.",
+      "highlight": "Soft fleece with a bold after-dark print.",
+      "tag": "graphic",
+      "badge": "Studio pick",
+      "featured": true
+    },
+    {
+      "slug": "daybreak-tank",
+      "name": "Daybreak Tank",
+      "cats": [
+        "apparel",
+        "tank-tops"
+      ],
+      "styles": [
+        "regular-tank"
+      ],
+      "default": [
+        "regular-tank",
+        "navy",
+        "M"
+      ],
+      "short": "An open, easy layer with a sunrise-inspired graphic.",
+      "highlight": "An open, easy layer with a sunrise-inspired graphic.",
+      "tag": "graphic",
+      "badge": "",
+      "featured": false
+    },
+    {
+      "slug": "tideline-long-sleeve",
+      "name": "Tideline Long Sleeve",
+      "cats": [
+        "apparel",
+        "long-sleeve"
+      ],
+      "styles": [
+        "long-sleeve"
+      ],
+      "default": [
+        "long-sleeve",
+        "navy",
+        "M"
+      ],
+      "short": "A long-sleeve staple with a graphic pulled from the shoreline.",
+      "highlight": "A long-sleeve staple with a graphic pulled from the shoreline.",
+      "tag": "graphic",
+      "badge": "",
+      "featured": false
+    },
+    {
+      "slug": "little-orbit-tee",
+      "name": "Little Orbit Kids Tee",
+      "cats": [
+        "apparel",
+        "kids"
+      ],
+      "styles": [
+        "kids-tee"
+      ],
+      "default": [
+        "kids-tee",
+        "royal-blue",
+        "M"
+      ],
+      "short": "A bright planet graphic for small explorers.",
+      "highlight": "A bright planet graphic for small explorers.",
+      "tag": "graphic",
+      "badge": "",
+      "featured": false
+    },
+    {
+      "slug": "trail-marker-cap",
+      "name": "Trail Marker Cap",
+      "cats": [
+        "headwear",
+        "caps"
+      ],
+      "styles": [
+        "baseball-cap",
+        "trucker-hat"
+      ],
+      "default": [
+        "baseball-cap",
+        "black",
+        "One Size"
+      ],
+      "short": "An everyday cap with a small graphic inspired by trail signage.",
+      "highlight": "An everyday cap with a small graphic inspired by trail signage.",
+      "tag": "graphic",
+      "badge": "Studio pick",
+      "featured": true
+    },
+    {
+      "slug": "embers-beanie",
+      "name": "Embers Beanie",
+      "cats": [
+        "headwear",
+        "beanies"
+      ],
+      "styles": [
+        "cuffed-beanie"
+      ],
+      "default": [
+        "cuffed-beanie",
+        "brick",
+        "One Size"
+      ],
+      "short": "A cuffed knit with a warm pop of color.",
+      "highlight": "A cuffed knit with a warm pop of color.",
+      "tag": "graphic",
+      "badge": "",
+      "featured": false
+    },
+    {
+      "slug": "market-loop-tote",
+      "name": "Market Loop Tote",
+      "cats": [
+        "accessories",
+        "tote-bags"
+      ],
+      "styles": [
+        "canvas-tote"
+      ],
+      "default": [
+        "canvas-tote",
+        "artwork",
+        "13×13 in"
+      ],
+      "short": "A graphic tote for the market, the library, or the long way home.",
+      "highlight": "A graphic tote for the market, the library, or the long way home.",
+      "tag": "graphic",
+      "badge": "Studio pick",
+      "featured": true
+    },
+    {
+      "slug": "open-road-sticker",
+      "name": "Open Road Sticker",
+      "cats": [
+        "accessories",
+        "stickers"
+      ],
+      "styles": [
+        "vinyl-sticker"
+      ],
+      "default": [
+        "vinyl-sticker",
+        "white",
+        "3 in"
+      ],
+      "short": "Original vinyl artwork in white-backed and clear finishes.",
+      "highlight": "Original vinyl artwork in white-backed and clear finishes.",
+      "tag": "graphic",
+      "badge": "",
+      "featured": false
+    },
+    {
+      "slug": "high-desert-print",
+      "name": "High Desert Fine Art Print",
+      "cats": [
+        "wall-art",
+        "art-prints",
+        "framed",
+        "posters"
+      ],
+      "styles": [
+        "unframed",
+        "unframed-full-bleed",
+        "framed-full-bleed"
+      ],
+      "default": [
+        "unframed",
+        "artwork",
+        "8×10 in"
+      ],
+      "short": "Layered shapes evoke a late afternoon in the high desert.",
+      "highlight": "Layered shapes evoke a late afternoon in the high desert.",
+      "tag": "graphic",
+      "badge": "Studio pick",
+      "featured": true
+    },
+    {
+      "slug": "blue-hour-canvas",
+      "name": "Blue Hour Stretched Canvas",
+      "cats": [
+        "wall-art",
+        "canvas"
+      ],
+      "styles": [
+        "stretched-canvas"
+      ],
+      "default": [
+        "stretched-canvas",
+        "artwork",
+        "13×17 in"
+      ],
+      "short": "Wide bands of twilight color on a stretched canvas.",
+      "highlight": "Wide bands of twilight color on a stretched canvas.",
+      "tag": "graphic",
+      "badge": "Studio pick",
+      "featured": true
+    },
+    {
+      "slug": "soft-signal-pillow",
+      "name": "Soft Signal Throw Pillow",
+      "cats": [
+        "home-decor",
+        "pillows"
+      ],
+      "styles": [
+        "throw-pillow"
+      ],
+      "default": [
+        "throw-pillow",
+        "artwork",
+        "18×18 in"
+      ],
+      "short": "A graphic throw pillow to give a quieter corner some color.",
+      "highlight": "A graphic throw pillow to give a quieter corner some color.",
+      "tag": "graphic",
+      "badge": "",
+      "featured": false
+    },
+    {
+      "slug": "slow-sunday-blanket",
+      "name": "Slow Sunday Fleece Blanket",
+      "cats": [
+        "home-decor",
+        "blankets"
+      ],
+      "styles": [
+        "fleece-blanket"
+      ],
+      "default": [
+        "fleece-blanket",
+        "artwork",
+        "50×60 in"
+      ],
+      "short": "A warm fleece layer with a repeating sun-and-horizon graphic.",
+      "highlight": "A warm fleece layer with a repeating sun-and-horizon graphic.",
+      "tag": "graphic",
+      "badge": "",
+      "featured": false
+    }
+  ],
+  "size_order": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL",
+    "5XL",
+    "One Size",
+    "13×13 in",
+    "16×16 in",
+    "18×18 in",
+    "2 in",
+    "3 in",
+    "4 in",
+    "6 in",
+    "12×14 in",
+    "17×23 in",
+    "22×26 in",
+    "24×30 in",
+    "30×42 in",
+    "38×46 in",
+    "8×10 in",
+    "12×18 in",
+    "16×20 in",
+    "18×24 in",
+    "24×36 in",
+    "32×40 in",
+    "13×17 in",
+    "24×32 in",
+    "30×40 in",
+    "50×60 in",
+    "60×80 in",
+    "14×14 in",
+    "20×20 in",
+    "26×26 in"
+  ]
+}

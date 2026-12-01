@@ -1,0 +1,7 @@
+[section class="gl-home-section" padding="0px"]
+[row style="small" v_align="middle"]
+[col span="12" span__sm="12"]
+<h1>Size guide</h1><p>Choose a style and color to see which sizes are available. Use your own garment as a fit reference: measure across the chest laid flat, then measure from the shoulder to the hem. The demo does not include supplier garment measurements.</p><h2>Wall art and home decor</h2><p>Dimensions in the size selector are in inches. Width is listed first.</p>
+[/col]
+[/row]
+[/section]
