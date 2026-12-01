@@ -32,7 +32,7 @@ add_action(
 		wp_enqueue_script( 'gl-checkout', GL_URL . '/assets/js/checkout.js', array( 'wc-checkout' ), (string) filemtime( GL_DIR . '/assets/js/checkout.js' ), true );
 		wp_localize_script(
 			'gl-checkout',
-		'cfCheckout',
+			'glCheckout',
 			array(
 				'required' => __( 'Please complete this field.', 'grainline' ),
 				'invalid'  => __( 'Please check this field.', 'grainline' ),

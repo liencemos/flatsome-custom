@@ -9,7 +9,7 @@
 		if (!nav || !summary || !toggle) return;
 
 		const buttons = [...nav.querySelectorAll('[data-gl-stage]')];
-		const stages = buttons.map(button => form.querySelector('#gl-checkout-' + button.dataset.cfStage));
+		const stages = buttons.map(button => form.querySelector('#gl-checkout-' + button.dataset.glStage));
 		const mobile = window.matchMedia('(max-width: 999px)');
 		const rates = form.querySelector('.gl-checkout-rates tbody');
 		const shippingError = form.querySelector('.gl-checkout-shipping-error');
@@ -68,9 +68,9 @@
 			const methods = rates ? [...rates.rows].map(row => rateLabel(selectedRate(row))).filter(Boolean).join(' · ') : '';
 			for (const box of form.querySelectorAll('.gl-checkout-recap')) {
 				box.replaceChildren();
-				const lines = [[cfCheckout.contact, contact, 'details']];
-				if (rates) lines.push([cfCheckout.shipTo, address, 'details']);
-				if (box.closest('#gl-checkout-payment')) lines.push([cfCheckout.method, methods, 'delivery']);
+				const lines = [[glCheckout.contact, contact, 'details']];
+				if (rates) lines.push([glCheckout.shipTo, address, 'details']);
+				if (box.closest('#gl-checkout-payment')) lines.push([glCheckout.method, methods, 'delivery']);
 				for (const [label, content, stage] of lines) {
 					if (!content) continue;
 					const row = document.createElement('div');
@@ -80,9 +80,9 @@
 					heading.textContent = label;
 					value.textContent = content;
 					change.type = 'button';
-					change.dataset.cfGo = stage;
-					change.textContent = cfCheckout.change;
-					change.setAttribute('aria-label', cfCheckout.change + ' — ' + label);
+					change.dataset.glGo = stage;
+					change.textContent = glCheckout.change;
+					change.setAttribute('aria-label', glCheckout.change + ' — ' + label);
 					row.append(heading, value, change);
 					box.append(row);
 				}
@@ -155,7 +155,7 @@
 				if (!row.getClientRects().length || !field || field.disabled || !field.id) return;
 				clearError(field);
 				const empty = field.type === 'checkbox' ? !field.checked : !field.value.trim();
-				const message = empty && row.classList.contains('validate-required') ? cfCheckout.required : !field.validity.valid ? cfCheckout.invalid : '';
+				const message = empty && row.classList.contains('validate-required') ? glCheckout.required : !field.validity.valid ? glCheckout.invalid : '';
 				if (!message) return;
 				const error = document.createElement('span');
 				error.className = 'gl-checkout-field-error';
@@ -187,7 +187,7 @@
 		form.addEventListener('click', event => {
 			const back = event.target.closest('[data-gl-go]');
 			if (back) {
-				const index = buttons.findIndex(button => button.dataset.cfStage === back.dataset.cfGo);
+				const index = buttons.findIndex(button => button.dataset.glStage === back.dataset.glGo);
 				if (index >= 0) show(index, true);
 				return;
 			}
@@ -240,11 +240,11 @@
 				const response = new DOMParser().parseFromString(xhr.responseText || '', 'text/html');
 				const error = response.querySelector('.woocommerce-error, .is-error');
 				if (error || !response.querySelector('.woocommerce-message, .is-success')) {
-					couponNote(error?.textContent.trim() || cfCheckout.couponError, true);
+					couponNote(error?.textContent.trim() || glCheckout.couponError, true);
 					return;
 				}
 				if (code.value.trim() === submittedCode) code.value = '';
-				couponNote(cfCheckout.applied);
+				couponNote(glCheckout.applied);
 			});
 			$(document.body).on('removed_coupon_in_checkout', () => couponNote(''));
 		}
