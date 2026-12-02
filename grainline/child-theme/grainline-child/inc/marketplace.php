@@ -53,11 +53,14 @@ function gl_market_specs() {
 
 function gl_market_products( $atts ) {
 	global $product;
+	static $related_by_product = array();
+	static $shown_by_product = array();
 	if ( ! $product instanceof WC_Product ) {
 		return '';
 	}
 	$atts = shortcode_atts( array( 'kind' => 'related', 'title' => __( 'Also take a look', 'grainline' ) ), $atts, 'gl_market_products' );
-	$related = wc_get_related_products( $product->get_id(), 12 );
+	$product_id = $product->get_id();
+	$related = $related_by_product[ $product_id ] ??= wc_get_related_products( $product_id, 12 );
 	$upsells = $product->get_upsell_ids();
 	$cross_sells = $product->get_cross_sell_ids();
 	$groups = array(
@@ -65,10 +68,13 @@ function gl_market_products( $atts ) {
 		'related' => array_slice( $related, $upsells ? 0 : 3, 3 ),
 		'cross-sells' => array_merge( $cross_sells, array_slice( $related, $upsells ? 3 : 6, 4 ) ),
 	);
-	$ids = array_diff( array_unique( $groups[ $atts['kind'] ] ?? array() ), array( $product->get_id() ) );
+	$ids = array_diff( array_unique( $groups[ $atts['kind'] ] ?? array() ), array( $product_id ) );
 	$html = '';
 	$max = 'cross-sells' === $atts['kind'] ? 4 : 3;
 	foreach ( $ids as $id ) {
+		if ( isset( $shown_by_product[ $product_id ][ $id ] ) ) {
+			continue;
+		}
 		$item = wc_get_product( $id );
 		if ( ! $item || ! $item->is_visible() ) {
 			continue;
@@ -77,6 +83,7 @@ function gl_market_products( $atts ) {
 		$html .= '<li><a href="' . esc_url( $link ) . '">' . $item->get_image( 'woocommerce_thumbnail' ) . '<h3>' . esc_html( $item->get_name() ) . '</h3></a>'
 			. wc_get_rating_html( $item->get_average_rating() ) . '<div class="price">' . $item->get_price_html() . '</div>'
 			. '<a class="button is-outline" href="' . esc_url( $item->add_to_cart_url() ) . '" aria-label="' . esc_attr( $item->add_to_cart_description() ) . '">' . esc_html( $item->add_to_cart_text() ) . '</a></li>';
+		$shown_by_product[ $product_id ][ $id ] = true;
 		if ( --$max <= 0 ) {
 			break;
 		}
