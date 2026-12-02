@@ -227,7 +227,7 @@
 .gl-pdp-layout .gl-pdp-media > .col-inner { position: sticky; top: 105px; }
 .gl-pdp-layout .gl-pdp-media .vertical-thumbnails { order: 2; }
 .gl-pdp-layout .gl-pdp-media .product-gallery-slider { border-radius: 10px; overflow: hidden; background: #fff; }
-.gl-pdp-layout .gl-pdp-media .product-gallery-slider .woocommerce-product-gallery__image img { width: 100%; aspect-ratio: 1; object-fit: contain; }
+.gl-pdp-layout .gl-pdp-media .product-gallery-slider .woocommerce-product-gallery__image img:not(.zoomImg) { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
 .gl-pdp-layout .gl-pdp-summary { padding-left: clamp(15px, 3vw, 50px); }
 .gl-pdp-layout .gl-pdp-summary .breadcrumbs { font-size: 13px; }
 .gl-pdp-layout .gl-pdp-rating { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 8px; text-decoration: underline; }
@@ -240,8 +240,13 @@
 .gl-pdp-layout .variations_form .ux-swatches-attribute-ux_label:not([data-attribute_name="attribute_pa_pack"]) .ux-swatch { min-width: 43px; padding: 7px 12px; border-radius: 999px; background: #fff; }
 .gl-pdp-layout .variations_form .ux-swatches-attribute-ux_color .ux-swatch { background: #fff; }
 .gl-pdp-layout .variations_form .ux-swatches-attribute-ux_image .ux-swatch { background: #fff; }
-.gl-pdp-layout .single_add_to_cart_button { min-height: 50px; padding-inline: 8px; line-height: 1.2; text-transform: none; }
-.gl-pdp-layout form.cart .quantity :is(.qty, .button) { height: 50px; min-height: 50px; background: #fff; border-color: var(--gl-line); }
+.gl-pdp-layout .gl-pdp-summary .single_add_to_cart_button { min-height: 50px; padding-inline: 8px; line-height: 1.2; text-transform: none; }
+.gl-pdp-layout .gl-pdp-summary form.cart .quantity:has(.qty[type="number"]) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); flex: 0 0 120px; width: 120px; height: 50px; border: 1px solid var(--gl-line); border-radius: var(--gl-radius); background: #fff; }
+.gl-pdp-layout .gl-pdp-summary form.cart .quantity :is(.qty, .button) { width: 100%; min-width: 0; height: 48px; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--gl-ink); font-weight: 700; }
+.gl-pdp-layout .gl-pdp-summary form.cart .quantity .button { font-size: 0; background: linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat; }
+.gl-pdp-layout .gl-pdp-summary form.cart .quantity .plus { background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor); background-size: 14px 2px, 2px 14px; }
+.gl-pdp-layout .gl-pdp-summary form.cart .quantity .button:hover { background-color: var(--gl-soft); }
+.gl-pdp-layout .gl-pdp-summary form.cart .quantity :is(.qty, .button):focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
 .gl-pdp-layout .gl-pdp-promo, .gl-pdp-layout .gl-delivery-notice { border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; line-height: 1.4; }
 .gl-pdp-layout .gl-pdp-promo { background: #ffe7d2; text-align: center; }
 .gl-pdp-layout .gl-pdp-promo small { font-size: 12px; }
