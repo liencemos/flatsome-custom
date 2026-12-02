@@ -73,6 +73,10 @@ foreach ( $gl_sources as $gl_slug => list( $gl_title, $gl_file ) ) {
 		$gl_source = preg_replace( '~^\[gl_pdp_promo\].*\R|^\[gl_delivery_notice\b.*\R|^\[ux_text\]\R<p class="gl-pdp-payment">.*\R\[/ux_text\]\R~m', '', $gl_source );
 		$gl_source = str_replace( array( 'Printed to order', 'US delivery', 'We print it to order', 'Original artwork, made after you order.', 'How does made to order work?', 'We print the design after you order. Your delivery options are shown at checkout.', 'Use the Size Guide next to the size choices, or check the listed dimensions for wall art.' ), array( 'Product options', 'Delivery at checkout', 'We prepare your order', 'Your order is prepared for dispatch.', 'Where can I see delivery options?', 'Delivery options are shown at checkout.', 'Check the product options and description for dimensions or sizing.' ), $gl_source );
 	}
+	if ( 'marketplace-layout' === $gl_slug ) {
+		$gl_source = preg_replace( '~^\[gl_pdp_promo\].*\R|^\[gl_delivery_notice\s+tone="orange".*\R~m', '', $gl_source );
+		$gl_source = str_replace( 'Shipped within <strong>72 business hours</strong> • United States', 'See available delivery methods and estimates at checkout.', $gl_source );
+	}
 	$gl_context['blocks'][ $gl_slug ] = gl_seed_live_post( 'blocks', $gl_slug, $gl_title, gl_seed_render( $gl_source, $gl_context ) );
 }
 

@@ -65,6 +65,9 @@ if ( '0' === ( $args[0] ?? '1' ) ) {
 			gl_demo_expect( $gl_block->ID === (int) get_theme_mod( 'footer_block' ), 'Existing-store footer is not assigned.' );
 			gl_demo_check_page_accordions( $gl_block->post_content );
 		}
+		if ( 'marketplace-layout' === $gl_slug && get_post_meta( $gl_block->ID, '_gl_seed_hash', true ) === md5( $gl_block->post_content ) ) {
+			gl_demo_expect( ! has_shortcode( $gl_block->post_content, 'gl_pdp_promo' ) && ! str_contains( $gl_block->post_content, '72 business hours' ) && ! str_contains( $gl_block->post_content, 'December 19th' ), 'Existing-store Marketplace layout should not seed demo delivery offers.' );
+		}
 	}
 	$gl_menu = wp_get_nav_menu_object( 'Grainline Existing Store' );
 	$gl_locations = get_nav_menu_locations();
@@ -217,7 +220,7 @@ foreach ( array( 'footer', 'mega-apparel', 'mega-wall-art', 'pdp-story', 'pdp-la
 	if ( 'marketplace-layout' === $gl_slug ) {
 		$gl_market_id = $gl_block->ID;
 		if ( get_post_meta( $gl_market_id, '_gl_seed_hash', true ) === md5( $gl_block->post_content ) ) {
-			foreach ( array( 'ux_product_gallery', 'ux_product_add_to_cart', 'gl_market_description', 'gl_market_specs', 'gl_market_reviews', 'gl_market_products', 'gl_store_reviews' ) as $gl_tag ) {
+			foreach ( array( 'ux_product_gallery', 'ux_product_add_to_cart', 'gl_pdp_promo', 'gl_pdp_reassurance', 'gl_delivery_notice', 'gl_market_description', 'gl_market_specs', 'gl_market_reviews', 'gl_market_products', 'gl_market_help', 'gl_store_reviews' ) as $gl_tag ) {
 				gl_demo_expect( shortcode_exists( $gl_tag ) && has_shortcode( $gl_block->post_content, $gl_tag ), 'Missing Marketplace layout element: ' . $gl_tag );
 			}
 		}
