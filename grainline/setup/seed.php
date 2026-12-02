@@ -127,7 +127,7 @@ function gl_seed_post( $type, $slug, $title, $content, $extra = array() ) {
 
 function gl_seed_render( $text, $context ) {
 	return preg_replace_callback(
-		'/\{\{(img|src|url|block|ids):([^}]+)\}\}/',
+		'/\{\{(img|src|url|block|ids|html):([^}]+)\}\}/',
 		function ( $match ) use ( $context ) {
 			list( , $kind, $value ) = $match;
 			switch ( $kind ) {
@@ -136,6 +136,9 @@ function gl_seed_render( $text, $context ) {
 				case 'src':
 					return esc_url( (string) wp_get_attachment_url( gl_seed_asset( $value ) ) );
 				case 'url':
+					if ( isset( $context['urls'][ $value ] ) ) {
+						return esc_url( $context['urls'][ $value ] );
+					}
 					// "Shop" links follow the page chosen under WooCommerce > Settings > Products. Built from its
 					// path, not its permalink: that is the site root while the shop is still the front page.
 					if ( '/shop/' === $value && function_exists( 'wc_get_page_id' ) && wc_get_page_id( 'shop' ) > 0 ) {
@@ -149,12 +152,21 @@ function gl_seed_render( $text, $context ) {
 					return isset( $context['blocks'][ $value ] ) ? (string) $context['blocks'][ $value ] : '0';
 				case 'ids':
 					return isset( $context['ids'][ $value ] ) ? implode( ',', $context['ids'][ $value ] ) : '';
+				case 'html':
+					return $context['html'][ $value ] ?? '';
 			}
 			return '';
 		},
 		$text
 	);
 }
+
+if ( '0' === ( $args[0] ?? '1' ) ) {
+	require __DIR__ . '/seed-existing.php';
+	return;
+}
+
+delete_option( 'gl_existing_store' );
 
 // ---------------------------------------------------------------- Store basics.
 update_option( 'blogname', 'Grainline' );
@@ -466,7 +478,10 @@ $gl_locations['primary_mobile'] = $gl_menu_id;
 set_theme_mod( 'nav_menu_locations', $gl_locations );
 
 // ---------------------------------------------------------------- Flatsome Theme Options.
-$gl_mods = array(
+gl_seed_theme_mods( $gl_context['blocks'], wc_attribute_taxonomy_id_by_name( $gl_tax['color'] ) );
+
+function gl_seed_theme_mods( $blocks, $color_id, $overrides = array() ) {
+	$mods = array(
 	'site_logo'                   => gl_seed_asset( 'logo.png' ),
 	'site_logo_sticky'            => gl_seed_asset( 'logo.png' ),
 	'color_primary'               => '#FF6500',
@@ -533,7 +548,7 @@ $gl_mods = array(
 	'cart_icon'                   => 'basket',
 	'header_cart_sticky_footer'   => 1,
 	'mobile_overlay'              => 'right',
-	'footer_block'                => $gl_context['blocks']['footer'],
+	'footer_block'                => $blocks['footer'],
 	'footer_1'                    => 0,
 	'footer_2'                    => 0,
 	'footer_left_text'            => '',
@@ -542,7 +557,7 @@ $gl_mods = array(
 	'swatches'                    => 1,
 	'swatches_layout'             => 'stacked',
 	'swatches_color_selected'     => '#201100',
-	'swatches_box_attribute'      => (string) wc_attribute_taxonomy_id_by_name( $gl_tax['color'] ),
+	'swatches_box_attribute'      => (string) $color_id,
 	'swatches_box_layout'         => 'limit',
 	'swatches_box_limit'          => 6,
 	'swatches_box_shape'          => 'circle',
@@ -575,7 +590,7 @@ $gl_mods = array(
 	'related_products_pr_row'     => 4,
 	'related_products_pr_row_mobile' => 2,
 	'max_related_products'        => 8,
-	'404_block'                   => $gl_context['blocks']['page-404'],
+	'404_block'                   => $blocks['page-404'],
 	'cart_auto_refresh'           => 1,
 	'cart_sticky_sidebar'         => 1,
 	'cart_steps_numbers'          => 1,
@@ -585,9 +600,10 @@ $gl_mods = array(
 	'html_scripts_header'         => '',
 	'flatsome_lightbox'           => 1,
 	'lazy_load_images'            => 0,
-);
-foreach ( $gl_mods as $gl_key => $gl_value ) {
-	set_theme_mod( $gl_key, $gl_value );
+	);
+	foreach ( array_replace( $mods, $overrides ) as $key => $value ) {
+		set_theme_mod( $key, $value );
+	}
 }
 
 // ---------------------------------------------------------------- Shop sidebar filters.

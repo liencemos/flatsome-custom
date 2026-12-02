@@ -226,8 +226,12 @@ function gl_product_info_card( $show_review_link = true ) {
 	$help_url  = get_permalink( get_page_by_path( 'shipping-returns' ) );
 
 	$group = gl_accordion_group( 'product-info' );
-	$title = sprintf( /* translators: %s: order value. */ __( 'Free US shipping from %s', 'grainline' ), wp_strip_all_tags( wc_price( $threshold, array( 'decimals' => 0 ) ) ) );
-	$shipping = '<p>' . esc_html__( 'Made to order. Allow 2–4 business days before dispatch; see the policy for return eligibility.', 'grainline' ) . '</p>';
+	$title = $threshold > 0
+		? sprintf( /* translators: %s: order value. */ __( 'Free US shipping from %s', 'grainline' ), wp_strip_all_tags( wc_price( $threshold, array( 'decimals' => 0 ) ) ) )
+		: __( 'Delivery', 'grainline' );
+	$shipping = '<p>' . esc_html( get_option( 'gl_existing_store' )
+		? __( 'Available delivery options are shown at checkout.', 'grainline' )
+		: __( 'Made to order. Allow 2–4 business days before dispatch; see the policy for return eligibility.', 'grainline' ) ) . '</p>';
 	if ( $help_url ) {
 		$shipping .= '<p><a href="' . esc_url( $help_url ) . '">' . esc_html__( 'Shipping & Return Details', 'grainline' ) . '</a></p>';
 	}
@@ -273,7 +277,7 @@ function gl_product_info_card( $show_review_link = true ) {
  * Editable story band: UX Block "pdp-story" (Flatsome > UX Blocks).
  */
 function gl_product_story() {
-	$block = get_page_by_path( 'pdp-story', OBJECT, 'blocks' );
+	$block = get_page_by_path( gl_store_block_slug( 'pdp-story' ), OBJECT, 'blocks' );
 	if ( $block && 'publish' === $block->post_status ) {
 		echo '<div class="gl-product-story">' . do_shortcode( '[block id="' . (int) $block->ID . '"]' ) . '</div>';
 	}

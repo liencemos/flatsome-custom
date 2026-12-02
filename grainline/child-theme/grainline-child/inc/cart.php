@@ -84,7 +84,7 @@ add_action( 'woocommerce_before_cart_table', 'gl_bag_heading', 1 );
  * Replace WooCommerce's empty-cart message with the editable "bag-empty" UX Block.
  */
 function gl_bag_empty() {
-	$block = get_page_by_path( 'bag-empty', OBJECT, 'blocks' );
+	$block = get_page_by_path( gl_store_block_slug( 'bag-empty' ), OBJECT, 'blocks' );
 	if ( ! $block || 'publish' !== $block->post_status || '' === trim( $block->post_content ) || ! shortcode_exists( 'block' ) ) {
 		return;
 	}

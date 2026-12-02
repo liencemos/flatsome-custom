@@ -37,6 +37,29 @@ function gl_demo_check_page_accordions( $content ) {
 }
 
 gl_demo_expect( 'grainline-child' === get_stylesheet() && 'flatsome' === get_template(), 'Active theme is not Grainline + Flatsome.' );
+if ( '0' === ( $args[0] ?? '1' ) ) {
+	gl_demo_expect( (bool) get_option( 'gl_existing_store' ), 'Existing-store mode was not enabled.' );
+	foreach ( array( 'home', 'help' ) as $gl_slug ) {
+		$gl_page = get_page_by_path( 'grainline-' . $gl_slug, OBJECT, 'page' );
+		gl_demo_expect( $gl_page && 'publish' === $gl_page->post_status && ! str_contains( $gl_page->post_content, '{{' ), 'Invalid existing-store page: ' . $gl_slug );
+		if ( 'home' === $gl_slug ) {
+			gl_demo_expect( 'page' === get_option( 'show_on_front' ) && $gl_page->ID === (int) get_option( 'page_on_front' ), 'Existing-store home is not the front page.' );
+		}
+	}
+	foreach ( array( 'footer', 'pdp-story', 'pdp-layout', 'page-404', 'bag-empty' ) as $gl_slug ) {
+		$gl_block = get_page_by_path( 'grainline-' . $gl_slug, OBJECT, 'blocks' );
+		gl_demo_expect( $gl_block && 'publish' === $gl_block->post_status && ! str_contains( $gl_block->post_content, '{{' ), 'Invalid existing-store UX Block: ' . $gl_slug );
+		if ( 'footer' === $gl_slug ) {
+			gl_demo_expect( $gl_block->ID === (int) get_theme_mod( 'footer_block' ), 'Existing-store footer is not assigned.' );
+			gl_demo_check_page_accordions( $gl_block->post_content );
+		}
+	}
+	$gl_menu = wp_get_nav_menu_object( 'Grainline Existing Store' );
+	$gl_locations = get_nav_menu_locations();
+	gl_demo_expect( $gl_menu && (int) ( $gl_locations['primary'] ?? 0 ) === (int) $gl_menu->term_id && (int) ( $gl_locations['primary_mobile'] ?? 0 ) === (int) $gl_menu->term_id, 'Existing-store primary menus are not assigned.' );
+	WP_CLI::success( 'Grainline existing-store checks passed: home, UX Blocks, footer and menus; sample product and commerce checks skipped.' );
+	return;
+}
 gl_demo_expect( 'USD' === get_option( 'woocommerce_currency' ) && 'US:NY' === get_option( 'woocommerce_default_country' ), 'Store currency or country mismatch.' );
 gl_demo_expect( '/%postname%/' === get_option( 'permalink_structure' ), 'Permalink mismatch.' );
 gl_demo_expect( get_theme_mod( 'smof_init' ) && get_theme_mod( 'swatches' ) && ! get_theme_mod( 'disable_quick_view' ), 'Flatsome commerce options were not applied.' );

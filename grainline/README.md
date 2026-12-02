@@ -12,6 +12,45 @@ bash grainline/setup/setup.sh
 
 The installer copies the theme, mockups and UX Builder exports, seeds the content, then runs `check-demo.php`. Re-running updates seeded catalog data by SKU and keeps published page and block edits. It is not a production migration. The demo uses US shipping only, $6 flat rate, free shipping from $75, `HELLO10`, and cash on delivery. There are no live payment integrations or marketing email provider.
 
+## Deploy to an existing site (CloudPanel)
+
+Test on staging first. SSH in as the CloudPanel **site user** (not root), confirm the WordPress path and active theme, and make a private backup outside the public document root. Use a maintenance window for the live cutover so orders do not arrive during backup or rollback.
+
+```bash
+SITE="/home/<site-user>/htdocs/<domain>"
+BACKUP="$HOME/grainline-backup-$(date +%Y%m%d-%H%M%S)"
+umask 077
+mkdir -p "$BACKUP"
+wp --path="$SITE" option get stylesheet > "$BACKUP/old-theme.txt"
+wp --path="$SITE" db export "$BACKUP/database.sql"
+THEMES="$(wp --path="$SITE" eval 'echo get_theme_root();')"
+tar -C "$THEMES" -czf "$BACKUP/themes.tar.gz" .
+```
+
+Upload or clone the reviewed Grainline package outside the document root. Keep WooCommerce active and use an installed, licensed Flatsome parent. From the package root:
+
+```bash
+WP=wp WP_PATH="$SITE" GRAINLINE_SAMPLE_PRODUCTS=0 bash grainline/setup/setup.sh
+```
+
+`WP` is an executable name or path; pass the WordPress directory separately in `WP_PATH`. This mode activates the child theme and selects the new Grainline home page, footer, and primary menus. It uses existing nonempty top-level product categories (including existing Grainline departments, if present); if there are none, the menu still links to the configured Shop page. It does not install a sample catalog, assign the new product layout, or replace existing pricing, currencies, tax, shipping, payment, coupons, WooCommerce pages, or permalink settings. Existing page and menu records remain available. Review Grainline branding/imagery, support content, navigation, checkout, and payment behavior on staging before switching traffic.
+
+**Optional: reset old Flatsome settings.** After backing up and activating Grainline, review the dry-run output before applying. This drops the *specified inactive stylesheet’s* Theme Options and menu-location assignments, not menu objects or menu items. It unassigns legacy non-Grainline per-product Flatsome layouts without deleting the UX Blocks, products, or other product fields. It does not clear category-level layout assignments. Skip this step if you may still rely on the old settings.
+
+```bash
+OLD_THEME="$(cat "$BACKUP/old-theme.txt")"
+wp --path="$SITE" eval-file grainline/setup/reset-old-theme.php "$OLD_THEME"
+wp --path="$SITE" eval-file grainline/setup/reset-old-theme.php "$OLD_THEME" -- --apply
+```
+
+**Rollback:** If switching themes is enough, reactivate the previous theme, restore the old homepage and verify navigation. To also undo database changes, put the site in maintenance mode and restore the theme archive and database backup, then clear caches. A database restore also discards orders, accounts, and edits made since export; do not import an old backup over new orders without a recovery plan.
+
+```bash
+tar -C "$THEMES" -xzf "$BACKUP/themes.tar.gz"
+wp --path="$SITE" db import "$BACKUP/database.sql"
+wp --path="$SITE" cache flush
+```
+
 ## Edit the storefront
 
 - **Pages → Home → Edit with UX Builder**: storefront sections and product rails.

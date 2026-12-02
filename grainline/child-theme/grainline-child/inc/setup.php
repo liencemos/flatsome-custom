@@ -45,8 +45,21 @@ function gl_setting( $key ) {
 		'promo_line_1'            => 'Free US shipping on orders of $75 or more',
 		'promo_line_2'            => 'Take 10% off your first order with code HELLO10',
 	);
+	if ( get_option( 'gl_existing_store' ) ) {
+		$defaults = array_replace( $defaults, array(
+			'free_shipping_threshold' => 0,
+			'welcome_code'            => '',
+			'welcome_percent'         => 0,
+			'promo_line_1'            => __( 'Explore the collection', 'grainline' ),
+			'promo_line_2'            => '',
+		) );
+	}
 	$settings = apply_filters( 'gl_settings', $defaults );
 	return isset( $settings[ $key ] ) ? $settings[ $key ] : null;
+}
+
+function gl_store_block_slug( $slug ) {
+	return get_option( 'gl_existing_store' ) ? 'grainline-' . $slug : $slug;
 }
 
 // "$34" instead of "$34.00"; prices with cents keep them.
