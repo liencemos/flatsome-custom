@@ -158,6 +158,24 @@ while ( $gl_color_swatches->next_tag( array( 'class_name' => 'ux-swatch--color' 
 }
 gl_demo_expect( $gl_color_count > 0, 'No Flatsome color radios were rendered.' );
 
+$gl_import_sample = new WC_Product_Variable();
+$gl_import_sample->update_meta_data( '_gl_shopify_product_id', '123' );
+$gl_import_color = new WP_Term( (object) array( 'term_id' => 0, 'slug' => 'navy-khaki', 'name' => 'Navy/Khaki', 'description' => '' ) );
+$gl_import_swatch = new WP_HTML_Tag_Processor(
+	apply_filters( 'flatsome_swatch_html', '', $gl_import_color, 'ux_color', array(
+		'product' => $gl_import_sample,
+		'attribute' => 'pa_color',
+		'selected' => 'navy-khaki',
+		'swatches' => array( 'use_variation_image' => false ),
+	) )
+);
+gl_demo_expect(
+	$gl_import_swatch->next_tag( array( 'class_name' => 'ux-swatch--label' ) ) &&
+	'Navy/Khaki' === $gl_import_swatch->get_attribute( 'data-name' ) &&
+	'true' === $gl_import_swatch->get_attribute( 'aria-checked' ),
+	'An imported color without a hex value must render as a selectable label.'
+);
+
 global $post, $product;
 $gl_previous_post = $post;
 $gl_previous_product = $product;

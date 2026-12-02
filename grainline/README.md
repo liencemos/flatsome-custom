@@ -59,6 +59,17 @@ wp --path="$SITE" db import "$BACKUP/database.sql"
 wp --path="$SITE" cache flush
 ```
 
+## Import a Shopify collection into Headwear
+
+Run WP-CLI on staging as the WordPress site user. The target name or slug selects a category directly under the existing `Headwear` term; the importer creates it if needed. Import only a catalog you have permission to use.
+
+```sh
+wp --path="$SITE" eval-file grainline/setup/import-shopify-collection.php https://thegoodshirts.com/collections/hats Hats -- --limit=3
+# Omit `-- --limit=3` for the full collection.
+```
+
+The importer downloads the public Shopify JSON and media via WordPress, retains Shopify IDs for updates, and preserves the source's availability and numeric prices (no currency conversion). A Shopify product with only the placeholder “Default Title” becomes a simple WooCommerce product. A conflicting SKU is kept in source metadata, not assigned twice. Unrecognized color shades remain selectable as labels. The importer doesn't change store settings or menus. A fetch failure stops before any writes; if individual media or product errors occur, resolve them and rerun. Large collections can take time to download and generate thumbnails.
+
 ## Edit the storefront
 
 - **Pages → Home → Edit with UX Builder**: storefront sections and product rails.

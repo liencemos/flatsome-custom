@@ -106,6 +106,19 @@ add_filter(
 	3
 );
 
+add_filter(
+	'flatsome_swatch_html',
+	function ( $html, $term, $type, $args ) {
+		$meta = array( 'ux_color' => 'ux_color', 'ux_image' => 'ux_image' );
+		if ( isset( $meta[ $type ] ) && $args['product']->get_meta( '_gl_shopify_product_id' ) && ! get_term_meta( $term->term_id, $meta[ $type ], true ) ) {
+			return \Flatsome\Extensions\swatches()->frontend()->swatch_html( '', $term, 'ux_label', $args );
+		}
+		return $html;
+	},
+	11,
+	4
+);
+
 // The Size label gets a Size Guide link. Flatsome's stacked swatch layout prints the selected value next to each label.
 add_action(
 	'woocommerce_before_variations_form',
