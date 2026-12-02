@@ -228,6 +228,23 @@ foreach ( array( 'footer', 'mega-apparel', 'mega-wall-art', 'pdp-story', 'pdp-la
 }
 $gl_tote = get_page_by_path( 'market-loop-tote', OBJECT, 'product' );
 gl_demo_expect( $gl_tote && metadata_exists( 'post', $gl_tote->ID, '_gl_pdp_layout_seeded' ), 'Missing Marketplace layout seed state: market-loop-tote' );
+$gl_previous_product = $GLOBALS['product'] ?? null;
+$gl_tote_product = wc_get_product( $gl_tote->ID );
+$GLOBALS['product'] = $gl_tote_product;
+$gl_copy_html = gl_market_description();
+$GLOBALS['product'] = $gl_tote_product;
+$gl_spec_html = gl_market_specs();
+foreach ( array_filter( array( $gl_copy_html, $gl_spec_html ) ) as $gl_html ) {
+	gl_demo_expect( 1 === preg_match( '/aria-controls="([^"]+)"[^>]*data-less=/', $gl_html, $gl_control ) && str_contains( $gl_html, 'id="' . $gl_control[1] . '"' ), 'Marketplace disclosure does not point to its content.' );
+}
+gl_demo_expect( str_contains( $gl_spec_html, 'gl-market-spec-search' ) && str_contains( $gl_spec_html, 'GL-MARKET-LOOP-TOTE' ), 'Marketplace specs lack searchable stock information.' );
+$gl_hash = $gl_tote_product->get_meta( '_gl_market_description_hash' );
+if ( hash( 'sha256', $gl_tote_product->get_description( 'edit' ) ) === $gl_hash ) {
+	gl_demo_expect( str_contains( $gl_copy_html, '<ul>' ) && str_word_count( wp_strip_all_tags( $gl_copy_html ) ) >= 400, 'Marketplace sample description must have long copy and an advantages list.' );
+}
+$GLOBALS['product'] = new WC_Product_Simple();
+gl_demo_expect( '' === gl_market_description() && '' === gl_market_specs(), 'Empty Marketplace description/specs should not render headings or controls.' );
+$GLOBALS['product'] = $gl_previous_product;
 $gl_saved = flatsome_get_single_product_block( wc_get_product( $gl_tote->ID ) );
 if ( $gl_market_id === (int) $gl_saved ) {
 	gl_demo_expect( $gl_market_id === (int) ( flatsome_product_block( $gl_tote->ID )['id'] ?? 0 ), 'Flatsome did not resolve the seeded Marketplace layout.' );

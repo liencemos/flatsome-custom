@@ -49,6 +49,22 @@
 .gl-market-section, .gl-review-section { border-top: 1px solid var(--gl-line); padding: 20px 0; scroll-margin-top: 95px; }
 .gl-market-section h2, .gl-review-section h2 { font-size: clamp(19px, 2vw, 26px); }
 .gl-market-section summary, .gl-sample-reviews summary { cursor: pointer; width: fit-content; color: var(--gl-navy); font-weight: 700; margin-bottom: 12px; }
+.gl-market-copy { position: relative; line-height: 1.55; }
+.gl-market-copy > div { display: flow-root; }
+.gl-market-copy--collapsed { max-height: 8lh; overflow: clip; }
+.gl-market-copy--collapsed::after { content: ""; position: absolute; inset: auto 0 0; height: 2lh; background: linear-gradient(transparent, var(--gl-page)); pointer-events: none; }
+.gl-market-section .gl-market-toggle { display: inline-flex; align-items: center; gap: 12px; margin: 14px 0 0; min-height: 44px; padding: 0 16px; border: 1px solid currentColor; border-radius: 10px; color: var(--gl-ink); background: transparent; text-transform: none; }
+.gl-market-section .gl-market-toggle:hover { color: var(--gl-ink); background: var(--gl-cream); }
+.gl-market-section .gl-market-toggle:focus-visible, .gl-market-section .gl-market-spec-search:focus-visible { outline: 2px solid var(--gl-navy); outline-offset: 3px; }
+.gl-market-toggle::before { content: ""; width: 8px; height: 8px; margin-top: -3px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.gl-market-toggle[aria-expanded="true"]::before { margin-top: 4px; transform: rotate(225deg); }
+.gl-market-section .gl-market-spec-search { height: 44px; border-radius: 24px; box-shadow: none; padding: 0 16px; }
+.gl-market-spec-group h3 { margin-bottom: 6px; font-size: 16px; }
+.gl-market-spec-group table { table-layout: fixed; margin-bottom: 14px; }
+.gl-market-spec-group :is(th, td) { padding: 8px 12px; border: 0; color: var(--gl-ink); font-size: 14px; overflow-wrap: anywhere; }
+.gl-market-spec-group th { width: 47%; }
+.gl-market-spec-group tr:nth-child(odd of :not([hidden])) { background: var(--gl-cream); }
+.gl-market-description [hidden], .gl-market-specs [hidden] { display: none !important; }
 .gl-market-products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .gl-market-bottom .gl-market-products { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .gl-market-products li { background: var(--gl-card); border-radius: var(--gl-radius); margin: 0; padding: 8px; overflow-wrap: anywhere; }

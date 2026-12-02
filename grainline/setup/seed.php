@@ -125,6 +125,26 @@ function gl_seed_post( $type, $slug, $title, $content, $extra = array() ) {
 	return (int) $id;
 }
 
+function gl_seed_marketplace_example( $product, $example, $original_sha256 ) {
+	$current = hash( 'sha256', $product->get_description( 'edit' ) );
+	$seeded  = $product->get_meta( '_gl_market_description_hash', true, 'edit' );
+	if ( $current === ( $seeded ?: $original_sha256 ) ) {
+		$paragraph = static function ( $text ) {
+			return '<p>' . esc_html( $text ) . '</p>';
+		};
+		$html = implode( "\n", array_map( $paragraph, $example['paragraphs'] ) )
+			. "\n<h3>" . esc_html( $example['advantages_title'] ) . "</h3>\n<ul>";
+		foreach ( $example['advantages'] as $advantage ) {
+			$html .= '<li>' . esc_html( $advantage ) . '</li>';
+		}
+		$product->set_description( $html . "</ul>\n" . $paragraph( $example['closing'] ) );
+		$product->update_meta_data( '_gl_market_description_hash', hash( 'sha256', $product->get_description( 'edit' ) ) );
+	}
+	if ( ! $product->meta_exists( '_gl_market_specs' ) ) {
+		$product->add_meta_data( '_gl_market_specs', $example['specs'], true );
+	}
+}
+
 function gl_seed_render( $text, $context ) {
 	if ( isset( $context['brand'] ) && 'Grainline' !== $context['brand'] ) {
 		$brand = strtr( esc_html( $context['brand'] ), array( '[' => '&#91;', ']' => '&#93;' ) );
@@ -329,7 +349,14 @@ foreach ( $gl_catalog['designs'] as $gl_index => $gl_item ) {
 	$gl_product->set_catalog_visibility( 'visible' );
 	$gl_product->set_featured( ! empty( $gl_item['featured'] ) );
 	$gl_product->set_short_description( $gl_item['short'] );
-	$gl_product->set_description( '<p>' . esc_html( $gl_item['highlight'] ) . '</p>' );
+	$gl_default_description = '<p>' . esc_html( $gl_item['highlight'] ) . '</p>';
+	$gl_example = $gl_catalog['marketplace_examples'][ $gl_item['slug'] ] ?? null;
+	if ( ! $gl_example || ! $gl_id ) {
+		$gl_product->set_description( $gl_default_description );
+	}
+	if ( $gl_example ) {
+		gl_seed_marketplace_example( $gl_product, $gl_example, hash( 'sha256', $gl_default_description ) );
+	}
 	$gl_product->set_attributes( $gl_attributes );
 	// A complete default (product, colour and size) shows a real price and photo as soon as the page opens.
 	$gl_product->set_default_attributes( array_intersect_key( array( $gl_tax['style'] => $gl_item['default'][0], $gl_tax['color'] => $gl_item['default'][1], $gl_tax['size'] => sanitize_title( $gl_item['default'][2] ) ), array_flip( $gl_variation_keys ) ) );
@@ -432,6 +459,17 @@ $gl_hats = get_posts( array(
 $gl_assignments = array( 'switchback-tee' => 'pdp-layout', 'high-desert-print' => 'pdp-layout', 'market-loop-tote' => 'marketplace-layout' );
 if ( $gl_hats ) {
 	$gl_assignments[ $gl_hats[0]->post_name ] = 'marketplace-layout';
+}
+foreach ( $gl_catalog['marketplace_examples'] as $gl_slug => $gl_example ) {
+	if ( empty( $gl_example['shopify_id'] ) ) {
+		continue;
+	}
+	$gl_demo_product = get_page_by_path( $gl_slug, OBJECT, 'product' );
+	$gl_hat = $gl_demo_product ? wc_get_product( $gl_demo_product->ID ) : false;
+	if ( $gl_hat && 'thegoodshirts.com' === $gl_hat->get_meta( '_gl_shopify_host' ) && $gl_example['shopify_id'] === (string) $gl_hat->get_meta( '_gl_shopify_product_id' ) ) {
+		gl_seed_marketplace_example( $gl_hat, $gl_example, $gl_example['original_sha256'] );
+		$gl_hat->save();
+	}
 }
 foreach ( $gl_assignments as $gl_slug => $gl_layout_slug ) {
 	$gl_demo_product = get_page_by_path( $gl_slug, OBJECT, 'product' );

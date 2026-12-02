@@ -31,14 +31,73 @@ function gl_market_save() {
 	return $product instanceof WC_Product ? '<button type="button" hidden class="button is-outline gl-market-save" data-product="' . esc_attr( $product->get_id() ) . '" aria-pressed="false"><span aria-hidden="true">♡</span> ' . esc_html__( 'Save for later', 'grainline' ) . '</button>' : '';
 }
 
+function gl_market_disclosure_button( $id ) {
+	wp_enqueue_script( 'gl-market-details', GL_URL . '/assets/js/market-details.js', array(), (string) filemtime( GL_DIR . '/assets/js/market-details.js' ), true );
+	return '<button class="button gl-market-toggle" type="button" hidden aria-expanded="false" aria-controls="' . esc_attr( $id )
+		. '" data-less="' . esc_attr__( 'Show less', 'grainline' ) . '"><span class="gl-market-toggle-label">' . esc_html__( 'Show more', 'grainline' ) . '</span></button>';
+}
+
 function gl_market_description() {
 	global $product;
 	if ( ! $product instanceof WC_Product || '' === trim( $product->get_description() ) ) {
 		return '';
 	}
-	return '<section class="gl-market-section"><h2>' . esc_html__( 'Product description', 'grainline' ) . '</h2>'
-		. '<details><summary>' . esc_html__( 'Show full description', 'grainline' ) . '</summary>'
-		. apply_filters( 'the_content', $product->get_description() ) . '</details></section>';
+	$id = wp_unique_id( 'gl-market-copy-' );
+	return '<section class="gl-market-section gl-market-description"><h2>' . esc_html__( 'Product description', 'grainline' ) . '</h2>'
+		. '<div class="gl-market-copy" id="' . esc_attr( $id ) . '"><div>' . apply_filters( 'the_content', $product->get_description() )
+		. '</div></div>' . gl_market_disclosure_button( $id ) . '</section>';
+}
+
+function gl_market_spec_groups( $product ) {
+	$rows = array();
+	if ( apply_filters( 'wc_product_enable_dimensions_display', $product->has_weight() || $product->has_dimensions() ) ) {
+		if ( $product->has_weight() ) {
+			$rows['weight'] = array( 'label' => __( 'Weight', 'woocommerce' ), 'value' => esc_html( wc_format_weight( $product->get_weight() ) ) );
+		}
+		if ( $product->has_dimensions() ) {
+			$rows['dimensions'] = array( 'label' => __( 'Dimensions', 'woocommerce' ), 'value' => esc_html( wc_format_dimensions( $product->get_dimensions( false ) ) ) );
+		}
+	}
+	foreach ( array_filter( $product->get_attributes(), 'wc_attributes_array_filter_visible' ) as $attribute ) {
+		$values = $attribute->is_taxonomy()
+			? wc_get_product_terms( $product->get_id(), $attribute->get_name(), array( 'fields' => 'names' ) )
+			: $attribute->get_options();
+		if ( $values ) {
+			$rows[ 'attribute_' . sanitize_title_with_dashes( $attribute->get_name() ) ] = array(
+				'label' => wc_attribute_label( $attribute->get_name(), $product ),
+				'value' => apply_filters( 'woocommerce_attribute', esc_html( implode( ', ', $values ) ), $attribute, array_map( 'esc_html', $values ) ),
+			);
+		}
+	}
+	$rows = apply_filters( 'woocommerce_display_product_attributes', $rows, $product );
+	$measurements = array_intersect_key( $rows, array_flip( array( 'weight', 'dimensions' ) ) );
+	$basic = array();
+	foreach ( array(
+		__( 'SKU', 'woocommerce' ) => $product->get_sku(),
+		__( 'GTIN / EAN', 'grainline' ) => is_callable( array( $product, 'get_global_unique_id' ) ) ? $product->get_global_unique_id() : '',
+	) as $label => $value ) {
+		if ( '' !== (string) $value ) {
+			$basic[] = array( 'label' => $label, 'value' => esc_html( $value ) );
+		}
+	}
+	$details = array();
+	$metadata = (array) $product->get_meta( '_gl_market_specs' );
+	foreach ( array(
+		'material' => __( 'Material', 'grainline' ),
+		'decoration' => __( 'Print / decoration method', 'grainline' ),
+		'care' => __( 'Care', 'grainline' ),
+		'fit' => __( 'Fit', 'grainline' ),
+		'blank_origin' => __( 'Blank product origin', 'grainline' ),
+	) as $key => $label ) {
+		if ( isset( $metadata[ $key ] ) && is_string( $metadata[ $key ] ) && '' !== trim( $metadata[ $key ] ) ) {
+			$details[] = array( 'label' => $label, 'value' => esc_html( $metadata[ $key ] ) );
+		}
+	}
+	return array_filter( array(
+		__( 'Basic information', 'grainline' ) => array_merge( $basic, $measurements ),
+		__( 'Product options', 'grainline' ) => array_diff_key( $rows, $measurements ),
+		__( 'Materials and care', 'grainline' ) => $details,
+	) );
 }
 
 function gl_market_specs() {
@@ -46,9 +105,25 @@ function gl_market_specs() {
 	if ( ! $product instanceof WC_Product ) {
 		return '';
 	}
-	$table = gl_pdp_capture( static function () use ( $product ) { wc_display_product_attributes( $product ); } );
-	return '' === trim( $table ) ? '' : '<section class="gl-market-section"><h2>' . esc_html__( 'Product specifications', 'grainline' )
-		. '</h2><details><summary>' . esc_html__( 'Show all specifications', 'grainline' ) . '</summary>' . $table . '</details></section>';
+	$groups = gl_market_spec_groups( $product );
+	if ( ! $groups ) {
+		return '';
+	}
+	$id = wp_unique_id( 'gl-market-specs-' );
+	$search = __( 'Search for features?', 'grainline' );
+	$html = '<section class="gl-market-section gl-market-specs"><h2>' . esc_html__( 'Product specifications', 'grainline' )
+		. '</h2><input type="search" hidden class="gl-market-spec-search" aria-label="' . esc_attr( $search ) . '" placeholder="' . esc_attr( $search )
+		. '" aria-controls="' . esc_attr( $id ) . '"><p class="gl-market-spec-empty" hidden role="status">' . esc_html__( 'No matching features.', 'grainline' )
+		. '</p><div id="' . esc_attr( $id ) . '">';
+	foreach ( $groups as $heading => $rows ) {
+		$heading_id = wp_unique_id( 'gl-market-spec-group-' );
+		$html .= '<div class="gl-market-spec-group"><h3 id="' . esc_attr( $heading_id ) . '">' . esc_html( $heading ) . '</h3><table aria-labelledby="' . esc_attr( $heading_id ) . '"><tbody>';
+		foreach ( $rows as $row ) {
+			$html .= '<tr><th scope="row">' . esc_html( $row['label'] ) . '</th><td>' . wp_kses_post( $row['value'] ) . '</td></tr>';
+		}
+		$html .= '</tbody></table></div>';
+	}
+	return $html . '</div>' . gl_market_disclosure_button( $id ) . '</section>';
 }
 
 function gl_market_help() {

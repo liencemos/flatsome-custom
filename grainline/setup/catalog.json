@@ -1,4 +1,52 @@
 {
+  "marketplace_examples": {
+    "market-loop-tote": {
+      "paragraphs": [
+        "The Market Loop Tote is a canvas carryall for the errands that turn into an afternoon out. The graphic gives it the look of a print you might pick up at a small weekend market, but the shape is deliberately simple. Take it to the library, fold it into your usual bag before heading out, or keep it by the door for the next trip to the corner store.",
+        "Choose the size around what you actually carry. The 13 × 13 inch option is a good starting point for a paperback, a small notebook, and the little things that usually end up in your hands. The 16 × 16 inch option gives that same everyday kit more breathing room. The 18 × 18 inch option is worth a look if your outings often include a spare layer or several market finds. Check the size guide against a bag you already use rather than relying on the product photo for scale.",
+        "Canvas has a more casual feel than a structured handbag. When the tote is empty, it can lie flat or fold into a larger bag instead of taking up a compartment of its own. When you load it, put flatter items against the side first and keep pointy corners away from anything delicate. For produce or anything that might leak, use a separate pouch or container inside.",
+        "The artwork is the detail that makes this an easy gift for someone who likes useful things. Slip in a bookstore gift card, a small print, or a handwritten note, and the tote becomes part of the gift instead of disposable wrapping. The same simple shape works with a tee and jeans, a rain jacket, or whatever you happen to throw on for a quick errand."
+      ],
+      "advantages_title": "Advantages of the Market Loop Tote",
+      "advantages": [
+        "Three square sizes let you choose between a compact book bag and a roomier everyday carryall.",
+        "The soft canvas folds flat for a drawer, suitcase, or the bottom of a backpack.",
+        "The printed graphic adds character without introducing another pocket, closure, or piece of hardware to manage.",
+        "A straightforward open shape makes it easy to see what you packed or to slide in a last-minute purchase."
+      ],
+      "closing": "To freshen up the tote after a busy week, shake out crumbs, spot-clean the affected area with a soft cloth, and let it air dry. The listed sizes are there to help with fit; they are not a weight rating. For heavy or fragile purchases, pack a bag designed for that load.",
+      "specs": {
+        "material": "Canvas",
+        "decoration": "Printed graphic",
+        "care": "Spot clean and air dry"
+      }
+    },
+    "call-me-annie-the-way-i-am-slaying-these-younglings-hat": {
+      "shopify_id": "10512212132098",
+      "original_sha256": "f8470a4405b4ce9cb022be55ae845921650251897d4222cf26d31558f719e746",
+      "paragraphs": [
+        "The Call Me Annie cap has the shape of an everyday baseball hat and the punch line of something you might hear from a friend on a movie night. The embroidered lettering takes up the front of the cap, so the joke is the first thing you see. The rest of the design keeps things quiet: a curved brim, a low crown, and an adjustable fabric strap at the back.",
+        "This is an unstructured six-panel cap, which means the crown is soft rather than standing up on its own. If you like a cap to sit close to your head instead of holding a tall, squared-off silhouette, that is the main difference to look for in the photos. The visor comes pre-curved, so there is no need to bend a flat brim to get the profile shown.",
+        "The matching fabric strap slides through a metal buckle with an antique brass finish. The stated head circumference range is 21.65 to 25.19 inches, or 55 to 64 centimeters. To check the fit, wrap a soft measuring tape where the band of a cap normally sits. Keep the tape level across the forehead and around the back of the head, then compare the measurement to that range. This is especially useful if you are choosing a gift and cannot try the cap on.",
+        "Try the color selector to compare the lettering against each available fabric option. A solid shade keeps the focus on the front graphic, while a two-tone option adds contrast around the brim. The product photos are the best guide to how those panels are arranged. It is the sort of cap you can wear with a plain tee without having to coordinate the rest of the outfit around the joke."
+      ],
+      "advantages_title": "Advantages of the Call Me Annie Hat",
+      "advantages": [
+        "An adjustable fabric strap offers more flexibility than a fixed-size band.",
+        "A soft, low-profile cotton crown sits closer to the head than a tall structured cap.",
+        "The pre-curved visor gives the hat a familiar shape straight out of the package.",
+        "Embroidered lettering adds texture and keeps the design readable against the cap fabric."
+      ],
+      "closing": "For everyday upkeep, gently spot-clean marks rather than soaking the whole cap. Avoid scrubbing across the lettering, and let the cap air dry with the crown supported so it keeps its shape. When traveling, tuck a soft shirt inside the crown if you want to help it keep that shape in your bag. The blank cap is sourced from China and Myanmar; that describes the blank itself, not a claim about where the embroidery was added.",
+      "specs": {
+        "material": "100% cotton",
+        "decoration": "Embroidery",
+        "care": "Spot clean and air dry",
+        "fit": "Adjustable, 55–64 cm head circumference",
+        "blank_origin": "China and Myanmar"
+      }
+    }
+  },
   "colors": {
     "black": [
       "Black",
