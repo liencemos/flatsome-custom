@@ -17,6 +17,10 @@ function gl_seed_live_post( $type, $slug, $title, $content, $extra = array() ) {
 }
 
 $gl_shop = wc_get_page_permalink( 'shop' );
+$gl_shop_id = wc_get_page_id( 'shop' );
+if ( $gl_shop_id > 0 && 'page' === get_option( 'show_on_front' ) && $gl_shop_id === (int) get_option( 'page_on_front' ) && $gl_shop === home_url( '/' ) ) {
+	$gl_shop = _get_page_link( $gl_shop_id );
+}
 $gl_departments = get_terms( array( 'taxonomy' => 'product_cat', 'parent' => 0, 'hide_empty' => true, 'pad_counts' => true ) );
 if ( is_wp_error( $gl_departments ) ) {
 	WP_CLI::error( $gl_departments );
