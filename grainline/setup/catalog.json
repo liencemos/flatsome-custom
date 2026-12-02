@@ -1,4 +1,18 @@
 {
+  "home_themes": {
+    "open-road": {
+      "name": "Open Road",
+      "products": ["switchback-tee", "trail-marker-cap", "open-road-sticker", "high-desert-print"]
+    },
+    "after-hours": {
+      "name": "After Hours",
+      "products": ["night-shift-hoodie", "embers-beanie", "blue-hour-canvas"]
+    },
+    "color-studies": {
+      "name": "Color Studies",
+      "products": ["little-orbit-tee", "market-loop-tote", "soft-signal-pillow", "slow-sunday-blanket"]
+    }
+  },
   "marketplace_examples": {
     "market-loop-tote": {
       "paragraphs": [

@@ -296,6 +296,18 @@ $gl_styles = array( 'casual' => 'Casual', 'sport' => 'Sport', 'graphic' => 'Grap
 foreach ( $gl_styles as $gl_slug => $gl_name ) {
 	gl_seed_term( 'product_tag', $gl_name, $gl_slug );
 }
+$gl_theme_urls = array();
+$gl_design_themes = array();
+foreach ( $gl_catalog['home_themes'] as $gl_slug => $gl_theme ) {
+	$gl_term_id = gl_seed_term( 'product_tag', $gl_theme['name'], $gl_slug );
+	$gl_term_url = get_term_link( $gl_term_id, 'product_tag' );
+	if ( ! is_wp_error( $gl_term_url ) ) {
+		$gl_theme_urls[ '/product-tag/' . $gl_slug . '/' ] = $gl_term_url;
+	}
+	foreach ( $gl_theme['products'] as $gl_design_slug ) {
+		$gl_design_themes[ $gl_design_slug ][] = $gl_term_id;
+	}
+}
 
 // Print-to-order designs: one product per design, sold as Product (style) x Color x Size.
 // A variation exists only for the colours and sizes its style comes in, priced at the style price plus the size surcharge.
@@ -361,7 +373,11 @@ foreach ( $gl_catalog['designs'] as $gl_index => $gl_item ) {
 	// A complete default (product, colour and size) shows a real price and photo as soon as the page opens.
 	$gl_product->set_default_attributes( array_intersect_key( array( $gl_tax['style'] => $gl_item['default'][0], $gl_tax['color'] => $gl_item['default'][1], $gl_tax['size'] => sanitize_title( $gl_item['default'][2] ) ), array_flip( $gl_variation_keys ) ) );
 	$gl_product->set_category_ids( array_map( function ( $slug ) use ( $gl_cats ) { return $gl_cats[ $slug ]; }, $gl_item['cats'] ) );
-	$gl_product->set_tag_ids( array( (int) get_term_by( 'slug', $gl_item['tag'], 'product_tag' )->term_id ) );
+	$gl_product->set_tag_ids( array_unique( array_merge(
+		$gl_product->get_tag_ids(),
+		array( (int) get_term_by( 'slug', $gl_item['tag'], 'product_tag' )->term_id ),
+		$gl_design_themes[ $gl_item['slug'] ] ?? array()
+	) ) );
 	$gl_product->set_image_id( gl_seed_asset( $gl_default ) );
 	$gl_product->set_gallery_image_ids( array_values( array_filter( array( gl_seed_asset( $gl_item['slug'] . '-art.webp' ) ) ) ) );
 	$gl_product->set_menu_order( $gl_index );
@@ -443,7 +459,7 @@ if ( function_exists( 'swatches' ) ) {
 
 // ---------------------------------------------------------------- UX Blocks and pages.
 $gl_ux      = GL_SEED_DIR . 'ux-builder/';
-$gl_context = array( 'ids' => $gl_ids, 'blocks' => array(), 'brand' => $gl_brand, 'contact_domain' => $gl_contact_domain );
+$gl_context = array( 'ids' => $gl_ids, 'blocks' => array(), 'urls' => $gl_theme_urls, 'brand' => $gl_brand, 'contact_domain' => $gl_contact_domain );
 $gl_blocks  = array( 'footer' => 'Footer', 'mega-apparel' => 'Mega Menu: Apparel', 'mega-wall-art' => 'Mega Menu: Wall Art', 'pdp-story' => 'Product Story', 'pdp-layout' => 'Grainline Product Layout', 'marketplace-layout' => 'Marketplace Product Layout', 'page-404' => '404 Page', 'bag-empty' => 'Empty Bag' );
 foreach ( $gl_blocks as $gl_slug => $gl_title ) {
 	$gl_context['blocks'][ $gl_slug ] = gl_seed_post( 'blocks', $gl_slug, $gl_title, gl_seed_render( (string) file_get_contents( $gl_ux . 'blocks/' . $gl_slug . '.txt' ), $gl_context ) );

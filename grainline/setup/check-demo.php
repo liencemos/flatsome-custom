@@ -278,6 +278,19 @@ foreach ( array( 'home', 'our-story', 'help', 'shipping-returns', 'size-guide', 
 	}
 	if ( 'home' === $gl_slug ) {
 		gl_demo_expect( 'page' === get_option( 'show_on_front' ) && (int) get_option( 'page_on_front' ) === $gl_page->ID, 'Home is not the front page.' );
+		if ( get_post_meta( $gl_page->ID, '_gl_seed_hash', true ) === md5( $gl_page->post_content ) ) {
+			$gl_home_catalog = json_decode( (string) file_get_contents( __DIR__ . '/catalog.json' ), true );
+			foreach ( $gl_home_catalog['home_themes'] as $gl_theme_slug => $gl_theme ) {
+				$gl_theme_term = get_term_by( 'slug', $gl_theme_slug, 'product_tag' );
+				gl_demo_expect( $gl_theme_term && str_contains( $gl_page->post_content, esc_url( get_term_link( $gl_theme_term ) ) ), 'Home theme card is missing its tag archive: ' . $gl_theme_slug );
+				foreach ( $gl_theme['products'] as $gl_product_slug ) {
+					$gl_theme_product = wc_get_product_id_by_sku( 'GL-' . strtoupper( $gl_product_slug ) );
+					gl_demo_expect( $gl_theme_product && has_term( $gl_theme_term->term_id, 'product_tag', $gl_theme_product ), 'Missing theme assignment: ' . $gl_product_slug );
+				}
+			}
+			gl_demo_expect( str_contains( $gl_page->post_content, 'products="8" orderby="date" order="DESC"' ), 'New arrivals must query the current catalog by date.' );
+			WP_CLI::log( 'Home theme archives, product tags, and dynamic new arrivals verified.' );
+		}
 	}
 }
 foreach ( array( 'cart', 'checkout' ) as $gl_slug ) {
