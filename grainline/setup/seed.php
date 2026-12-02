@@ -417,22 +417,59 @@ if ( function_exists( 'swatches' ) ) {
 // ---------------------------------------------------------------- UX Blocks and pages.
 $gl_ux      = GL_SEED_DIR . 'ux-builder/';
 $gl_context = array( 'ids' => $gl_ids, 'blocks' => array(), 'brand' => $gl_brand, 'contact_domain' => $gl_contact_domain );
-$gl_blocks  = array( 'footer' => 'Footer', 'mega-apparel' => 'Mega Menu: Apparel', 'mega-wall-art' => 'Mega Menu: Wall Art', 'pdp-story' => 'Product Story', 'pdp-layout' => 'Grainline Product Layout', 'page-404' => '404 Page', 'bag-empty' => 'Empty Bag' );
+$gl_blocks  = array( 'footer' => 'Footer', 'mega-apparel' => 'Mega Menu: Apparel', 'mega-wall-art' => 'Mega Menu: Wall Art', 'pdp-story' => 'Product Story', 'pdp-layout' => 'Grainline Product Layout', 'marketplace-layout' => 'Marketplace Product Layout', 'page-404' => '404 Page', 'bag-empty' => 'Empty Bag' );
 foreach ( $gl_blocks as $gl_slug => $gl_title ) {
 	$gl_context['blocks'][ $gl_slug ] = gl_seed_post( 'blocks', $gl_slug, $gl_title, gl_seed_render( (string) file_get_contents( $gl_ux . 'blocks/' . $gl_slug . '.txt' ), $gl_context ) );
 }
-foreach ( array( 'switchback-tee', 'high-desert-print' ) as $gl_slug ) {
+$gl_hats = get_posts( array(
+	'post_type' => 'product',
+	'numberposts' => 2,
+	'orderby' => 'ID',
+	'order' => 'ASC',
+	'meta_key' => '_gl_shopify_product_id',
+	'tax_query' => array( array( 'taxonomy' => 'product_cat', 'field' => 'slug', 'terms' => 'hats' ) ),
+) );
+$gl_assignments = array( 'switchback-tee' => 'pdp-layout', 'high-desert-print' => 'pdp-layout', 'market-loop-tote' => 'marketplace-layout' );
+if ( $gl_hats ) {
+	$gl_assignments[ $gl_hats[0]->post_name ] = 'marketplace-layout';
+}
+foreach ( $gl_assignments as $gl_slug => $gl_layout_slug ) {
 	$gl_demo_product = get_page_by_path( $gl_slug, OBJECT, 'product' );
 	if ( $gl_demo_product && ! metadata_exists( 'post', $gl_demo_product->ID, '_gl_pdp_layout_seeded' ) ) {
 		$gl_fields = get_post_meta( $gl_demo_product->ID, 'wc_productdata_options', true );
 		$gl_fields = is_array( $gl_fields ) ? $gl_fields : array();
 		if ( ! array_key_exists( '_product_block', $gl_fields[0] ?? array() ) ) {
-			$gl_fields[0]['_product_block'] = $gl_context['blocks']['pdp-layout'];
+			$gl_fields[0]['_product_block'] = $gl_context['blocks'][ $gl_layout_slug ];
 			update_post_meta( $gl_demo_product->ID, 'wc_productdata_options', $gl_fields );
 		}
 		add_post_meta( $gl_demo_product->ID, '_gl_pdp_layout_seeded', 1, true );
 	}
 }
+
+$gl_review_fixtures = array(
+	'switchback-tee' => array( array( 'Jamie L.', 5, 'The print is crisp and the tee feels soft.' ), array( 'Sam P.', 4, 'Good everyday fit; I would size up for a looser look.' ), array( 'Cameron G.', 3, 'The design looks great, but the sleeves felt narrow on me.' ) ),
+	'night-shift-hoodie' => array( array( 'Ellis R.', 5, 'Warm without being too heavy.' ), array( 'Ari M.', 4, 'The color is a little darker indoors. I like it.' ), array( 'Drew C.', 5, 'The cuffs and seams feel sturdy.' ) ),
+	'market-loop-tote' => array( array( 'Tess B.', 5, 'Room for groceries and a book; the straps sit nicely.' ), array( 'Rowan D.', 4, 'The print looks sharp. I would have liked an inside pocket.' ), array( 'Lee H.', 3, 'Useful size, but the handles were shorter than I expected.' ), array( 'Avery K.', 5, 'It folds flat in my backpack, which is exactly what I wanted.' ) ),
+	'open-road-sticker' => array( array( 'Riley K.', 5, 'Clean edges and easy to peel.' ), array( 'Casey N.', 4, 'Looks great on my notebook, though I would pick a larger size next time.' ), array( 'Jules W.', 5, 'The little details in the illustration came through clearly.' ) ),
+	'high-desert-print' => array( array( 'Morgan S.', 5, 'The colors suit a room with warm light.' ), array( 'Marin V.', 4, 'The paper feels nice; check your frame size before ordering.' ), array( 'Quinn J.', 2, 'The colors did not suit the wall I had in mind.' ) ),
+	'soft-signal-pillow' => array( array( 'Taylor F.', 4, 'The cover adds a nice color accent to the sofa.' ), array( 'Noel A.', 5, 'The stitching looks neat, even around the zipper.' ), array( 'Devon I.', 3, 'Good color, but I prefer a firmer pillow.' ) ),
+);
+$gl_hat_reviews = array(
+	array( array( 'Adrian T.', 5, 'The cap adjusts easily and the lettering is tidy.' ), array( 'Reese O.', 4, 'Nice stitching; the crown sits a little high on me.' ), array( 'Parker Z.', 3, 'The brim was stiffer than I expected.' ) ),
+	array( array( 'Blair E.', 5, 'The two-tone cap looks even better outdoors.' ), array( 'Hayden U.', 4, 'The adjustable strap was simple to use.' ), array( 'Sage Y.', 5, 'A good fit and a clear design.' ) ),
+);
+foreach ( $gl_hats as $gl_index => $gl_hat ) {
+	$gl_review_fixtures[ $gl_hat->post_name ] = $gl_hat_reviews[ $gl_index ];
+}
+$gl_samples = array();
+foreach ( $gl_review_fixtures as $gl_slug => $gl_reviews ) {
+	$gl_review_product = get_page_by_path( $gl_slug, OBJECT, 'product' );
+	if ( $gl_review_product ) {
+		$gl_samples[ $gl_review_product->ID ] = $gl_reviews;
+	}
+}
+update_option( 'gl_demo_reviews', $gl_samples, false );
+
 $gl_pages = array( 'home' => 'Home', 'our-story' => 'Our Story', 'help' => 'Help & FAQ', 'shipping-returns' => 'Shipping & Returns', 'size-guide' => 'Size Guide', 'contact' => 'Contact', 'privacy-policy' => 'Privacy Policy', 'terms-of-service' => 'Terms of Service', 'return-refund-policy' => 'Return & Refund Policy', 'dmca' => 'DMCA', 'ip-claim' => 'Intellectual Property Claim Form' );
 $gl_page_ids = array();
 // WordPress installs a draft "Privacy Policy" on the slug the Grainline page uses. A draft is moved aside, still a draft; a published policy is kept.

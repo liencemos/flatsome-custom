@@ -78,7 +78,9 @@ The importer downloads the public Shopify JSON and media via WordPress, retains 
 - **Products → Attributes**: Style (image), Color (color) and Size (label).
 - **WooCommerce → Settings**: shipping and demo payment.
 
-The seed catalog contains 13 variable products across all five departments. The catalog includes taxonomy placeholders for some unstocked sample collections. Review legal copy, store contacts, social destinations, actual product measurements and shipping/return terms before using this outside the demo. No fabricated reviews are seeded.
+The seed catalog contains 13 variable products across all five departments. The catalog includes taxonomy placeholders for some unstocked sample collections. Review legal copy, store contacts, social destinations, actual product measurements and shipping/return terms before using this outside the demo.
+
+**Marketplace Product Layout** is an optional UX Block. Assign it from the product's Flatsome **Custom product layout** setting. The demo installer assigns it to Market Loop Tote and, if available, the first previously imported Hats product. It preserves later merchant choices. The **Storewide Product Reviews** UX Builder element uses genuine, approved WooCommerce product reviews. It is also added automatically on product pages where the layout doesn't render it. Demo-only sample reviews are labeled separately, never marked as verified purchases, and excluded from the genuine counts, averages, and histograms. Existing-store mode does not seed or display sample reviews.
 
 Original mockups are included. To regenerate them with Pillow and the DejaVu fonts installed:
 

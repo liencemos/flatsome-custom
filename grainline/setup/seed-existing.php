@@ -63,6 +63,7 @@ $gl_sources = array(
 	'footer'     => array( 'Grainline Footer', $gl_live . 'footer.txt' ),
 	'pdp-story'  => array( 'Grainline Product Story', $gl_live . 'pdp-story.txt' ),
 	'pdp-layout' => array( 'Grainline Product Layout', $gl_ux . 'blocks/pdp-layout.txt' ),
+	'marketplace-layout' => array( 'Marketplace Product Layout', $gl_ux . 'blocks/marketplace-layout.txt' ),
 	'page-404'   => array( 'Grainline 404 Page', $gl_ux . 'blocks/page-404.txt' ),
 	'bag-empty'  => array( 'Grainline Empty Bag', $gl_ux . 'blocks/bag-empty.txt' ),
 );

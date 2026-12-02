@@ -21,6 +21,65 @@
 }
 
 .gl-store { font-size: 14px; line-height: 1.4; }
+
+.gl-market-layout :is(.gl-market-heading, .gl-market-top, .gl-market-body, .gl-market-bottom) { width: calc(100% - 30px); }
+.gl-market-heading { padding-top: 18px; }
+.gl-market-heading .col { padding-bottom: 10px; }
+.gl-market-heading h1 { margin: 6px 0; }
+.gl-market-brand { display: inline-block; margin: 0 12px 0 0; color: var(--gl-muted); }
+.gl-market-rating { display: inline-flex; align-items: baseline; gap: 6px; }
+.gl-market-rating strong { color: var(--gl-navy); }
+.gl-market-gallery .woocommerce-product-gallery { margin-bottom: 0; }
+.gl-market-gallery .product-gallery-slider { overflow: hidden; border-radius: var(--gl-radius); background: var(--gl-card); }
+.gl-market-gallery .woocommerce-product-gallery__image img:not(.zoomImg) { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+.gl-market-buy > .col-inner { padding: clamp(14px, 3vw, 30px); border: 1px solid var(--gl-line); border-radius: var(--gl-radius); background: var(--gl-card); }
+.single-product .product-info.gl-market-buy .price-wrapper .price { font-size: clamp(26px, 3vw, 38px); }
+.gl-market-buy .price-wrapper .gl-price { font-size: inherit; }
+.gl-market-stock:not(:empty) { color: #266038; }
+.gl-market-buy .gl-market-save[hidden], .gl-market-stock[hidden] { display: none; }
+.gl-market-buy .gl-market-save { border-color: var(--gl-line); text-transform: none; }
+.gl-market-buy .gl-market-save, .gl-market-products .button, .gl-market-reviews .button.is-outline { color: var(--gl-navy); border-color: currentColor; }
+.gl-market-buy .gl-market-save:hover, .gl-market-products .button:hover, .gl-market-reviews .button.is-outline:hover { background: var(--gl-cream); }
+.gl-market-buy .gl-market-save[aria-pressed="true"] { background: var(--gl-cream); border-color: var(--gl-navy); color: var(--gl-navy); }
+.gl-pdp-layout .gl-market-buy .variations_form .ux-swatch.gl-market-swatch { display: grid; place-items: center; width: 75px; min-height: 72px; height: auto; padding: 3px; border-radius: 6px; background: var(--gl-soft); font-size: 10px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+.gl-market-swatch img { width: 55px; height: 48px; object-fit: contain; }
+.gl-market-promises { list-style: none; margin: 6px 0 16px; padding: 0; }
+.gl-market-promises li { margin-left: 0; }
+.gl-market-promises li::before { content: "✓"; color: #266038; margin-right: 7px; font-weight: 700; }
+.gl-market-section, .gl-review-section { border-top: 1px solid var(--gl-line); padding: 20px 0; scroll-margin-top: 95px; }
+.gl-market-section h2, .gl-review-section h2 { font-size: clamp(19px, 2vw, 26px); }
+.gl-market-section summary, .gl-sample-reviews summary { cursor: pointer; width: fit-content; color: var(--gl-navy); font-weight: 700; margin-bottom: 12px; }
+.gl-market-products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.gl-market-bottom .gl-market-products { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.gl-market-products li { background: var(--gl-card); border-radius: var(--gl-radius); margin: 0; padding: 8px; overflow-wrap: anywhere; }
+.gl-market-products img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 6px; }
+.gl-market-products h3 { margin: 6px 0; font-size: 13px; }
+.gl-market-products .button { margin: 5px 0 0; padding: 0 4px; font-size: 11px; text-transform: none; }
+.gl-market-help { display: flex; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; gap: 12px 24px; }
+.gl-market-help li { margin: 0; text-decoration: underline; }
+.gl-store-reviews-wrap { padding-bottom: 20px; }
+.gl-store-reviews { background: var(--gl-soft); border-radius: var(--gl-radius); padding: clamp(14px, 3vw, 32px); }
+.gl-review-stats { display: grid; grid-template-columns: minmax(90px, 130px) minmax(0, 1fr); gap: 12px; align-items: center; max-width: 530px; margin-bottom: 14px; }
+.gl-review-score { display: grid; justify-items: start; gap: 2px; }
+.gl-review-score strong { font-size: 32px; line-height: 1.2; }
+.gl-review-score small { font-size: 14px; font-weight: normal; }
+.gl-review-histogram, .gl-review-list { margin: 0; padding: 0; list-style: none; }
+.gl-review-histogram li { display: grid; grid-template-columns: 26px 1fr minmax(20px, max-content); gap: 6px; align-items: center; margin: 0 0 3px; font-size: 13px; }
+.gl-review-bar, .gl-review-bar span { display: block; height: 9px; border-radius: 999px; background: var(--gl-line); }
+.gl-review-bar span { background: var(--gl-yellow); }
+.gl-review-list li { margin: 0; padding: 12px 0; border-top: 1px solid var(--gl-line); overflow-wrap: anywhere; }
+.gl-review-list p { margin: 5px 0 0; white-space: pre-line; }
+.gl-review-product { display: block; color: var(--gl-navy); text-decoration: underline; }
+.gl-review-sort { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 6px 0 12px; }
+.gl-review-sort a { text-decoration: underline; }
+.gl-review-sort [aria-current] { font-weight: 700; }
+.gl-review-form > summary { cursor: pointer; }
+.gl-review-form > summary::-webkit-details-marker { display: none; }
+.gl-sample-reviews { padding-top: 12px; }
+@media (max-width: 549px) {
+	.gl-market-layout :is(.gl-market-heading, .gl-market-top, .gl-market-body, .gl-market-bottom) { width: 100%; }
+	.gl-market-bottom .gl-market-products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .gl-store .gl-home-section h2, .gl-store .gl-home-hero h1, .gl-store .woocommerce-products-header h1 { font-size: 30px; line-height: 1.2; }
 .gl-store .product-title.product_title { font-size: 24px; line-height: 1.2; }
 .gl-store .gl-home-section .row, .gl-store .gl-home-hero .row, .gl-store .gl-footer .row, .gl-store .gl-footer-reassurance .row { width: calc(100% - 90px); max-width: 1590px; margin-inline: auto; }

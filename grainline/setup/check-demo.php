@@ -58,7 +58,7 @@ if ( '0' === ( $args[0] ?? '1' ) ) {
 			gl_demo_expect( 'page' === get_option( 'show_on_front' ) && $gl_page->ID === (int) get_option( 'page_on_front' ), 'Existing-store home is not the front page.' );
 		}
 	}
-	foreach ( array( 'footer', 'pdp-story', 'pdp-layout', 'page-404', 'bag-empty' ) as $gl_slug ) {
+	foreach ( array( 'footer', 'pdp-story', 'pdp-layout', 'marketplace-layout', 'page-404', 'bag-empty' ) as $gl_slug ) {
 		$gl_block = get_page_by_path( 'grainline-' . $gl_slug, OBJECT, 'blocks' );
 		gl_demo_expect( $gl_block && 'publish' === $gl_block->post_status && ! str_contains( $gl_block->post_content, '{{' ), 'Invalid existing-store UX Block: ' . $gl_slug );
 		if ( 'footer' === $gl_slug ) {
@@ -196,7 +196,7 @@ gl_demo_expect(
 );
 WP_CLI::log( 'Details & Care rendered the product description gallery exactly once.' );
 
-foreach ( array( 'footer', 'mega-apparel', 'mega-wall-art', 'pdp-story', 'pdp-layout', 'page-404', 'bag-empty' ) as $gl_slug ) {
+foreach ( array( 'footer', 'mega-apparel', 'mega-wall-art', 'pdp-story', 'pdp-layout', 'marketplace-layout', 'page-404', 'bag-empty' ) as $gl_slug ) {
 	$gl_block = get_page_by_path( $gl_slug, OBJECT, 'blocks' );
 	gl_demo_expect( $gl_block && 'publish' === $gl_block->post_status && str_contains( $gl_block->post_content, '[section' ) && ! str_contains( $gl_block->post_content, '{{' ), 'Invalid UX Block: ' . $gl_slug );
 	if ( in_array( $gl_slug, array( 'footer', 'page-404' ), true ) ) {
@@ -214,7 +214,26 @@ foreach ( array( 'footer', 'mega-apparel', 'mega-wall-art', 'pdp-story', 'pdp-la
 			gl_demo_check_page_accordions( $gl_block->post_content );
 		}
 	}
+	if ( 'marketplace-layout' === $gl_slug ) {
+		$gl_market_id = $gl_block->ID;
+		if ( get_post_meta( $gl_market_id, '_gl_seed_hash', true ) === md5( $gl_block->post_content ) ) {
+			foreach ( array( 'ux_product_gallery', 'ux_product_add_to_cart', 'gl_market_description', 'gl_market_specs', 'gl_market_reviews', 'gl_market_products', 'gl_store_reviews' ) as $gl_tag ) {
+				gl_demo_expect( shortcode_exists( $gl_tag ) && has_shortcode( $gl_block->post_content, $gl_tag ), 'Missing Marketplace layout element: ' . $gl_tag );
+			}
+		}
+	}
 }
+$gl_tote = get_page_by_path( 'market-loop-tote', OBJECT, 'product' );
+gl_demo_expect( $gl_tote && metadata_exists( 'post', $gl_tote->ID, '_gl_pdp_layout_seeded' ), 'Missing Marketplace layout seed state: market-loop-tote' );
+$gl_saved = flatsome_get_single_product_block( wc_get_product( $gl_tote->ID ) );
+if ( $gl_market_id === (int) $gl_saved ) {
+	gl_demo_expect( $gl_market_id === (int) ( flatsome_product_block( $gl_tote->ID )['id'] ?? 0 ), 'Flatsome did not resolve the seeded Marketplace layout.' );
+}
+$gl_metrics = gl_store_review_data();
+gl_demo_expect( 5 === count( $gl_metrics['histogram'] ) && $gl_metrics['rated'] === array_sum( $gl_metrics['histogram'] ), 'Storewide review histogram does not reconcile.' );
+gl_demo_expect( ! empty( get_option( 'gl_demo_reviews' )[ $gl_tote->ID ] ) && str_contains( gl_sample_review_list( $gl_tote->ID ), 'not customer feedback' ), 'Sample review fixtures must be separate and labeled.' );
+gl_demo_expect( '' === gl_sample_review_list( PHP_INT_MAX ), 'Products without sample reviews should not show a sample panel.' );
+WP_CLI::log( 'Marketplace elements, review statistics and sample review labels verified.' );
 foreach ( array( 'switchback-tee', 'high-desert-print' ) as $gl_slug ) {
 	$gl_demo_product = get_page_by_path( $gl_slug, OBJECT, 'product' );
 	gl_demo_expect( $gl_demo_product && metadata_exists( 'post', $gl_demo_product->ID, '_gl_pdp_layout_seeded' ), 'Missing product-layout seed state: ' . $gl_slug );
