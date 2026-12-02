@@ -218,6 +218,9 @@ final class GL_Shopify_Collection_Import {
 		$product->set_regular_price( $sale ? $compare : $price );
 		$product->set_sale_price( $sale ? $price : '' );
 		$product->set_price( $price );
+		if ( isset( $row['requires_shipping'] ) ) {
+			$product->set_virtual( false === $row['requires_shipping'] );
+		}
 		$product->set_manage_stock( false );
 		$product->set_stock_status( false === ( $row['available'] ?? true ) ? 'outofstock' : 'instock' );
 		$sku = sanitize_text_field( $row['sku'] ?? '' );
