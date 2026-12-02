@@ -80,12 +80,10 @@ function gl_market_products( $atts ) {
 	$atts = shortcode_atts( array( 'kind' => 'related', 'title' => __( 'Also take a look', 'grainline' ) ), $atts, 'gl_market_products' );
 	$product_id = $product->get_id();
 	$related = $related_by_product[ $product_id ] ??= wc_get_related_products( $product_id, 12 );
-	$upsells = $product->get_upsell_ids();
-	$cross_sells = $product->get_cross_sell_ids();
 	$groups = array(
-		'upsells' => array_merge( $upsells, array_slice( $related, 0, 3 ) ),
-		'related' => array_slice( $related, $upsells ? 0 : 3, 3 ),
-		'cross-sells' => array_merge( $cross_sells, array_slice( $related, $upsells ? 3 : 6, 4 ) ),
+		'upsells' => array_merge( $product->get_upsell_ids(), $related ),
+		'related' => $related,
+		'cross-sells' => array_merge( $product->get_cross_sell_ids(), $related ),
 	);
 	$ids = array_diff( array_unique( $groups[ $atts['kind'] ] ?? array() ), array( $product_id ) );
 	$html = '';
