@@ -179,8 +179,25 @@
 .gl-display { font-family: var(--gl-display); font-weight: 400; text-transform: uppercase; line-height: .92; letter-spacing: -.01em; }
 .gl-serif { font-family: var(--gl-serif); font-weight: 300; letter-spacing: -.01em; }
 .gl-store .button, .gl-store button.button, .gl-store input[type="submit"] { border-radius: var(--gl-radius); font-weight: 800; letter-spacing: 0; text-transform: none; box-shadow: none; }
-.gl-store .button.gl-btn-light { background: #fff; color: var(--gl-ink); min-height: 48px; padding: 0 22px; font-size: 16px; line-height: 48px; margin: 0 4px 8px; }
-.gl-store .button.gl-btn-dark { background: var(--gl-ink); color: #fff; min-height: 44px; padding: 0 20px; font-size: 14px; line-height: 44px; }
+.gl-store :is(a.button, button):not(:where([hidden], .icon, .mfp-close, .flickity-button, .gl-checkout-summary-toggle, .ux-swatches__limiter)) { display: inline-flex; align-items: center; justify-content: center; line-height: 1.25; text-align: center; }
+.gl-store .button > span { line-height: inherit; }
+.gl-store input:is([type="submit"], [type="button"], [type="reset"]) { line-height: normal; text-align: center; }
+.gl-store :is(.gl-newsletter__button, .gl-market-save) { column-gap: .2em; }
+.gl-store :is(.button.gl-action, .woocommerce-form-login__submit, form.checkout .gl-checkout-next, .gl-checkout-coupon .button, .gl-checkout-actions .gl-checkout-back, .gl-checkout-recap button, .gl-checkout-stages button, .gl-newsletter .button.gl-newsletter__button) { padding-bottom: 2px; }
+.gl-store .gl-home-quick-links .button.gl-action { padding-block: 0; }
+.gl-store .gl-market-products .button { padding-bottom: 1px; }
+.gl-store :is(.gl-editorial:not(.gl-story), .gl-home-arrivals) .button.gl-action { padding-bottom: 0; }
+.gl-store .single_add_to_cart_button.button:not(:where(.gl-pdp-layout *, .gl-market-layout *)),
+.gl-store .mfp-content .single_add_to_cart_button.button,
+.gl-store .gl-checkout-stages [data-gl-stage="details"][aria-current],
+.gl-store .button-continue-shopping.button { padding-bottom: 4px; }
+.gl-store .gl-bag-empty .button.gl-action { padding-bottom: 4px; }
+@media (max-width: 549px) {
+	.gl-store .gl-market-products .button { line-height: 2.28; }
+	.gl-store .gl-department-tiles .gl-banner h3 span { padding-block: 4px 6px; }
+}
+.gl-store .button.gl-btn-light { background: #fff; color: var(--gl-ink); min-height: 48px; padding: 0 22px; font-size: 16px; margin: 0 4px 8px; }
+.gl-store .button.gl-btn-dark { background: var(--gl-ink); color: #fff; min-height: 44px; padding: 0 20px; font-size: 14px; }
 .gl-store .button.gl-btn-light:hover { background: var(--gl-cream); }
 .gl-store .button.gl-btn-dark:hover { background: var(--gl-navy); }
 .gl-store .button.gl-btn-outline { border-width: 1px; font-size: 14px; }
@@ -225,7 +242,7 @@
 .gl-statement__sub { font-size: clamp(17px, 1.6vw, 22px); margin: 0; }
 .gl-rail__label { font-size: 15px; margin-bottom: 4px; }
 .gl-rail__title { font-size: 32px; line-height: 1.1; margin-bottom: 18px; }
-.gl-rail__intro .button { display: block; width: fit-content; margin: 0 0 10px; }
+.gl-store .gl-rail__intro .button { display: flex; width: fit-content; margin: 0 0 10px; }
 .gl-shape img { border-radius: var(--gl-radius); width: 100%; aspect-ratio: 1 / 1.08; object-fit: cover; }
 .gl-shape__label { text-align: center; font-size: 16px; font-weight: 700; margin: 8px 0 0; }
 .gl-shape__label a { color: var(--gl-ink); }
@@ -268,7 +285,7 @@
 .gl-offer-pill { display: flex; width: fit-content; max-width: 100%; align-items: center; gap: 6px; background: var(--gl-page); border-radius: 24px; padding: 2px 8px 2px 14px; }
 .gl-offer-pill[hidden] { display: none; }
 .gl-offer-pill a { font-weight: 800; font-size: 16px; color: var(--gl-ink); }
-.gl-offer-pill button { margin: 0; padding: 0 8px; min-height: 32px; line-height: 32px; font-size: 22px; background: none; border: 0; color: var(--gl-ink); }
+.gl-offer-pill button { margin: 0; padding: 0 8px; min-height: 32px; font-size: 22px; background: none; border: 0; color: var(--gl-ink); }
 #gl-offer { border-radius: 24px; background: var(--gl-page); text-align: center; }
 .gl-offer__eyebrow { font-family: var(--gl-serif); font-size: 20px; margin-bottom: 6px; }
 .gl-offer h3 { font-family: var(--gl-display); text-transform: uppercase; font-size: 44px; line-height: .9; color: var(--gl-navy); margin-bottom: 12px; }
@@ -347,7 +364,7 @@
 .gl-pdp-layout .variations_form .ux-swatches-attribute-ux_label:not([data-attribute_name="attribute_pa_pack"]) .ux-swatch { min-width: 43px; padding: 7px 12px; border-radius: 999px; background: #fff; }
 .gl-pdp-layout .variations_form .ux-swatches-attribute-ux_color .ux-swatch { background: #fff; }
 .gl-pdp-layout .variations_form .ux-swatches-attribute-ux_image .ux-swatch { background: #fff; }
-.gl-pdp-layout .gl-pdp-summary .single_add_to_cart_button { min-height: 50px; padding-inline: 8px; line-height: 1.2; text-transform: none; }
+.gl-pdp-layout .gl-pdp-summary .single_add_to_cart_button { min-height: 50px; padding-inline: 8px; text-transform: none; }
 .gl-pdp-layout .gl-pdp-summary form.cart .quantity:has(.qty[type="number"]) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); flex: 0 0 120px; width: 120px; height: 50px; border: 1px solid var(--gl-line); border-radius: var(--gl-radius); background: #fff; }
 .gl-pdp-layout .gl-pdp-summary form.cart .quantity :is(.qty, .button) { width: 100%; min-width: 0; height: 48px; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--gl-ink); font-weight: 700; }
 .gl-pdp-layout .gl-pdp-summary form.cart .quantity .button { font-size: 0; background: linear-gradient(currentColor, currentColor) center / 14px 2px no-repeat; }
@@ -385,7 +402,7 @@
 	.gl-pdp-layout .gl-pdp-main { padding-top: 8px; }
 	.gl-pdp-layout .gl-pdp-buy-anchor { scroll-margin-top: 85px; }
 	.gl-pdp-layout .gl-pdp-jump:not(.gl-pdp-jump--near-form) { display: block; position: fixed; inset: auto 0 0; z-index: 20; background: var(--gl-paper, #fff5e9); padding: 8px 15px max(8px, env(safe-area-inset-bottom)); }
-	.gl-pdp-layout .gl-pdp-jump .button { display: block; margin: 0; text-transform: none; }
+	.gl-pdp-layout .gl-pdp-jump .button { display: flex; margin: 0; text-transform: none; }
 	.single-product:has(.gl-pdp-layout .gl-pdp-jump) { padding-bottom: 60px; }
 }
 
@@ -557,7 +574,7 @@
 .gl-claim__field.has-error input:not([type="checkbox"]), .gl-claim__field.has-error select, .gl-claim__field.has-error textarea { border-color: var(--gl-red); }
 .gl-claim__notice { margin: 0 0 22px; padding: 12px 16px; border-left: 4px solid var(--gl-red); border-radius: 8px; background: var(--gl-soft); font-size: 14px; font-weight: 700; color: var(--gl-ink); }
 .gl-claim__hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
-.gl-store .button.gl-claim__submit { margin: 0 0 14px; min-height: 52px; padding: 0 30px; font-size: 16px; line-height: 52px; background-color: var(--gl-yellow); color: var(--gl-ink); }
+.gl-store .button.gl-claim__submit { margin: 0 0 14px; min-height: 52px; padding: 0 30px; font-size: 16px; background-color: var(--gl-yellow); color: var(--gl-ink); }
 .gl-store .button.gl-claim__submit:hover { background-color: var(--gl-gold); }
 .gl-claim__privacy { margin: 0; font-size: 13px; color: var(--gl-muted); }
 .gl-claim--sent h2 { margin-top: 0; padding-top: 0; border-top: 0; }
@@ -669,11 +686,12 @@
 .woocommerce-cart table.cart tr.cart_item > td.product-price { display: none; }
 .woocommerce-cart table.cart td.product-quantity { grid-area: qty; }
 .woocommerce-cart table.cart td.product-quantity .quantity { display: inline-flex; margin: 0; border: 1px solid var(--gl-line); border-radius: 999px; overflow: hidden; background: #fff; }
-.woocommerce-cart table.cart td.product-quantity .quantity .button, .woocommerce-cart table.cart td.product-quantity .quantity .qty { width: 38px; min-height: 40px; height: 40px; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--gl-ink); font-size: 15px; font-weight: 700; line-height: 40px; text-shadow: none; }
+.woocommerce-cart table.cart td.product-quantity .quantity .button, .woocommerce-cart table.cart td.product-quantity .quantity .qty { width: 38px; min-height: 40px; height: 40px; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--gl-ink); font-size: 15px; font-weight: 700; text-shadow: none; }
+.woocommerce-cart table.cart td.product-quantity .quantity .qty { line-height: 40px; }
 .woocommerce-cart table.cart td.product-quantity .quantity .button:hover { background: var(--gl-soft); }
 .woocommerce-cart table.cart td.product-subtotal { grid-area: subtotal; text-align: right; font-size: 17px; font-weight: 700; }
 .woocommerce-cart table.cart td.product-remove { grid-area: remove; }
-.woocommerce-cart table.cart td.product-remove a.remove { position: static; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--gl-soft); color: var(--gl-muted); font-size: 20px; font-weight: 400; line-height: 1; opacity: 1; }
+.woocommerce-cart table.cart td.product-remove a.remove { position: static; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding-bottom: 2px; border: 0; border-radius: 50%; background: var(--gl-soft); color: var(--gl-muted); font-size: 20px; font-weight: 400; line-height: 1; opacity: 1; }
 .woocommerce-cart table.cart td.product-remove a.remove:hover { background: var(--gl-red); color: #fff; }
 .woocommerce-cart table.cart td.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 6px 0 0; border: 0; }
 .woocommerce-cart table.cart td.actions .continue-shopping { float: none; margin: 0; }
@@ -703,7 +721,7 @@
 .woocommerce-cart .cart_totals .shipping__list_item input { margin: 0; accent-color: var(--gl-navy); }
 .woocommerce-cart .cart_totals .shipping__list_label { margin: 0; padding: 0; font-size: 15px; font-weight: 400; }
 .woocommerce-cart .cart_totals .woocommerce-shipping-destination { margin: 6px 0 0; color: var(--gl-muted); font-size: 13.5px; }
-.woocommerce-cart .cart_totals .shipping-calculator-button { font-size: 13.5px; text-decoration: underline; }
+.woocommerce-cart .cart_totals .shipping-calculator-button { display: inline-flex; align-items: center; justify-content: center; padding-bottom: 2px; font-size: 13.5px; text-decoration: underline; }
 .woocommerce-cart .cart_totals .shop_table .order-total th, .woocommerce-cart .cart_totals .shop_table .order-total td { padding-top: 16px; border-bottom: 0; font-size: 20px; font-weight: 700; }
 .woocommerce-cart .cart_totals .wc-proceed-to-checkout { margin: 4px 0 0; padding: 0; }
 .woocommerce-cart .cart_totals .checkout-button { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; margin: 0; border-radius: 12px; font-size: 17px; }
@@ -712,7 +730,7 @@
 .woocommerce-cart .ux-cart-coupon .coupon { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: center; }
 .woocommerce-cart .ux-cart-coupon .widget-title { grid-column: 1 / -1; margin: 0; padding: 0; border: 0; font-size: 15px; font-weight: 700; text-transform: none; letter-spacing: 0; }
 .woocommerce-cart .ux-cart-coupon .input-text { min-height: 46px; margin: 0; }
-.woocommerce-cart .ux-cart-coupon .button { width: auto; min-height: 46px; margin: 0; padding: 0 18px !important; border: 0; border-radius: 10px; background: var(--gl-ink); color: #fff; font-size: 14px; font-weight: 700; line-height: 46px; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.woocommerce-cart .ux-cart-coupon .button { width: auto; min-height: 46px; margin: 0; padding: 0 18px 3px !important; border: 0; border-radius: 10px; background: var(--gl-ink); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none; white-space: nowrap; }
 .woocommerce-cart .ux-cart-coupon .button:hover { background: var(--gl-navy); box-shadow: none; }
 .gl-bag-perks { list-style: none; margin: 18px 0 0; padding: 0 6px; color: var(--gl-muted); font-size: 13.5px; line-height: 1.5; }
 .gl-bag-perks li { position: relative; margin: 0 0 8px; padding-left: 24px; }
@@ -724,7 +742,7 @@
 .woocommerce-cart .cart-container .wc-empty-cart-message .message-container, .woocommerce-cart .woocommerce:has(.wc-empty-cart-message) .woocommerce-notices-wrapper > .woocommerce-info .message-container { margin: 28px 0 10px; padding: 0; border-radius: 0; background: none; color: var(--gl-ink); font-family: var(--gl-serif); font-weight: 300; font-size: clamp(30px, 4vw, 48px); line-height: 1.1; text-align: center; }
 /* The UX Block brings its own buttons, so WooCommerce's single "Return to shop" is not repeated under it. */
 .gl-bag-empty ~ .return-to-shop { display: none; }
-.gl-store .gl-bag-empty .button { min-height: 52px; margin: 18px 6px 0; padding: 0 26px; font-size: 16px; line-height: 48px; vertical-align: top; }
+.gl-store .gl-bag-empty .button { min-height: 52px; margin: 18px 6px 0; padding: 0 26px; font-size: 16px; vertical-align: top; }
 .gl-bag-empty__title { margin: 52px 0 16px; text-align: left; font-size: 28px; }
 .gl-bag-empty .products { text-align: left; }
 
@@ -757,7 +775,7 @@
 @media (max-width: 849px) {
 	.gl-subcollections { grid-template-columns: repeat(4, 150px); overflow-x: auto; gap: 14px; padding-bottom: 6px; }
 	.single-product .product-main > .row { flex-direction: column; }
-	.gl-rail__intro .button { display: inline-block; margin-right: 8px; }
+	.gl-store .gl-rail__intro .button { display: inline-flex; margin-right: 8px; }
 }
 @media (max-width: 549px) {
 	.gl-promo { font-size: 13px; }
@@ -778,7 +796,7 @@
 }
 
 /* ---------- Grainline signatures: hero sticker, ticker, colour row ---------- */
-.gl-store .button.gl-btn-cta, .gl-store .button.gl-btn-ghost { min-height: 52px; padding: 0 26px; font-size: 16px; line-height: 48px; margin: 0 8px 8px 0; border: 2px solid var(--gl-ink); }
+.gl-store .button.gl-btn-cta, .gl-store .button.gl-btn-ghost { min-height: 52px; padding: 0 26px; font-size: 16px; margin: 0 8px 8px 0; border: 2px solid var(--gl-ink); }
 .gl-store .button.gl-btn-cta { background: var(--gl-yellow); color: var(--gl-ink); box-shadow: 4px 4px 0 var(--gl-ink); }
 .gl-store .button.gl-btn-cta:hover { background: var(--gl-gold); }
 .gl-store .button.gl-btn-ghost { background: transparent; color: var(--gl-ink); }
