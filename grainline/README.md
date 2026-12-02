@@ -12,6 +12,8 @@ bash grainline/setup/setup.sh
 
 The installer copies the theme, mockups and UX Builder exports, seeds the content, then runs `check-demo.php`. Re-running updates seeded catalog data by SKU and keeps published page and block edits. It is not a production migration. The demo uses US shipping only, $6 flat rate, free shipping from $75, `HELLO10`, and cash on delivery. There are no live payment integrations or marketing email provider.
 
+Edit the illustrated ticker and trust badges in UX Builder using **Illustrated Ticker** (up to four image/slogan pairs) and **Footer Trust Badges**. The seeded footer places the badge row just above its link sections. A setup rerun refreshes unedited Home, Footer, and Product Story records; if you have edited those records, add the new elements in UX Builder instead. Adjust delivery and store claims to your actual policies.
+
 To use a different brand on a fresh demo, set `GRAINLINE_BRAND` for the site title, text wordmark, seeded storefront copy, and WooCommerce email sender name. Set `GRAINLINE_CONTACT_DOMAIN` to replace the placeholder domain in the seeded contact and policy links. This does not create those mailboxes or configure email delivery; verify the addresses and replace the legal placeholders before a launch.
 
 ```bash

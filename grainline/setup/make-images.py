@@ -124,6 +124,32 @@ def studio_art(name, background, index):
     save(img, name)
 
 
+def ticker_art():
+    ink, peach, cream, orange = "#201100", "#FFE7D2", "#FFF5E9", "#FF6500"
+    for name in ("artwork", "print", "parcel", "apparel"):
+        img = Image.new("RGBA", (96, 96))
+        d = ImageDraw.Draw(img)
+        d.ellipse((3, 3, 92, 92), fill=peach)
+        if name == "artwork":
+            d.rounded_rectangle((23, 21, 72, 74), radius=5, fill=cream, outline=ink, width=4)
+            d.ellipse((51, 30, 62, 41), fill=orange)
+            d.line([(28, 62), (40, 48), (52, 60), (60, 52), (68, 61)], fill=ink, width=4, joint="curve")
+        elif name == "print":
+            d.rectangle((33, 21, 63, 40), fill=cream, outline=ink, width=4)
+            d.rounded_rectangle((22, 36, 74, 62), radius=5, fill=orange, outline=ink, width=4)
+            d.rectangle((32, 52, 64, 76), fill=cream, outline=ink, width=4)
+            d.line([(39, 62), (57, 62)], fill=ink, width=3)
+        elif name == "parcel":
+            d.polygon([(23, 35), (48, 22), (73, 35), (73, 62), (48, 76), (23, 62)], fill=cream)
+            d.line([(23, 35), (48, 22), (73, 35), (73, 62), (48, 76), (23, 62), (23, 35), (48, 48), (73, 35)], fill=ink, width=4, joint="curve")
+            d.line([(48, 48), (48, 75)], fill=ink, width=4)
+            d.line([(37, 28), (61, 41)], fill=orange, width=4)
+        else:
+            d.polygon([(38, 26), (30, 28), (17, 42), (27, 52), (33, 47), (33, 73), (63, 73), (63, 47), (69, 52), (79, 42), (66, 28), (58, 26), (48, 33)], fill=cream, outline=ink, width=4)
+            d.ellipse((43, 43, 54, 54), fill=orange)
+        img.save(OUT / f"ticker-{name}.webp", lossless=True)
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     variants = {}
@@ -172,6 +198,7 @@ def main():
     font = ImageFont.truetype("DejaVuSans-Bold.ttf", 112)
     draw.text((320,68), "grainline", anchor="mm", fill="#201100", font=font)
     logo.save(OUT / "logo.png")
+    ticker_art()
 
 
 if __name__ == "__main__":

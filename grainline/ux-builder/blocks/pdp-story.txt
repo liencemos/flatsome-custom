@@ -1,7 +1,7 @@
 [section class="gl-strip" padding="0px"]
 [row style="small"]
 [col span="12"]
-[gl_ticker text="Original studio graphics|Printed to order|Free US shipping at $75|Find your everyday favorites"]
+[gl_ticker image_1="{{img:ticker-artwork.webp}}" phrase_1="Original artwork" image_2="{{img:ticker-print.webp}}" phrase_2="Printed to order" image_3="{{img:ticker-parcel.webp}}" phrase_3="Free US shipping $75+" image_4="{{img:ticker-apparel.webp}}" phrase_4="Made for everyday wear"]
 [/col]
 [/row]
 [/section]

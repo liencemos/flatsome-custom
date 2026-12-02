@@ -1,3 +1,11 @@
+[section class="gl-strip" padding="0px"]
+[row style="collapse"]
+[col span="12"]
+[gl_ticker image_1="{{img:ticker-artwork.webp}}" phrase_1="Explore the collection" image_2="{{img:ticker-apparel.webp}}" phrase_2="Find your everyday favorites" image_3="{{img:ticker-parcel.webp}}" phrase_3="Delivery options at checkout"]
+[/col]
+[/row]
+[/section]
+
 [section class="gl-home-section gl-editorial" padding="0px"]
 [row style="small" v_align="middle"]
 [col span="6" span__sm="12"]

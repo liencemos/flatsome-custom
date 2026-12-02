@@ -47,7 +47,6 @@
 .gl-strip { background-color: #FF6500; overflow: hidden; }
 .gl-strip .row { max-width: none; }
 .gl-strip .col { padding: 0; }
-.gl-strip .gl-ticker__item, .gl-strip .gl-ticker__item::after { color: #201100; }
 .gl-store .gl-footer { background: #201100; color: #FFF5E9; padding-block: 30px 12px; }
 .gl-footer h3, .gl-footer a { color: #FFF5E9; }
 .gl-footer a:hover { color: #FFE7D2; text-decoration: underline; }
@@ -682,18 +681,26 @@
 .gl-hero__sticker strong { font-family: var(--gl-display); font-weight: 400; font-size: 24px; text-transform: uppercase; }
 .gl-hero__sticker span { font-size: 13px; }
 .gl-hero__sticker em { font-style: normal; font-weight: 800; font-size: 13px; letter-spacing: .06em; }
-.gl-ticker { overflow: hidden; }
-.gl-ticker__track { display: flex; width: max-content; animation: gl-ticker 52s linear infinite; }
+.gl-ticker { overflow: hidden; container-type: inline-size; background: var(--gl-yellow); color: var(--gl-ink); }
+.gl-ticker__track { display: flex; width: max-content; animation: gl-ticker 42s linear infinite; }
 .gl-ticker:hover .gl-ticker__track, .gl-ticker:focus .gl-ticker__track { animation-play-state: paused; }
 .gl-ticker__group, .gl-ticker__repeat { display: flex; flex: none; }
-.gl-ticker__item { display: flex; align-items: center; padding: 13px 0; font-family: var(--gl-display); font-size: 17px; text-transform: uppercase; color: #fff; white-space: nowrap; }
-.gl-ticker__item::after { content: "\2726"; margin: 0 26px; color: var(--gl-yellow); font-size: 14px; }
+.gl-ticker__group { min-width: 100cqw; justify-content: space-around; }
+.gl-ticker__item { display: flex; align-items: center; gap: 12px; padding: 15px 18px; font-family: var(--gl-display); font-size: 16px; font-weight: 700; white-space: nowrap; }
+.gl-ticker__icon, .gl-ticker__spark { width: 39px; height: 39px; flex: none; }
+.gl-ticker__icon { object-fit: contain; }
+.gl-ticker__spark { display: grid; place-items: center; border-radius: 50%; background: var(--gl-cream); }
 @keyframes gl-ticker { to { transform: translateX(-50%); } }
+.gl-footer-trust { background: var(--gl-page); }
+.gl-footer-trust .row { width: calc(100% - 90px); max-width: 1590px; margin-inline: auto; }
+.gl-trust { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 20px; margin: 0; padding: 28px 0; list-style: none; }
+.gl-trust li { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 0; color: var(--gl-ink); font-weight: 700; text-align: center; }
+.gl-trust__icon { display: grid; place-items: center; width: 50px; height: 50px; flex: none; border-radius: 50%; background: var(--gl-cream); color: var(--gl-navy); }
+.gl-trust__icon svg { width: 25px; height: 25px; }
 
 .gl-store #main { background: var(--gl-page); }
 .gl-store .gl-how, .gl-store .gl-discovery { background-color: var(--gl-ink); }
 .gl-how h2 { color: var(--gl-page); }
-.gl-strip .gl-ticker__item { padding-block: 8px; }
 .gl-badge { border-radius: 999px; }
 .gl-footer .row { align-items: flex-start; }
 .gl-footer .gl-footer-main { padding-top: 18px; }
@@ -729,6 +736,11 @@
 	.gl-store .gl-footer { border-radius: 0 0 10px 10px; padding-block: 16px 8px; }
 	.gl-store .gl-footer .row, .gl-store .gl-footer-reassurance .row { width: 100%; }
 	.gl-store .gl-footer-reassurance { background: var(--gl-page); padding: 12px 15px; }
+	.gl-footer-trust .row { width: calc(100% - 30px); }
+	.gl-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-block: 15px; }
+	.gl-trust li { flex-direction: row; gap: 8px; font-size: 13px; line-height: 1.25; text-align: left; }
+	.gl-trust__icon { width: 39px; height: 39px; }
+	.gl-trust__icon svg { width: 21px; height: 21px; }
 	.gl-footer-reassurance .col { padding: 0 3px; }
 	.gl-footer-reassurance .gl-panel { padding: 8px 5px; text-align: center; }
 	.gl-footer-reassurance .gl-panel h3 { font-size: 12px; margin-bottom: 3px; }
@@ -747,13 +759,14 @@
 @media (prefers-reduced-motion: reduce) {
 	.gl-ticker { overflow-x: auto; }
 	.gl-ticker__track { animation: none; }
+	.gl-ticker__group { justify-content: flex-start; }
 	.gl-ticker__group[aria-hidden], .gl-ticker__repeat { display: none; }
 }
 @media (max-width: 849px) {
 	.gl-hero__sticker { left: auto; right: 10px; bottom: 10px; width: 112px; height: 112px; }
 	.gl-hero__sticker strong { font-size: 18px; }
 	.gl-hero__sticker span, .gl-hero__sticker em { font-size: 11px; }
-	.gl-ticker__item { font-size: 14px; padding: 10px 0; }
+	.gl-ticker__item { font-size: 14px; padding-inline: 16px; }
 	.gl-color-nav { gap: 14px 16px; }
 	.gl-color-nav__dot { width: 46px; height: 46px; }
 }

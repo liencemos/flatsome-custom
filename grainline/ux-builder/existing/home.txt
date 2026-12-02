@@ -10,7 +10,7 @@
 [/row]
 [/section]
 [section class="gl-strip" padding="0px"]
-[row][col span="12"][gl_ticker text="Explore the collection|Find your everyday favorites"][/col][/row]
+[row style="collapse"][col span="12"][gl_ticker image_1="{{img:ticker-artwork.webp}}" phrase_1="Explore the collection" image_2="{{img:ticker-apparel.webp}}" phrase_2="Find your everyday favorites" image_3="{{img:ticker-parcel.webp}}" phrase_3="Delivery options at checkout"][/col][/row]
 [/section]
 [section class="gl-home-section" padding="20px"]
 [row][col span="12"]
