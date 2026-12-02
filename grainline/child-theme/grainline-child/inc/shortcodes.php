@@ -64,7 +64,7 @@ function gl_ticker( $atts ) {
 	}
 	$group = '';
 	foreach ( $items as list( $phrase, $image ) ) {
-		$group .= '<span class="gl-ticker__item">' . ( $image ?: '<span class="gl-ticker__spark" aria-hidden="true">✦</span>' ) . esc_html( $phrase ) . '</span>';
+		$group .= '<span class="gl-ticker__item">' . ( $image ?: '<span class="gl-ticker__spark" aria-hidden="true">✦</span>' ) . '<span class="gl-ticker__text">' . esc_html( $phrase ) . '</span></span>';
 	}
 	$repeat = '<span class="gl-ticker__repeat" aria-hidden="true">' . str_repeat( $group, 2 ) . '</span>';
 	return '<div class="gl-ticker" tabindex="0" role="region" aria-label="' . esc_attr__( 'Store highlights', 'grainline' ) . '"><div class="gl-ticker__track"><div class="gl-ticker__group">' . $group . $repeat . '</div><div class="gl-ticker__group" aria-hidden="true">' . $group . $repeat . '</div></div></div>';

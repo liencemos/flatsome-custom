@@ -789,12 +789,13 @@
 .gl-hero__sticker strong { font-family: var(--gl-display); font-weight: 400; font-size: 24px; text-transform: uppercase; }
 .gl-hero__sticker span { font-size: 13px; }
 .gl-hero__sticker em { font-style: normal; font-weight: 800; font-size: 13px; letter-spacing: .06em; }
-.gl-ticker { --gl-ticker-icon-size: 30px; overflow: hidden; container-type: inline-size; background: var(--gl-yellow); color: var(--gl-ink); }
+.gl-ticker { --gl-ticker-icon-size: 36px; overflow: hidden; container-type: inline-size; background: var(--gl-yellow); color: var(--gl-ink); }
 .gl-ticker__track { display: flex; width: max-content; animation: gl-ticker 42s linear infinite; }
 .gl-ticker:hover .gl-ticker__track, .gl-ticker:focus .gl-ticker__track { animation-play-state: paused; }
 .gl-ticker__group, .gl-ticker__repeat { display: flex; flex: none; }
 .gl-ticker__group { min-width: 100cqw; justify-content: space-around; }
-.gl-ticker__item { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; font-family: var(--gl-display); font-size: 15px; font-weight: 700; line-height: 1.25; white-space: nowrap; }
+.gl-ticker__item { display: inline-flex; align-items: center; gap: 10px; height: 69px; padding-inline: 16px; font-family: var(--gl-display); font-size: 19px; font-weight: 700; line-height: 1.25; white-space: nowrap; }
+.gl-ticker__text { transform: translateY(2px); }
 .gl-ticker__icon, .gl-ticker__spark { width: var(--gl-ticker-icon-size); height: var(--gl-ticker-icon-size); flex: none; }
 .gl-ticker__icon { object-fit: contain; }
 .gl-ticker__spark { display: grid; place-items: center; border-radius: 50%; background: var(--gl-cream); }
@@ -874,8 +875,8 @@
 	.gl-hero__sticker { left: auto; right: 10px; bottom: 10px; width: 112px; height: 112px; }
 	.gl-hero__sticker strong { font-size: 18px; }
 	.gl-hero__sticker span, .gl-hero__sticker em { font-size: 11px; }
-	.gl-ticker { --gl-ticker-icon-size: 24px; }
-	.gl-ticker__item { font-size: 14px; padding: 6px 14px; }
+	.gl-ticker { --gl-ticker-icon-size: 28px; }
+	.gl-ticker__item { font-size: 15px; padding-inline: 14px; }
 	.gl-color-nav { gap: 14px 16px; }
 	.gl-color-nav__dot { width: 46px; height: 46px; }
 }
