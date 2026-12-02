@@ -125,6 +125,25 @@
 .gl-gallery .slider { max-width: 760px; margin-inline: auto; }
 .gl-banner h3 { font-size: 17px; }
 .gl-banner h3 span { display: inline-block; background: #FFF5E9; color: #201100; border-radius: 999px; padding: 7px 16px; }
+.gl-departments .gl-department-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.gl-department-tiles > .col { max-width: none; min-width: 0; }
+.gl-department-tiles .gl-banner h3 { margin: 0; font-size: clamp(13px, 1.3vw, 17px); }
+.gl-department-tiles .gl-banner h3 span { padding: 5px 10px; }
+.gl-store .gl-home-section.gl-home-gifts { padding-top: 0; }
+.gl-gift-banner { border-radius: var(--gl-radius); overflow: hidden; }
+.gl-gift-banner .banner-bg { background: repeating-linear-gradient(115deg, transparent 0 4px, rgb(255 245 233 / .06) 4px 5px), radial-gradient(ellipse at 55% 0, #613013, var(--gl-ink) 75%); }
+.gl-gift-banner--warm .banner-bg { background: repeating-linear-gradient(-35deg, transparent 0 5px, rgb(255 245 233 / .07) 5px 6px), radial-gradient(ellipse at 50% 0, #833c18, #351805 75%); }
+.gl-store .gl-home-gifts .gl-gift-banner h2 { margin: 0; color: var(--gl-page); font-family: var(--gl-display); font-size: clamp(13px, 1.65vw, 24px); font-weight: 800; line-height: 1.05; letter-spacing: -.055em; text-transform: uppercase; }
+.gl-gift-banner h2 span { display: block; color: var(--gl-gold); font-style: italic; margin-bottom: .18em; }
+.gl-gift-banner--warm h2 span { color: var(--gl-page); }
+.gl-store .gl-home-gifts .gl-gift-banner--warm h2 { color: var(--gl-gold); }
+.gl-gift-banner:hover h2 { text-decoration: underline; text-underline-offset: .12em; }
+:is(.gl-department-tiles, .gl-home-gifts) .banner-layers > a:focus-visible { outline: 3px solid var(--gl-gold); outline-offset: -5px; }
+@media (max-width: 549px) {
+	.gl-departments .gl-department-tiles { display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; }
+	.gl-department-tiles > .col { flex: 0 0 42%; scroll-snap-align: start; }
+	.gl-store .gl-home-section.gl-home-gifts { padding-top: 12px; }
+}
 .gl-home-section .col, .gl-home-hero .col, .gl-footer .col, .gl-footer-reassurance .col { padding-bottom: 15px; }
 .gl-kicker { font-weight: 700; font-size: 12px; letter-spacing: .1em; }
 .gl-store .gl-home-section { padding-block: 25px; }

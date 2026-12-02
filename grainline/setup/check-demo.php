@@ -290,6 +290,13 @@ foreach ( array( 'home', 'our-story', 'help', 'shipping-returns', 'size-guide', 
 			}
 			gl_demo_expect( str_contains( $gl_page->post_content, 'products="8" orderby="date" order="DESC"' ), 'New arrivals must query the current catalog by date.' );
 			WP_CLI::log( 'Home theme archives, product tags, and dynamic new arrivals verified.' );
+			gl_demo_expect( 1 === preg_match( '/class="gl-department-tiles"\](.*?)\[\/row\]/s', $gl_page->post_content, $gl_department_row ) && 5 === substr_count( $gl_department_row[1], '[ux_banner ' ), 'Home must have five department tiles in one row.' );
+			gl_demo_expect( 1 === preg_match( '/class="gl-home-section gl-home-gifts".*?\](.*?)\[\/section\]/s', $gl_page->post_content, $gl_gift_section ), 'Home gift banners are missing.' );
+			$gl_shop_url = esc_url( home_url( '/' . get_page_uri( wc_get_page_id( 'shop' ) ) . '/' ) );
+			foreach ( array( 15, 25, 50, 75 ) as $gl_gift_limit ) {
+				gl_demo_expect( str_contains( $gl_gift_section[1], 'link="' . $gl_shop_url . '?max_price=' . $gl_gift_limit . '"' ), 'Home gift banner is missing its shop price filter: ' . $gl_gift_limit );
+			}
+			WP_CLI::log( 'Home department tiles and all four gift links verified.' );
 		}
 	}
 }
