@@ -43,6 +43,15 @@ WP=wp WP_PATH="$SITE" GRAINLINE_SAMPLE_PRODUCTS=0 bash grainline/setup/setup.sh
 
 `WP` is an executable name or path; pass the WordPress directory separately in `WP_PATH`. This mode activates the child theme and selects the new Grainline home page, footer, and primary menus. It uses existing nonempty top-level product categories (including existing Grainline departments, if present); if there are none, the menu still links to the configured Shop page. It does not install a sample catalog, assign the new product layout, or replace existing pricing, currencies, tax, shipping, payment, coupons, WooCommerce pages, or permalink settings. Existing page and menu records remain available. Review Grainline branding/imagery, support content, navigation, checkout, and payment behavior on staging before switching traffic.
 
+For an existing **seeded** Grainline storefront, use the content-only updater instead of running setup again. After backing up and updating the active child theme, make any missing artwork referenced by Home and the updated UX Blocks available under `wp-content/uploads/grainline-demo/`. From the reviewed release package:
+
+```bash
+wp --path="$SITE" eval-file grainline/setup/seed.php update-only 'Merchzine.com' merchzine.com
+wp --path="$SITE" cache flush
+```
+
+Pass the site's existing brand and contact domain. The updater keeps edited or untracked content, uses the existing front page and catalog, and can create the Marketplace UX Block if it is absent. It skips Home when the theme-card tag archives are missing. It only adds demo descriptions/specifications and a missing layout to matching, existing Marketplace examples. It does not install products, assign taxonomy terms, seed demo reviews, or change commerce settings. Review all skips before treating the release as complete.
+
 **Optional: reset old Flatsome settings.** After backing up and activating Grainline, review the dry-run output before applying. This drops the *specified inactive stylesheet’s* Theme Options and menu-location assignments, not menu objects or menu items. It unassigns legacy non-Grainline per-product Flatsome layouts without deleting the UX Blocks, products, or other product fields. It does not clear category-level layout assignments. Skip this step if you may still rely on the old settings.
 
 ```bash

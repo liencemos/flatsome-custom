@@ -97,12 +97,20 @@ function gl_seed_post( $type, $slug, $title, $content, $extra = array() ) {
 	$existing = $found ? $found[0] : null;
 	if ( $existing ) {
 		$seeded = get_post_meta( $existing->ID, '_gl_seed_hash', true );
+		if ( ! $seeded && ! empty( $extra['require_seed_hash'] ) ) {
+			WP_CLI::log( "Kept untracked $type: $slug" );
+			return (int) $existing->ID;
+		}
 		if ( $seeded && md5( $existing->post_content ) !== $seeded ) {
 			WP_CLI::log( "Kept edited $type: $slug" );
 			return (int) $existing->ID;
 		}
 		if ( ! $seeded && '' !== trim( $existing->post_content ) && empty( $extra['force'] ) ) {
 			WP_CLI::log( "Kept existing $type: $slug" );
+			return (int) $existing->ID;
+		}
+		if ( ! empty( $extra['require_seed_hash'] ) && $existing->post_content === $content ) {
+			WP_CLI::log( "Unchanged $type: $slug" );
 			return (int) $existing->ID;
 		}
 		// Only the body is refreshed; a renamed title, status or template stays as the merchant left it.
@@ -198,6 +206,10 @@ $gl_brand = '' === $gl_brand ? 'Grainline' : $gl_brand;
 $gl_contact_domain = strtolower( trim( $args[2] ?? '' ) );
 if ( '' !== $gl_contact_domain && ! is_email( 'hello@' . $gl_contact_domain ) ) {
 	WP_CLI::error( 'GRAINLINE_CONTACT_DOMAIN must be a domain name, not a URL or email address.' );
+}
+if ( 'update-only' === ( $args[0] ?? '1' ) ) {
+	require __DIR__ . '/seed-update.php';
+	return;
 }
 delete_option( 'gl_existing_store' );
 
