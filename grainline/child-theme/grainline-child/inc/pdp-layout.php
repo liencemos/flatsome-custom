@@ -37,9 +37,7 @@ function gl_pdp_reviews() {
 
 function gl_pdp_jump( $atts ) {
 	$atts = shortcode_atts( array( 'label' => __( 'Choose options', 'grainline' ) ), $atts, 'gl_pdp_jump' );
-	global $product;
-	$min = $product instanceof WC_Product ? ( $product->is_type( 'variable' ) ? $product->get_variation_price( 'min', true ) : wc_get_price_to_display( $product ) ) : '';
-	return '<div id="gl-pdp-buy" class="gl-pdp-buy-anchor" tabindex="-1" data-min="' . esc_attr( (string) $min ) . '" data-currency="' . esc_attr( get_woocommerce_currency() ) . '" data-decimals="' . esc_attr( wc_get_price_decimals() ) . '" data-from="' . esc_attr__( 'From', 'grainline' ) . '" data-add="' . esc_attr__( 'Add to cart', 'grainline' ) . '"></div><div class="gl-pdp-jump"><a class="button gl-action" href="#gl-pdp-buy">' . esc_html( $atts['label'] ) . '</a></div>';
+	return '<div id="gl-pdp-buy" class="gl-pdp-buy-anchor" tabindex="-1"></div><div class="gl-pdp-jump"><a class="button gl-action" href="#gl-pdp-buy">' . esc_html( $atts['label'] ) . '</a></div>';
 }
 
 function gl_pdp_promo( $atts, $content = '' ) {
@@ -138,11 +136,28 @@ add_action(
 		if ( ! is_singular( 'product' ) || ! function_exists( 'flatsome_product_block' ) ) {
 			return;
 		}
-		$layout = flatsome_product_block( get_queried_object_id() );
-		if ( empty( $layout['id'] ) || ! has_shortcode( (string) get_post_field( 'post_content', $layout['id'] ), 'gl_pdp_jump' ) ) {
+		$product_id = get_queried_object_id();
+		$layout     = flatsome_product_block( $product_id );
+		$content    = empty( $layout['id'] ) ? '' : (string) get_post_field( 'post_content', $layout['id'] );
+		if ( ! str_contains( $content, 'gl-pdp-layout' ) || ! has_shortcode( $content, 'ux_product_add_to_cart' ) ) {
+			return;
+		}
+		$product = wc_get_product( $product_id );
+		if ( ! $product ) {
 			return;
 		}
 		wp_enqueue_script( 'gl-pdp-layout', GL_URL . '/assets/js/pdp-layout.js', array( 'jquery', 'wc-add-to-cart-variation' ), (string) filemtime( GL_DIR . '/assets/js/pdp-layout.js' ), true );
+		wp_localize_script(
+			'gl-pdp-layout',
+			'glPdpPricing',
+			array(
+				'min'      => (string) ( $product->is_type( 'variable' ) ? $product->get_variation_price( 'min', true ) : wc_get_price_to_display( $product ) ),
+				'currency' => get_woocommerce_currency(),
+				'decimals' => wc_get_price_decimals(),
+				'from'     => __( 'From', 'grainline' ),
+				'add'      => __( 'Add to cart', 'grainline' ),
+			)
+		);
 	},
 	30
 );
