@@ -223,7 +223,8 @@ function gl_product_info_card( $show_review_link = true ) {
 	$reviews   = (int) $product->get_review_count();
 	$weight    = wc_get_product_terms( $product->get_id(), 'pa_weight', array( 'fields' => 'names' ) );
 	$highlight = (string) $product->get_meta( '_gl_highlight' );
-	$help_url  = get_permalink( get_page_by_path( 'shipping-returns' ) );
+	$help_page = get_page_by_path( 'shipping-returns' );
+	$help_url  = $help_page && 'publish' === $help_page->post_status ? get_permalink( $help_page ) : '';
 
 	$group = gl_accordion_group( 'product-info' );
 	$title = $threshold > 0
