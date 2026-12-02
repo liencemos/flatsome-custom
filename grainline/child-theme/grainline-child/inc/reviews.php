@@ -90,7 +90,7 @@ function gl_review_list( $ids, $show_products = false ) {
 			continue;
 		}
 		$rating = (int) get_comment_meta( $id, 'rating', true );
-		$html .= '<li>' . ( $rating >= 1 && $rating <= 5 ? wc_get_rating_html( $rating ) : '' );
+		$html .= ( $show_products ? '<li>' : '<li id="comment-' . (int) $id . '">' ) . ( $rating >= 1 && $rating <= 5 ? wc_get_rating_html( $rating ) : '' );
 		$html .= '<strong>' . esc_html( get_comment_author( $comment ) ) . '</strong> <small>' . esc_html( get_comment_date( '', $comment ) ) . '</small>';
 		if ( wc_review_is_from_verified_owner( $id ) ) {
 			$html .= ' <small>' . esc_html__( 'Verified owner', 'grainline' ) . '</small>';
@@ -98,9 +98,31 @@ function gl_review_list( $ids, $show_products = false ) {
 		if ( $show_products ) {
 			$html .= '<a class="gl-review-product" href="' . esc_url( get_permalink( $comment->comment_post_ID ) ) . '">' . esc_html( get_the_title( $comment->comment_post_ID ) ) . '</a>';
 		}
+		if ( '0' === $comment->comment_approved ) {
+			$html .= '<p class="comment-awaiting-moderation">' . esc_html__( 'Your comment is awaiting moderation.' ) . '</p>';
+		}
 		$html .= '<p>' . esc_html( wp_strip_all_tags( $comment->comment_content ) ) . '</p></li>';
 	}
 	return $html ? '<ul class="gl-review-list">' . $html . '</ul>' : '';
+}
+
+function gl_pending_review_ids( $product_id ) {
+	$args = array(
+		'status'     => 'hold',
+		'post_id'    => $product_id,
+		'parent'     => 0,
+		'type__in'   => array( 'review', 'comment' ),
+		'fields'     => 'ids',
+		'number'     => 5,
+		'orderby'    => array( 'comment_date_gmt' => 'DESC', 'comment_ID' => 'DESC' ),
+	);
+	if ( is_user_logged_in() ) {
+		$args['user_id'] = get_current_user_id();
+	} elseif ( ( ! isset( $_GET['moderation-hash'] ) || is_string( $_GET['moderation-hash'] ) )
+		&& ( ! isset( $_GET['unapproved'] ) || is_string( $_GET['unapproved'] ) ) ) {
+		$args['author_email'] = wp_get_unapproved_comment_author_email();
+	}
+	return ! empty( $args['user_id'] ) || ! empty( $args['author_email'] ) ? get_comments( $args ) : array();
 }
 
 function gl_sample_review_list( $product_id = 0 ) {
@@ -191,7 +213,8 @@ function gl_market_reviews() {
 	};
 	$html = '<section class="gl-review-section gl-market-reviews" id="gl-reviews"><h2>' . esc_html__( 'Product reviews', 'grainline' ) . '</h2>'
 		. gl_review_histogram( $data )
-		. gl_pdp_capture( static function () use ( $id ) { gl_market_review_form( $id ); } );
+		. gl_pdp_capture( static function () use ( $id ) { gl_market_review_form( $id ); } )
+		. gl_review_list( gl_pending_review_ids( $id ) );
 	if ( $data['count'] ) {
 		$html .= '<nav class="gl-review-sort" aria-label="' . esc_attr__( 'Sort product reviews', 'grainline' ) . '">';
 		foreach ( $sorts as $key => $name ) {
