@@ -62,7 +62,7 @@ do {
 		WP_CLI::log( sprintf( '%s product #%d layout: block #%d (%s).', $gl_apply ? 'Clear' : 'Would clear', $gl_row->post_id, $gl_block->ID, $gl_block->post_name ) );
 		if ( $gl_apply ) {
 			unset( $gl_fields[0]['_product_block'] );
-			if ( ! update_metadata_by_mid( 'post', $gl_after_id, wp_slash( $gl_fields ) ) ) {
+			if ( ! update_metadata_by_mid( 'post', $gl_after_id, $gl_fields ) ) {
 				WP_CLI::error( 'Unable to clear product layout for product #' . $gl_row->post_id . '.' );
 			}
 		}
