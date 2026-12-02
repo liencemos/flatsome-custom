@@ -107,23 +107,45 @@ function gl_review_list( $ids, $show_products = false ) {
 }
 
 function gl_pending_review_ids( $product_id ) {
-	$args = array(
-		'status'     => 'hold',
-		'post_id'    => $product_id,
-		'parent'     => 0,
-		'type__in'   => array( 'review', 'comment' ),
-		'fields'     => 'ids',
-		'number'     => 5,
-		'orderby'    => array( 'comment_date_gmt' => 'DESC', 'comment_ID' => 'DESC' ),
-	);
 	if ( is_user_logged_in() ) {
-		$args['user_id'] = get_current_user_id();
-	} elseif ( ( ! isset( $_GET['moderation-hash'] ) || is_string( $_GET['moderation-hash'] ) )
-		&& ( ! isset( $_GET['unapproved'] ) || is_string( $_GET['unapproved'] ) ) ) {
-		$args['author_email'] = wp_get_unapproved_comment_author_email();
+		return get_comments( array(
+			'user_id'  => get_current_user_id(),
+			'status'   => 'hold',
+			'post_id'  => $product_id,
+			'parent'   => 0,
+			'type__in' => array( 'review', 'comment' ),
+			'fields'   => 'ids',
+			'number'   => 5,
+			'orderby'  => array( 'comment_date_gmt' => 'DESC', 'comment_ID' => 'DESC' ),
+		) );
 	}
-	return ! empty( $args['user_id'] ) || ! empty( $args['author_email'] ) ? get_comments( $args ) : array();
+
+	$id = $_GET['unapproved'] ?? '';
+	$hash = $_GET['moderation-hash'] ?? '';
+	if ( ! is_string( $id ) || ! ctype_digit( $id ) || ! (int) $id || ! is_string( $hash ) || '' === $hash ) {
+		return array();
+	}
+
+	$comment = get_comment( (int) $id );
+	if ( ! $comment || (int) $comment->comment_post_ID !== (int) $product_id || '0' !== $comment->comment_approved
+		|| (int) $comment->comment_parent || ! in_array( $comment->comment_type, array( 'review', 'comment', '' ), true )
+		|| ! hash_equals( wp_hash( $comment->comment_date_gmt ), $hash )
+		|| time() >= strtotime( $comment->comment_date_gmt . ' +10 minutes' ) ) {
+		return array();
+	}
+
+	return array( (int) $comment->comment_ID );
 }
+
+add_filter( 'comment_post_redirect', static function ( $location, $comment ) {
+	if ( ! is_user_logged_in() && '0' === $comment->comment_approved && isset( $_POST['gl_market_review'], $_POST['wp-comment-cookies-consent'] ) ) {
+		return add_query_arg( array(
+			'unapproved'      => $comment->comment_ID,
+			'moderation-hash' => wp_hash( $comment->comment_date_gmt ),
+		), $location );
+	}
+	return $location;
+}, 10, 2 );
 
 function gl_sample_review_list( $product_id = 0 ) {
 	$samples = get_option( 'gl_demo_reviews', array() );
@@ -180,6 +202,7 @@ function gl_market_review_form( $product_id ) {
 		$field .= '</select></p>';
 	}
 	$field .= '<p class="comment-form-comment"><label for="comment">' . esc_html__( 'Your review', 'grainline' ) . '</label><textarea id="comment" name="comment" rows="5" required></textarea></p>';
+	$field .= '<input type="hidden" name="gl_market_review" value="1">';
 	add_filter( 'comment_form_default_fields', 'gl_product_review_form_fields' );
 	comment_form( apply_filters( 'woocommerce_product_review_comment_form_args', array(
 		'title_reply' => __( 'Leave a product review', 'grainline' ),
