@@ -1,5 +1,13 @@
 # Grainline design specification
 
+## Grainline Product Layout
+
+- Opt-in Flatsome UX Block. Assign it under **Product data → Product layout → Custom product layout**; edit or rearrange elements with UX Builder. The demo assigns it to Switchback Tee and High Desert Fine Art Print without changing Quick View.
+- Woodid reference at 1440/390: cream stage, square gallery, thumbnails on the right, 24px product heading, 14px body and 10px rounded panels. Grainline uses its native Flatsome slider/lightbox, product badge and 15px mobile gutters. Mobile puts the gallery above the summary.
+- Buy box: breadcrumb, title, review link, current price (sale strike-through and savings when applicable), excerpt, promises, and native Style/Color/Size selectors. Quantity sits next to the 50px orange purchase button, whose price reflects the selected variation and quantity. A fixed mobile link jumps to the selectors.
+- Immediately after the purchase button: editable orange promo strip, three reassurance icons, two editable tinted delivery notices, and the supported payment indicator. The demo promo is display-only; confirm fulfillment and seasonal copy before publishing.
+- Details use native single-open accordions. The rest of the page provides the order steps, WooCommerce reviews, FAQ, related products and the reusable Grainline story block.
+
 ## Tokens
 
 | Role | Value |

@@ -212,7 +212,7 @@ function gl_size_guide_lightbox() {
 /**
  * Shipping, reviews and product details.
  */
-function gl_product_info_card() {
+function gl_product_info_card( $show_review_link = true ) {
 	global $product;
 	if ( ! $product instanceof WC_Product ) {
 		return;
@@ -262,7 +262,7 @@ function gl_product_info_card() {
 		}
 	}
 	echo '<div class="gl-info-card">';
-	if ( $reviews ) {
+	if ( $show_review_link && $reviews ) {
 		echo '<a class="gl-info-card__reviews" href="#reviews"><span class="gl-star" aria-hidden="true">★</span><strong>' . esc_html( number_format_i18n( $rating, 1 ) ) . '</strong><span>' . esc_html( sprintf( /* translators: %s: review count. */ _n( '%s Review', '%s Reviews', $reviews, 'grainline' ), number_format_i18n( $reviews ) ) ) . '</span></a>';
 	}
 	echo '<div class="gl-accordion">' . $rows . '</div>';

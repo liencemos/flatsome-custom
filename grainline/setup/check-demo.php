@@ -143,7 +143,7 @@ gl_demo_expect(
 );
 WP_CLI::log( 'Details & Care rendered the product description gallery exactly once.' );
 
-foreach ( array( 'footer', 'mega-apparel', 'mega-wall-art', 'pdp-story', 'page-404', 'bag-empty' ) as $gl_slug ) {
+foreach ( array( 'footer', 'mega-apparel', 'mega-wall-art', 'pdp-story', 'pdp-layout', 'page-404', 'bag-empty' ) as $gl_slug ) {
 	$gl_block = get_page_by_path( $gl_slug, OBJECT, 'blocks' );
 	gl_demo_expect( $gl_block && 'publish' === $gl_block->post_status && str_contains( $gl_block->post_content, '[section' ) && ! str_contains( $gl_block->post_content, '{{' ), 'Invalid UX Block: ' . $gl_slug );
 	if ( in_array( $gl_slug, array( 'footer', 'page-404' ), true ) ) {
@@ -152,7 +152,32 @@ foreach ( array( 'footer', 'mega-apparel', 'mega-wall-art', 'pdp-story', 'page-4
 	if ( 'footer' === $gl_slug ) {
 		gl_demo_check_page_accordions( $gl_block->post_content );
 	}
+	if ( 'pdp-layout' === $gl_slug ) {
+		$gl_layout_id = $gl_block->ID;
+		if ( get_post_meta( $gl_layout_id, '_gl_seed_hash', true ) === md5( $gl_block->post_content ) ) {
+			foreach ( array( 'ux_product_gallery', 'ux_product_breadcrumbs', 'ux_product_title', 'gl_pdp_rating', 'ux_product_price', 'ux_product_add_to_cart', 'gl_pdp_jump', 'gl_pdp_promo', 'gl_pdp_reassurance', 'gl_delivery_notice', 'gl_pdp_details', 'gl_pdp_reviews', 'ux_product_related' ) as $gl_tag ) {
+				gl_demo_expect( has_shortcode( $gl_block->post_content, $gl_tag ), 'Missing product-layout element: ' . $gl_tag );
+			}
+			gl_demo_check_page_accordions( $gl_block->post_content );
+		}
+	}
 }
+foreach ( array( 'switchback-tee', 'high-desert-print' ) as $gl_slug ) {
+	$gl_demo_product = get_page_by_path( $gl_slug, OBJECT, 'product' );
+	gl_demo_expect( $gl_demo_product && metadata_exists( 'post', $gl_demo_product->ID, '_gl_pdp_layout_seeded' ), 'Missing product-layout seed state: ' . $gl_slug );
+	$gl_layout = flatsome_product_block( $gl_demo_product->ID );
+	$gl_saved = flatsome_get_single_product_block( wc_get_product( $gl_demo_product->ID ) );
+	if ( (int) $gl_saved === $gl_layout_id ) {
+		gl_demo_expect( (int) ( $gl_layout['id'] ?? 0 ) === $gl_layout_id && 'single' === $gl_layout['scope'], 'Flatsome did not resolve the seeded product layout: ' . $gl_slug );
+		WP_CLI::log( 'Grainline product layout assigned: ' . $gl_slug );
+	} else {
+		WP_CLI::log( 'Merchant product layout preserved: ' . $gl_slug );
+	}
+}
+gl_demo_expect( ( flatsome_product_block( $gl_hoodie->get_id() )['id'] ?? null ) != $gl_layout_id || (int) flatsome_get_single_product_block( $gl_hoodie ) === $gl_layout_id, 'Grainline product layout leaked onto the default PDP.' );
+gl_demo_expect( '<div class="gl-delivery-notice gl-delivery-notice--orange"><div><strong>Notice</strong></div></div>' === do_shortcode( '[gl_delivery_notice tone="orange"]<strong>Notice</strong>[/gl_delivery_notice]' ), 'Delivery notice should render its tone and bold content.' );
+gl_demo_expect( '' === do_shortcode( '[gl_delivery_notice][/gl_delivery_notice]' ), 'Empty delivery notice should not render.' );
+gl_demo_expect( '' === do_shortcode( '[gl_delivery_notice cutoff="2000-01-01"]Expired[/gl_delivery_notice]' ), 'Expired delivery notice should not render.' );
 foreach ( array( 'home', 'our-story', 'help', 'shipping-returns', 'size-guide', 'contact', 'privacy-policy', 'terms-of-service', 'return-refund-policy', 'dmca', 'ip-claim' ) as $gl_slug ) {
 	$gl_page = get_page_by_path( $gl_slug, OBJECT, 'page' );
 	gl_demo_expect( $gl_page && 'publish' === $gl_page->post_status && str_contains( $gl_page->post_content, '[section' ) && ! str_contains( $gl_page->post_content, '{{' ), 'Invalid UX Builder page: ' . $gl_slug );

@@ -389,9 +389,21 @@ if ( function_exists( 'swatches' ) ) {
 // ---------------------------------------------------------------- UX Blocks and pages.
 $gl_ux      = GL_SEED_DIR . 'ux-builder/';
 $gl_context = array( 'ids' => $gl_ids, 'blocks' => array() );
-$gl_blocks  = array( 'footer' => 'Footer', 'mega-apparel' => 'Mega Menu: Apparel', 'mega-wall-art' => 'Mega Menu: Wall Art', 'pdp-story' => 'Product Story', 'page-404' => '404 Page', 'bag-empty' => 'Empty Bag' );
+$gl_blocks  = array( 'footer' => 'Footer', 'mega-apparel' => 'Mega Menu: Apparel', 'mega-wall-art' => 'Mega Menu: Wall Art', 'pdp-story' => 'Product Story', 'pdp-layout' => 'Grainline Product Layout', 'page-404' => '404 Page', 'bag-empty' => 'Empty Bag' );
 foreach ( $gl_blocks as $gl_slug => $gl_title ) {
 	$gl_context['blocks'][ $gl_slug ] = gl_seed_post( 'blocks', $gl_slug, $gl_title, gl_seed_render( (string) file_get_contents( $gl_ux . 'blocks/' . $gl_slug . '.txt' ), $gl_context ) );
+}
+foreach ( array( 'switchback-tee', 'high-desert-print' ) as $gl_slug ) {
+	$gl_demo_product = get_page_by_path( $gl_slug, OBJECT, 'product' );
+	if ( $gl_demo_product && ! metadata_exists( 'post', $gl_demo_product->ID, '_gl_pdp_layout_seeded' ) ) {
+		$gl_fields = get_post_meta( $gl_demo_product->ID, 'wc_productdata_options', true );
+		$gl_fields = is_array( $gl_fields ) ? $gl_fields : array();
+		if ( ! array_key_exists( '_product_block', $gl_fields[0] ?? array() ) ) {
+			$gl_fields[0]['_product_block'] = $gl_context['blocks']['pdp-layout'];
+			update_post_meta( $gl_demo_product->ID, 'wc_productdata_options', $gl_fields );
+		}
+		add_post_meta( $gl_demo_product->ID, '_gl_pdp_layout_seeded', 1, true );
+	}
 }
 $gl_pages = array( 'home' => 'Home', 'our-story' => 'Our Story', 'help' => 'Help & FAQ', 'shipping-returns' => 'Shipping & Returns', 'size-guide' => 'Size Guide', 'contact' => 'Contact', 'privacy-policy' => 'Privacy Policy', 'terms-of-service' => 'Terms of Service', 'return-refund-policy' => 'Return & Refund Policy', 'dmca' => 'DMCA', 'ip-claim' => 'Intellectual Property Claim Form' );
 $gl_page_ids = array();
