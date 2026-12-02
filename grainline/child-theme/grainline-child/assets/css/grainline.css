@@ -154,7 +154,7 @@
 .gl-panel p, .gl-footer-bottom p { margin-bottom: 0; }
 .gl-strip { background-color: #FF6500; overflow: hidden; }
 .gl-strip .row { max-width: none; }
-.gl-strip .col { padding: 0; }
+.gl-strip .row > .col { padding: 0; }
 .gl-store .gl-footer { background: #201100; color: #FFF5E9; padding-block: 30px 12px; }
 .gl-footer h3, .gl-footer a { color: #FFF5E9; }
 .gl-footer a:hover { color: #FFE7D2; text-decoration: underline; }
