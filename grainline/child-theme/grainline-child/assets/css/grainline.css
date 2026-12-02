@@ -149,7 +149,7 @@
 .gl-kicker { font-weight: 700; font-size: 12px; letter-spacing: .1em; }
 .gl-store .gl-home-section { padding-block: 25px; }
 .gl-store .gl-season, .gl-store .gl-benefits, .gl-store .gl-footer-reassurance { background-color: #FFE7D2; }
-.gl-store .gl-season, .gl-store .gl-footer-reassurance { padding-block: 22px 8px; }
+.gl-store .gl-season > .section-content, .gl-store .gl-footer-reassurance { padding-block: 22px 8px; }
 .gl-panel { background: #fff; border-radius: 10px; padding: 24px; height: 100%; }
 .gl-panel p, .gl-footer-bottom p { margin-bottom: 0; }
 .gl-strip { background-color: #FF6500; overflow: hidden; }
