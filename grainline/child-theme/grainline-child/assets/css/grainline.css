@@ -247,6 +247,9 @@
 .gl-pdp-layout .gl-pdp-summary form.cart .quantity .plus { background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor); background-size: 14px 2px, 2px 14px; }
 .gl-pdp-layout .gl-pdp-summary form.cart .quantity .button:hover { background-color: var(--gl-soft); }
 .gl-pdp-layout .gl-pdp-summary form.cart .quantity :is(.qty, .button):focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+@media (forced-colors: active) {
+	.gl-pdp-layout .gl-pdp-summary form.cart .quantity :is(.minus, .plus) { font-size: 18px; color: ButtonText; background-image: none; }
+}
 .gl-pdp-layout .gl-pdp-promo, .gl-pdp-layout .gl-delivery-notice { border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; line-height: 1.4; }
 .gl-pdp-layout .gl-pdp-promo { background: #ffe7d2; text-align: center; }
 .gl-pdp-layout .gl-pdp-promo small { font-size: 12px; }
