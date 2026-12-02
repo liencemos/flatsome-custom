@@ -51,6 +51,25 @@ function gl_market_specs() {
 		. '</h2><details><summary>' . esc_html__( 'Show all specifications', 'grainline' ) . '</summary>' . $table . '</details></section>';
 }
 
+function gl_market_help() {
+	$pages = array(
+		'help' => __( 'Help & FAQs', 'grainline' ),
+		'shipping-returns' => __( 'Shipping & returns', 'grainline' ),
+		'contact' => __( 'Contact the shop', 'grainline' ),
+	);
+	$links = '';
+	foreach ( $pages as $slug => $label ) {
+		foreach ( array_unique( array( gl_store_block_slug( $slug ), $slug ) ) as $path ) {
+			$page = get_page_by_path( $path, OBJECT, 'page' );
+			if ( $page && 'publish' === $page->post_status ) {
+				$links .= '<li><a href="' . esc_url( get_permalink( $page ) ) . '">' . esc_html( $label ) . '</a></li>';
+				break;
+			}
+		}
+	}
+	return $links ? '<section class="gl-market-section"><h2>' . esc_html__( 'Need help choosing?', 'grainline' ) . '</h2><ul class="gl-market-help">' . $links . '</ul></section>' : '';
+}
+
 function gl_market_products( $atts ) {
 	global $product;
 	static $related_by_product = array();
@@ -99,6 +118,7 @@ function gl_market_elements() {
 		'gl_market_save' => __( 'Marketplace Save for Later', 'grainline' ),
 		'gl_market_description' => __( 'Marketplace Product Description', 'grainline' ),
 		'gl_market_specs' => __( 'Marketplace Specifications', 'grainline' ),
+		'gl_market_help' => __( 'Marketplace Help Links', 'grainline' ),
 		'gl_market_products' => __( 'Marketplace Product Recommendations', 'grainline' ),
 		'gl_market_reviews' => __( 'Marketplace Product Reviews', 'grainline' ),
 		'gl_store_reviews' => __( 'Storewide Product Reviews', 'grainline' ),
