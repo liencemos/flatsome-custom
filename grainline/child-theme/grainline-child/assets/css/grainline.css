@@ -138,6 +138,7 @@
 .gl-gift-banner--warm h2 span { color: var(--gl-page); }
 .gl-store .gl-home-gifts .gl-gift-banner--warm h2 { color: var(--gl-gold); }
 .gl-gift-banner:hover h2 { text-decoration: underline; text-underline-offset: .12em; }
+:is(.gl-department-tiles, .gl-home-gifts) .banner-layers > a ~ .text-box { pointer-events: none; }
 :is(.gl-department-tiles, .gl-home-gifts) .banner-layers > a:focus-visible { outline: 3px solid var(--gl-gold); outline-offset: -5px; }
 @media (max-width: 549px) {
 	.gl-departments .gl-department-tiles { display: flex; flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; }
