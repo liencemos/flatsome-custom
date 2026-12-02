@@ -85,6 +85,7 @@
 .gl-promo strong { font-weight: 700; }
 #top-bar .flex-col { width: 100%; justify-content: center; text-align: center; }
 #logo a { font-family: var(--gl-display); font-size: 26px; letter-spacing: .01em; text-transform: uppercase; color: var(--gl-ink); }
+#logo a:not(:has(img)) { text-transform: none; }
 .header-main .flex-left { flex: 1; justify-content: center; }
 .header-main .header-nav-main.nav-left { justify-content: center; }
 .header-nav-main > li > a { font-size: 14px; font-weight: 800; color: var(--gl-ink); }

@@ -12,6 +12,12 @@ bash grainline/setup/setup.sh
 
 The installer copies the theme, mockups and UX Builder exports, seeds the content, then runs `check-demo.php`. Re-running updates seeded catalog data by SKU and keeps published page and block edits. It is not a production migration. The demo uses US shipping only, $6 flat rate, free shipping from $75, `HELLO10`, and cash on delivery. There are no live payment integrations or marketing email provider.
 
+To use a different brand on a fresh demo, set `GRAINLINE_BRAND` for the site title, text wordmark, seeded storefront copy, and WooCommerce email sender name. Set `GRAINLINE_CONTACT_DOMAIN` to replace the placeholder domain in the seeded contact and policy links. This does not create those mailboxes or configure email delivery; verify the addresses and replace the legal placeholders before a launch.
+
+```bash
+GRAINLINE_BRAND=Merchzine.com GRAINLINE_CONTACT_DOMAIN=merchzine.com bash grainline/setup/setup.sh
+```
+
 ## Deploy to an existing site (CloudPanel)
 
 Test on staging first. SSH in as the CloudPanel **site user** (not root), confirm the WordPress path and active theme, and make a private backup outside the public document root. Use a maintenance window for the live cutover so orders do not arrive during backup or rollback.

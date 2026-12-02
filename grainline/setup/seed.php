@@ -126,6 +126,13 @@ function gl_seed_post( $type, $slug, $title, $content, $extra = array() ) {
 }
 
 function gl_seed_render( $text, $context ) {
+	if ( isset( $context['brand'] ) && 'Grainline' !== $context['brand'] ) {
+		$brand = strtr( esc_html( $context['brand'] ), array( '[' => '&#91;', ']' => '&#93;' ) );
+		$text  = strtr( $text, array( 'Grainline' => $brand, 'GRAINLINE' => $brand ) );
+	}
+	if ( ! empty( $context['contact_domain'] ) ) {
+		$text = strtr( $text, array( '@grainline.example' => '@' . $context['contact_domain'], '@example.com' => '@' . $context['contact_domain'] ) );
+	}
 	return preg_replace_callback(
 		'/\{\{(img|src|url|block|ids|html):([^}]+)\}\}/',
 		function ( $match ) use ( $context ) {
@@ -166,10 +173,19 @@ if ( '0' === ( $args[0] ?? '1' ) ) {
 	return;
 }
 
+$gl_brand = sanitize_text_field( $args[1] ?? '' );
+$gl_brand = '' === $gl_brand ? 'Grainline' : $gl_brand;
+$gl_contact_domain = strtolower( trim( $args[2] ?? '' ) );
+if ( '' !== $gl_contact_domain && ! is_email( 'hello@' . $gl_contact_domain ) ) {
+	WP_CLI::error( 'GRAINLINE_CONTACT_DOMAIN must be a domain name, not a URL or email address.' );
+}
 delete_option( 'gl_existing_store' );
 
 // ---------------------------------------------------------------- Store basics.
-update_option( 'blogname', 'Grainline' );
+update_option( 'blogname', $gl_brand );
+if ( 'Grainline' !== $gl_brand ) {
+	update_option( 'woocommerce_email_from_name', $gl_brand );
+}
 update_option( 'blogdescription', 'Original graphics for what you wear and where you live' );
 update_option( 'woocommerce_currency', 'USD' );
 update_option( 'woocommerce_default_country', 'US:NY' );
@@ -252,7 +268,7 @@ foreach ( $gl_catalog['categories'] as $gl_slug => $gl_cat ) {
 	$gl_cats[ $gl_slug ] = gl_seed_term( 'product_cat', $gl_cat['name'], $gl_slug, array( 'description' => $gl_cat['blurb'] ) );
 	update_term_meta( $gl_cats[ $gl_slug ], 'thumbnail_id', gl_seed_asset( $gl_cat['image'] ) );
 	foreach ( $gl_cat['children'] as $gl_child_slug => $gl_child ) {
-		$gl_cats[ $gl_child_slug ] = gl_seed_term( 'product_cat', $gl_child[0], $gl_child_slug, array( 'parent' => $gl_cats[ $gl_slug ], 'description' => $gl_child[1] ) );
+		$gl_cats[ $gl_child_slug ] = gl_seed_term( 'product_cat', $gl_child[0], $gl_child_slug, array( 'parent' => $gl_cats[ $gl_slug ], 'description' => str_replace( 'Grainline', $gl_brand, $gl_child[1] ) ) );
 		update_term_meta( $gl_cats[ $gl_child_slug ], 'thumbnail_id', gl_seed_asset( 'sub-' . $gl_child_slug . '.webp' ) );
 	}
 }
@@ -400,7 +416,7 @@ if ( function_exists( 'swatches' ) ) {
 
 // ---------------------------------------------------------------- UX Blocks and pages.
 $gl_ux      = GL_SEED_DIR . 'ux-builder/';
-$gl_context = array( 'ids' => $gl_ids, 'blocks' => array() );
+$gl_context = array( 'ids' => $gl_ids, 'blocks' => array(), 'brand' => $gl_brand, 'contact_domain' => $gl_contact_domain );
 $gl_blocks  = array( 'footer' => 'Footer', 'mega-apparel' => 'Mega Menu: Apparel', 'mega-wall-art' => 'Mega Menu: Wall Art', 'pdp-story' => 'Product Story', 'pdp-layout' => 'Grainline Product Layout', 'page-404' => '404 Page', 'bag-empty' => 'Empty Bag' );
 foreach ( $gl_blocks as $gl_slug => $gl_title ) {
 	$gl_context['blocks'][ $gl_slug ] = gl_seed_post( 'blocks', $gl_slug, $gl_title, gl_seed_render( (string) file_get_contents( $gl_ux . 'blocks/' . $gl_slug . '.txt' ), $gl_context ) );
@@ -478,7 +494,13 @@ $gl_locations['primary_mobile'] = $gl_menu_id;
 set_theme_mod( 'nav_menu_locations', $gl_locations );
 
 // ---------------------------------------------------------------- Flatsome Theme Options.
-gl_seed_theme_mods( $gl_context['blocks'], wc_attribute_taxonomy_id_by_name( $gl_tax['color'] ) );
+$gl_logo_overrides = 'Grainline' === $gl_brand ? array() : array(
+	'site_logo'        => '',
+	'site_logo_sticky' => '',
+	'site_logo_dark'   => '',
+	'logo_width'      => 220,
+);
+gl_seed_theme_mods( $gl_context['blocks'], wc_attribute_taxonomy_id_by_name( $gl_tax['color'] ), $gl_logo_overrides );
 
 function gl_seed_theme_mods( $blocks, $color_id, $overrides = array() ) {
 	$mods = array(

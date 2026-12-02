@@ -94,7 +94,7 @@ def composition(name, label, color, index, size=(1080,640)):
     small = ImageFont.truetype("DejaVuSansMono.ttf", max(11, width//71))
     for j, word in enumerate(label.split("|")):
         d.text((int(width*.055),int(height*.34+j*height*.1)),word,font=font,fill="#201100")
-    d.text((int(width*.058),int(height*.75)),"GRAINLINE / STUDIO",font=small,fill="#201100")
+    d.text((int(width*.058),int(height*.75)),"ORIGINAL / STUDIO",font=small,fill="#201100")
     save(img, name)
 
 

@@ -52,7 +52,7 @@ if [[ "$MODE" == 1 ]]; then
 	wp_cli --skip-plugins --skip-themes eval "update_option( 'permalink_structure', '/%postname%/' );"
 	[[ "$(wp_cli option get permalink_structure)" == "/%postname%/" ]] || { echo "Could not switch permalinks to /%postname%/." >&2; exit 1; }
 fi
-wp_cli eval-file "$SEED_DIR/seed.php" "$MODE"
+wp_cli eval-file "$SEED_DIR/seed.php" "$MODE" "${GRAINLINE_BRAND:-}" "${GRAINLINE_CONTACT_DOMAIN:-}"
 wp_cli rewrite flush
 wp_cli eval-file "$SEED_DIR/check-demo.php" "$MODE"
 echo "Grainline storefront installed."
