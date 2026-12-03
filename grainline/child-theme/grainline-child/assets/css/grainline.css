@@ -216,6 +216,13 @@
 .header-nav-main > li > a:hover, .header-nav-main > li.active > a { color: var(--gl-blue); }
 .header-main .nav > li > a > i { color: var(--gl-ink); }
 .header-main .account-item a span, .header-main .header-account-title { font-size: 14px; font-weight: 800; color: var(--gl-ink); }
+.gl-header-icon { display: inline-flex; color: var(--gl-ink); }
+.gl-header-icon svg { display: block; width: 30px; height: 30px; }
+.gl-header-cart-icon text { fill: currentColor; font: 600 10px/1 Arial, sans-serif; }
+.gl-header-cart-icon .gl-header-cart-icon__compact { font-size: 8px; }
+@media (max-width: 849px) {
+	.gl-header-icon svg { width: 24px; height: 24px; }
+}
 .header-wrapper.stuck #masthead, #masthead { border-bottom: 1px solid var(--gl-line); }
 .gl-mega__col h4 { font-size: 13px; font-weight: 800; color: var(--gl-muted); margin-bottom: 10px; }
 .gl-mega__col ul { list-style: none; margin: 0; }

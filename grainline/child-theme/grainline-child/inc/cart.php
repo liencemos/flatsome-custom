@@ -5,6 +5,73 @@
 
 defined( 'ABSPATH' ) || exit;
 
+add_filter( 'theme_mod_cart_icon_style', static function () { return 'plain'; } );
+add_filter( 'theme_mod_custom_cart_icon', '__return_zero', 20 );
+add_filter( 'theme_mod_account_icon_style', static function () { return 'plain'; } );
+
+add_filter(
+	'theme_mod_header_mobile_elements_right',
+	static function ( $elements ) {
+		if ( ! is_array( $elements ) || in_array( 'account', $elements, true ) ||
+			in_array( 'account', (array) get_theme_mod( 'header_mobile_elements_left' ), true ) ||
+			in_array( 'account', (array) get_theme_mod( 'header_mobile_elements_top' ), true ) ) {
+			return $elements;
+		}
+		$cart = array_search( 'cart', array_values( $elements ), true );
+		if ( false !== $cart ) {
+			array_splice( $elements, $cart, 0, 'account' );
+		}
+		return $elements;
+	}
+);
+
+function gl_header_cart_icon( $count ) {
+	$label = number_format_i18n( $count );
+	/* translators: %s: number of items in the cart. */
+	$name = sprintf( _n( 'Cart, %s item', 'Cart, %s items', $count, 'grainline' ), $label );
+
+	return '<span class="gl-header-icon gl-header-cart-icon"><span class="screen-reader-text">' . esc_html( $name ) . '</span>'
+		. '<svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true" focusable="false">'
+		. '<path d="M9.75 9V8a5.25 5.25 0 0 1 10.5 0v1M3.3 9h23.4a1 1 0 0 1 1 1.15l-2.1 15.1a1 1 0 0 1-1 .85H5.4a1 1 0 0 1-1-.85l-2.1-15.1a1 1 0 0 1 1-1.15Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>'
+		. '<text x="15" y="21" text-anchor="middle"' . ( $count > 999 ? ' class="gl-header-cart-icon__compact"' : '' ) . '>' . esc_html( $count > 999 ? '999+' : $label ) . '</text></svg></span>';
+}
+
+add_filter(
+	'flatsome_icon',
+	static function ( $html, $name, $size, $atts ) {
+		if ( str_starts_with( $name, 'icon-shopping-' ) && isset( $atts['data-icon-label'] ) ) {
+			return gl_header_cart_icon( (int) $atts['data-icon-label'] );
+		}
+		if ( 'icon-user' === $name ) {
+			return '<span class="gl-header-icon gl-header-account-icon">'
+				. '<svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'
+				. '<circle cx="15" cy="8.5" r="5.25"/><path d="M3.75 26.1v-1.6a11.25 8.2 0 0 1 22.5 0v1.6"/></svg></span>';
+		}
+		return $html;
+	},
+	10,
+	4
+);
+
+add_filter(
+	'flatsome_html_atts',
+	static function ( $atts ) {
+		$classes = explode( ' ', implode( ' ', (array) ( $atts['class'] ?? array() ) ) );
+		if ( in_array( 'header-cart-link', $classes, true ) && in_array( 'nav-top-link', $classes, true ) ) {
+			unset( $atts['aria-label'] );
+		}
+		return $atts;
+	}
+);
+
+add_filter(
+	'woocommerce_add_to_cart_fragments',
+	static function ( $fragments ) {
+		$fragments['.header .gl-header-cart-icon'] = gl_header_cart_icon( WC()->cart->get_cart_contents_count() );
+		return $fragments;
+	}
+);
+
 /**
  * Free-shipping rule for the customer's shipping zone, read from WooCommerce so the
  * bag never promises what checkout does not offer.
