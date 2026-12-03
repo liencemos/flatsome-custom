@@ -44,6 +44,21 @@ gl_demo_expect( str_contains( $gl_cart_icon, 'Cart, 1 item<' ) && str_contains( 
 gl_demo_expect( ! str_contains( get_flatsome_icon( 'icon-shopping-cart' ), 'gl-header-cart-icon' ), 'Unlabeled shopping icons outside the header must remain unchanged.' );
 $gl_account_icon = get_flatsome_icon( 'icon-user' );
 gl_demo_expect( str_contains( $gl_account_icon, 'gl-header-account-icon' ) && str_contains( $gl_account_icon, 'aria-hidden="true"' ), 'The header account needs a decorative outline icon.' );
+$gl_mobile_mods = array( 'header_mobile_elements_right' => array( 'search', 'cart' ) );
+$gl_mobile_fixture = static function () use ( &$gl_mobile_mods ) { return $gl_mobile_mods; };
+$gl_mobile_mods_filter = 'pre_option_theme_mods_' . get_stylesheet();
+add_filter( $gl_mobile_mods_filter, $gl_mobile_fixture );
+gl_demo_expect( array( 'search', 'account', 'cart' ) === get_theme_mod( 'header_mobile_elements_right' ), 'Add Account next to Cart when no mobile row has Account.' );
+foreach ( array( 'left', 'right', 'top', 'bottom' ) as $gl_row ) {
+	$gl_key = 'header_mobile_elements_' . $gl_row;
+	$gl_original = $gl_mobile_mods[ $gl_key ] ?? array();
+	$gl_mobile_mods[ $gl_key ] = array_merge( array( 'account' ), $gl_original );
+	gl_demo_expect( $gl_mobile_mods['header_mobile_elements_right'] === get_theme_mod( 'header_mobile_elements_right' ), 'Keep the existing Account placement in Mobile ' . $gl_row . '.' );
+	$gl_mobile_mods[ $gl_key ] = $gl_original;
+}
+$gl_mobile_mods['header_mobile_elements_right'] = array( 'search' );
+gl_demo_expect( array( 'search' ) === get_theme_mod( 'header_mobile_elements_right' ), 'Do not insert Account into a mobile right row without Cart.' );
+remove_filter( $gl_mobile_mods_filter, $gl_mobile_fixture );
 ob_start();
 get_template_part( 'template-parts/header/partials/element-search' );
 $gl_search = new WP_HTML_Tag_Processor( ob_get_clean() );

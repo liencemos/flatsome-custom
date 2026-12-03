@@ -14,7 +14,8 @@ add_filter(
 	static function ( $elements ) {
 		if ( ! is_array( $elements ) || in_array( 'account', $elements, true ) ||
 			in_array( 'account', (array) get_theme_mod( 'header_mobile_elements_left' ), true ) ||
-			in_array( 'account', (array) get_theme_mod( 'header_mobile_elements_top' ), true ) ) {
+			in_array( 'account', (array) get_theme_mod( 'header_mobile_elements_top' ), true ) ||
+			in_array( 'account', (array) get_theme_mod( 'header_mobile_elements_bottom' ), true ) ) {
 			return $elements;
 		}
 		$cart = array_search( 'cart', array_values( $elements ), true );
