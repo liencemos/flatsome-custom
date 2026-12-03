@@ -44,6 +44,11 @@ gl_demo_expect( str_contains( $gl_cart_icon, 'Cart, 1 item<' ) && str_contains( 
 gl_demo_expect( ! str_contains( get_flatsome_icon( 'icon-shopping-cart' ), 'gl-header-cart-icon' ), 'Unlabeled shopping icons outside the header must remain unchanged.' );
 $gl_account_icon = get_flatsome_icon( 'icon-user' );
 gl_demo_expect( str_contains( $gl_account_icon, 'gl-header-account-icon' ) && str_contains( $gl_account_icon, 'aria-hidden="true"' ), 'The header account needs a decorative outline icon.' );
+ob_start();
+get_template_part( 'template-parts/header/partials/element-search' );
+$gl_search = new WP_HTML_Tag_Processor( ob_get_clean() );
+gl_demo_expect( $gl_search->next_tag( 'A' ) && __( 'Search', 'woocommerce' ) === $gl_search->get_attribute( 'aria-label' ) && in_array( $gl_search->get_attribute( 'aria-controls' ), array( 'search-lightbox', 'ux-search-dropdown' ), true ), 'The header search needs its accessible Flatsome trigger.' );
+gl_demo_expect( $gl_search->next_tag( array( 'class_name' => 'gl-header-search-icon' ) ) && $gl_search->next_tag( 'SVG' ) && 'true' === $gl_search->get_attribute( 'aria-hidden' ), 'The header search needs a decorative outline icon.' );
 gl_demo_expect( shortcode_exists( 'gl_ticker' ) && shortcode_exists( 'gl_trust_badges' ), 'Missing illustrated ticker or trust badge shortcode.' );
 gl_demo_expect( '' === do_shortcode( '[gl_ticker]' ) && '' === do_shortcode( '[gl_trust_badges]' ), 'Empty ticker and trust badges must not output wrappers.' );
 $gl_ticker_image = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'posts_per_page' => 1, 'meta_key' => '_gl_seed_asset', 'meta_value' => 'ticker-artwork.webp', 'fields' => 'ids' ) );
