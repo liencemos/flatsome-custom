@@ -44,5 +44,5 @@ copy "$HERE" wp-content/uploads/tonehaus-demo/setup
 
 wp theme activate tonehaus-child
 wp rewrite structure '/%postname%/' --hard
-wp eval-file wp-content/uploads/tonehaus-demo/setup/seed.php
+wp eval-file "${WP_PATH:+$WP_PATH/}wp-content/uploads/tonehaus-demo/setup/seed.php"
 wp media regenerate --only-missing --yes
