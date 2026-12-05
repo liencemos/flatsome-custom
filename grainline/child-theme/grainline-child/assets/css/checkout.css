@@ -54,16 +54,10 @@
 .gl-checkout-panel select,
 .gl-checkout-panel .select2-selection--single,
 .gl-store.woocommerce-checkout .checkout_coupon #coupon_code {
-	border: 1px solid var(--gl-line);
-	border-radius: 8px;
-	background-color: #fff;
 	min-height: 48px;
-	box-shadow: none;
 }
 .gl-checkout-panel .select2-container .select2-selection--single .select2-selection__rendered { line-height: 46px; }
-.gl-checkout-panel .input-text:focus, .gl-checkout-panel select:focus { border-color: var(--gl-navy); }
 .gl-checkout-field-error, .gl-checkout-shipping-error { display: block; font-size: .8125rem; color: var(--gl-red); margin-bottom: 8px; }
-.gl-checkout-panel [aria-invalid="true"] { border-color: var(--gl-red); }
 .gl-store form.checkout .gl-checkout-next, .gl-store form.checkout #place_order {
 	background: var(--gl-primary);
 	color: var(--gl-card);
@@ -106,7 +100,7 @@
 .gl-checkout-qty { position: absolute; inset-block-start: -4px; inset-inline-end: -4px; min-width: 18px; line-height: 18px; text-align: center; padding: 0 4px; color: #fff; background: var(--gl-navy); border-radius: 100px; font-size: .6875rem; }
 #gl-checkout-summary .product-name .product-quantity { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 .gl-checkout-coupon { display: flex; gap: 8px; margin-top: 16px; }
-.gl-checkout-coupon .input-text { min-width: 0; min-height: 44px; margin: 0; border: 1px solid var(--gl-line); border-radius: 8px; box-shadow: none; }
+.gl-checkout-coupon .input-text { min-width: 0; min-height: 44px; margin: 0; }
 .gl-store .gl-checkout-coupon .button { min-height: 44px; margin: 0; padding-inline: 16px; background: var(--gl-navy); color: #fff; }
 .gl-checkout-coupon-note { margin: 6px 0 0; font-size: .8125rem; }
 .gl-checkout-coupon-note.gl-checkout-coupon-error { color: var(--gl-red); }
