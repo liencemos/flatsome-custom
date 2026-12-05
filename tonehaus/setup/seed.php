@@ -231,6 +231,9 @@ foreach ( array( 'footer' => 'Footer', 'mega-shop' => 'Mega Menu: Shop By Catego
 	$th_context['blocks'][ $th_slug ] = th_seed_post( 'blocks', $th_slug, $th_title, th_seed_render( (string) file_get_contents( $th_ux . 'blocks/' . $th_slug . '.txt' ), $th_context ) );
 }
 $th_home = th_seed_post( 'page', 'home', 'Home', th_seed_render( (string) file_get_contents( $th_ux . 'home.txt' ), $th_context ) );
+if ( 'publish' !== get_post_status( $th_home ) ) {
+	wp_update_post( array( 'ID' => $th_home, 'post_status' => 'publish' ) );
+}
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $th_home );
 
