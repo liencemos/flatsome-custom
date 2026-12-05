@@ -1,0 +1,93 @@
+/* Tonehaus storefront behaviour: card scrollers, mega-menu hover tabs, header contact menu, newsletter. */
+( function ( $ ) {
+	'use strict';
+
+	var i18n = ( window.thStore && window.thStore.i18n ) || {};
+
+	// Horizontal card rows (`.th-scroller` on a UX Builder row) get prev/next buttons.
+	function initScroller( row ) {
+		if ( row.dataset.thScroller ) {
+			return;
+		}
+		row.dataset.thScroller = '1';
+		var wrap = document.createElement( 'div' );
+		wrap.className = 'th-scroller-wrap';
+		row.parentNode.insertBefore( wrap, row );
+		wrap.appendChild( row );
+		[ 'prev', 'next' ].forEach( function ( dir ) {
+			var btn = document.createElement( 'button' );
+			btn.type = 'button';
+			btn.className = 'th-scroller__btn th-scroller__btn--' + dir;
+			btn.setAttribute( 'aria-label', i18n[ dir ] || dir );
+			btn.addEventListener( 'click', function () {
+				var step = Math.max( 240, row.clientWidth * 0.8 );
+				row.scrollBy( { left: 'prev' === dir ? -step : step, behavior: 'smooth' } );
+			} );
+			wrap.appendChild( btn );
+		} );
+		function update() {
+			var max = row.scrollWidth - row.clientWidth - 2;
+			wrap.classList.toggle( 'is-start', row.scrollLeft <= 2 );
+			wrap.classList.toggle( 'is-end', row.scrollLeft >= max );
+		}
+		row.addEventListener( 'scroll', update, { passive: true } );
+		window.addEventListener( 'resize', update );
+		update();
+	}
+
+	function initScrollers( root ) {
+		( root || document ).querySelectorAll( '.th-scroller' ).forEach( initScroller );
+	}
+
+	// Mega menu category list: open a tab on hover like a desktop flyout.
+	$( document ).on( 'mouseenter', '.th-mega .tabbed-content.tabs-vertical > .nav > li > a', function () {
+		if ( window.matchMedia( '(hover: hover)' ).matches && ! $( this ).parent().hasClass( 'active' ) ) {
+			$( this ).trigger( 'click' );
+		}
+	} );
+
+	// Header contact dropdown (click for touch screens, hover handled in CSS).
+	$( document ).on( 'click', '.th-hcontact__toggle', function ( e ) {
+		e.preventDefault();
+		var menu = $( this ).closest( '.th-hcontact__menu' );
+		var open = ! menu.hasClass( 'is-open' );
+		$( '.th-hcontact__menu' ).removeClass( 'is-open' ).find( '.th-hcontact__toggle' ).attr( 'aria-expanded', 'false' );
+		menu.toggleClass( 'is-open', open );
+		$( this ).attr( 'aria-expanded', open ? 'true' : 'false' );
+	} );
+	$( document ).on( 'click', function ( e ) {
+		if ( ! $( e.target ).closest( '.th-hcontact__menu' ).length ) {
+			$( '.th-hcontact__menu' ).removeClass( 'is-open' ).find( '.th-hcontact__toggle' ).attr( 'aria-expanded', 'false' );
+		}
+	} );
+
+	$( document ).on( 'submit', '.th-newsletter', function ( e ) {
+		e.preventDefault();
+		var form = $( this );
+		var msg = form.find( '.th-newsletter__message' );
+		var btn = form.find( 'button[type=submit]' ).prop( 'disabled', true );
+		$.post( window.thStore.ajaxUrl, {
+			action: 'th_newsletter',
+			nonce: window.thStore.nonce,
+			email: form.find( 'input[name=email]' ).val(),
+			company: form.find( 'input[name=company]' ).val()
+		} )
+			.done( function ( res ) {
+				form.addClass( 'is-done' );
+				msg.text( res.data.message );
+			} )
+			.fail( function ( xhr ) {
+				msg.text( ( xhr.responseJSON && xhr.responseJSON.data && xhr.responseJSON.data.message ) || i18n.error );
+			} )
+			.always( function () {
+				btn.prop( 'disabled', false );
+			} );
+	} );
+
+	$( function () {
+		initScrollers();
+	} );
+	$( document ).on( 'flatsome-infiniteScroll-append', function () {
+		initScrollers();
+	} );
+}( jQuery ) );
