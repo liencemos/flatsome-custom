@@ -149,6 +149,8 @@ update_option( 'woocommerce_default_country', 'US:CA' );
 update_option( 'woocommerce_price_num_decimals', 2 );
 // Fresh WooCommerce installs start in Coming Soon mode, which hides the demo catalog from shoppers.
 update_option( 'woocommerce_coming_soon', 'no' );
+// The homepage's Create Account button links to My Account, which needs the registration form.
+update_option( 'woocommerce_enable_myaccount_registration', 'yes' );
 
 // Flatsome stores part of its options (Advanced) outside theme mods; initialise them once.
 if ( ! get_theme_mod( 'smof_init' ) ) {
