@@ -47,7 +47,7 @@ function th_newsletter_store( $email ) {
 	$email = strtolower( $email );
 	$slug  = md5( $email );
 	if ( get_posts( array( 'post_type' => 'th_subscriber', 'name' => $slug, 'post_status' => 'private', 'posts_per_page' => 1, 'fields' => 'ids' ) ) ) {
-		return false;
+		return 'exists';
 	}
 	$id = wp_insert_post(
 		array(
@@ -58,7 +58,7 @@ function th_newsletter_store( $email ) {
 		),
 		true
 	);
-	return ! is_wp_error( $id );
+	return is_wp_error( $id ) ? false : 'new';
 }
 
 function th_newsletter_form( $atts = array() ) {
@@ -105,7 +105,11 @@ function th_newsletter_submit() {
 		wp_send_json_error( array( 'message' => __( 'Too many attempts. Please try again later.', 'tonehaus' ) ), 429 );
 	}
 	set_transient( $ip_key, $tries + 1, 10 * MINUTE_IN_SECONDS );
-	if ( th_newsletter_store( $email ) ) {
+	$stored = th_newsletter_store( $email );
+	if ( ! $stored ) {
+		wp_send_json_error( array( 'message' => __( 'Something went wrong. Please try again.', 'tonehaus' ) ), 500 );
+	}
+	if ( 'new' === $stored ) {
 		do_action( 'th_newsletter_signup', $email );
 	}
 	wp_send_json_success( array( 'message' => $success ) );
