@@ -18,6 +18,38 @@ if ( 'grainline-child' !== get_stylesheet() || 'flatsome' !== get_template() ) {
 	WP_CLI::error( 'Activate the Grainline child theme (parent: Flatsome) before seeding.' );
 }
 
+function gl_seed_appearance_mods() {
+	return array(
+		'color_primary'           => '#2945B8',
+		'color_secondary'         => '#192C7C',
+		'color_success'           => '#286E1F',
+		'color_alert'             => '#892100',
+		'color_texts'             => '#13161D',
+		'type_headings_color'     => '#13161D',
+		'color_links'             => '#2945B8',
+		'color_links_hover'       => '#192C7C',
+		'body_bg'                 => '#FFFFFF',
+		'type_texts'              => array( 'font-family' => 'Red Hat Text', 'variant' => '400' ),
+		'type_headings'           => array( 'font-family' => 'Lora', 'variant' => '500' ),
+		'type_nav'                => array( 'font-family' => 'Red Hat Text', 'variant' => '600' ),
+		'type_alt'                => array( 'font-family' => 'Lora', 'variant' => '500' ),
+		'google_fonts_cdn'        => 0,
+		'topbar_bg'               => '#192C7C',
+		'header_bg'               => '#FFFFFF',
+		'type_nav_color'          => '#13161D',
+		'type_nav_color_hover'    => '#2945B8',
+		'swatches_color_selected' => '#2945B8',
+	);
+}
+
+if ( 'appearance-only' === ( $args[0] ?? '' ) ) {
+	foreach ( gl_seed_appearance_mods() as $key => $value ) {
+		set_theme_mod( $key, $value );
+	}
+	WP_CLI::success( 'Grainline appearance settings updated.' );
+	return;
+}
+
 global $wpdb;
 $gl_uploads = wp_upload_dir();
 define( 'GL_SEED_DIR', trailingslashit( $gl_uploads['basedir'] ) . 'grainline-demo/' );
@@ -609,21 +641,8 @@ function gl_seed_theme_mods( $blocks, $color_id, $overrides = array() ) {
 	$mods = array(
 	'site_logo'                   => gl_seed_asset( 'logo.png' ),
 	'site_logo_sticky'            => gl_seed_asset( 'logo.png' ),
-	'color_primary'               => '#FF6500',
-	'color_secondary'             => '#201100',
-	'color_success'               => '#286E1F',
-	'color_alert'                 => '#BC0000',
-	'color_texts'                 => '#201100',
-	'type_headings_color'         => '#201100',
-	'color_links'                 => '#201100',
-	'color_links_hover'           => '#A84000',
-	'body_bg'                     => '#FFF5E9',
 	'body_layout'                 => 'full-width',
 	'site_width'                  => '1680',
-	'type_texts'                  => array( 'font-family' => 'Manrope', 'variant' => '500' ),
-	'type_headings'               => array( 'font-family' => 'Sora', 'variant' => '700' ),
-	'type_nav'                    => array( 'font-family' => 'Manrope', 'variant' => '700' ),
-	'type_alt'                    => array( 'font-family' => 'Sora', 'variant' => '700' ),
 	'type_size'                   => 100,
 	'type_size_mobile'            => 100,
 	'text_transform_headings'     => 'none',
@@ -632,7 +651,6 @@ function gl_seed_theme_mods( $blocks, $color_id, $overrides = array() ) {
 	'text_transform_section_titles' => 'none',
 	'text_transform_widget_titles' => 'none',
 	'topbar_show'                 => 1,
-	'topbar_bg'                   => '#201100',
 	'topbar_color'                => 'dark',
 	'header_top_height'           => '30',
 	'topbar_elements_left'        => array(),
@@ -649,15 +667,12 @@ function gl_seed_theme_mods( $blocks, $color_id, $overrides = array() ) {
 	'logo_width'                  => 132,
 	'header_height'               => '100',
 	'header_height_mobile'        => '70',
-	'header_bg'                   => '#FFF5E9',
 	'header_color'                => 'light',
 	'header_sticky'               => 1,
 	'header_sticky_show'          => 'always',
 	'nav_size'                    => 'medium',
 	'nav_spacing'                 => 'medium',
 	'nav_uppercase'               => 0,
-	'type_nav_color'              => '#030302',
-	'type_nav_color_hover'        => '#003566',
 	'dropdown_style'              => 'simple',
 	'dropdown_border_enabled'     => 0,
 	'header_search_style'         => 'lightbox',
@@ -681,7 +696,6 @@ function gl_seed_theme_mods( $blocks, $color_id, $overrides = array() ) {
 	'back_to_top'                 => 0,
 	'swatches'                    => 1,
 	'swatches_layout'             => 'stacked',
-	'swatches_color_selected'     => '#201100',
 	'swatches_box_attribute'      => (string) $color_id,
 	'swatches_box_layout'         => 'limit',
 	'swatches_box_limit'          => 6,
@@ -726,7 +740,7 @@ function gl_seed_theme_mods( $blocks, $color_id, $overrides = array() ) {
 	'flatsome_lightbox'           => 1,
 	'lazy_load_images'            => 0,
 	);
-	foreach ( array_replace( $mods, $overrides ) as $key => $value ) {
+	foreach ( array_replace( $mods, gl_seed_appearance_mods(), $overrides ) as $key => $value ) {
 		set_theme_mod( $key, $value );
 	}
 }

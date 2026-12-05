@@ -62,15 +62,15 @@
 }
 .gl-checkout-panel .select2-container .select2-selection--single .select2-selection__rendered { line-height: 46px; }
 .gl-checkout-panel .input-text:focus, .gl-checkout-panel select:focus { border-color: var(--gl-navy); }
-.gl-checkout-field-error, .gl-checkout-shipping-error { display: block; font-size: .8125rem; color: #9e1708; margin-bottom: 8px; }
-.gl-checkout-panel [aria-invalid="true"] { border-color: #9e1708; }
+.gl-checkout-field-error, .gl-checkout-shipping-error { display: block; font-size: .8125rem; color: var(--gl-red); margin-bottom: 8px; }
+.gl-checkout-panel [aria-invalid="true"] { border-color: var(--gl-red); }
 .gl-store form.checkout .gl-checkout-next, .gl-store form.checkout #place_order {
-	background: var(--gl-yellow);
-	color: var(--gl-ink);
+	background: var(--gl-primary);
+	color: var(--gl-card);
 	min-height: 52px;
 	padding: 0 24px;
 }
-.gl-store form.checkout .gl-checkout-next:hover, .gl-store form.checkout #place_order:hover { background: var(--gl-gold); }
+.gl-store form.checkout .gl-checkout-next:hover, .gl-store form.checkout #place_order:hover { background: var(--gl-navy); }
 .gl-checkout-next span { margin-inline-start: 12px; }
 .gl-checkout-actions { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: space-between; margin-top: 12px; }
 .gl-checkout-actions a, .gl-checkout-actions .gl-checkout-back, .gl-checkout-recap button { color: var(--gl-navy); font-size: .875rem; margin: 0; padding: 0; text-decoration: underline; text-transform: none; letter-spacing: 0; }
@@ -109,7 +109,7 @@
 .gl-checkout-coupon .input-text { min-width: 0; min-height: 44px; margin: 0; border: 1px solid var(--gl-line); border-radius: 8px; box-shadow: none; }
 .gl-store .gl-checkout-coupon .button { min-height: 44px; margin: 0; padding-inline: 16px; background: var(--gl-navy); color: #fff; }
 .gl-checkout-coupon-note { margin: 6px 0 0; font-size: .8125rem; }
-.gl-checkout-coupon-note.gl-checkout-coupon-error { color: #9e1708; }
+.gl-checkout-coupon-note.gl-checkout-coupon-error { color: var(--gl-red); }
 .gl-checkout-progress:not(:empty) { margin-top: 14px; }
 .gl-checkout-note { margin: 16px 0 0; font-size: .8125rem; color: var(--gl-muted); }
 .gl-store.woocommerce-checkout .woocommerce-form-coupon-toggle .message-container { font-size: .875rem; }

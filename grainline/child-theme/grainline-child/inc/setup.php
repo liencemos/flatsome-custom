@@ -8,7 +8,7 @@ defined( 'ABSPATH' ) || exit;
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		// Body, heading and serif accent fonts are set in Flatsome > Theme Options > Typography.
+		wp_enqueue_style( 'grainline-fonts', GL_URL . '/assets/fonts/storefront-fonts.css', array(), (string) filemtime( GL_DIR . '/assets/fonts/storefront-fonts.css' ) );
 		wp_enqueue_style( 'grainline-child', GL_URL . '/assets/css/grainline.css', array(), (string) filemtime( GL_DIR . '/assets/css/grainline.css' ) );
 		wp_enqueue_script( 'grainline-child', GL_URL . '/assets/js/grainline.js', array( 'jquery' ), (string) filemtime( GL_DIR . '/assets/js/grainline.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 		wp_script_add_data( 'flatsome-live-search', 'strategy', 'defer' );
@@ -25,6 +25,19 @@ add_action(
 		);
 	},
 	20
+);
+
+add_filter(
+	'wp_preload_resources',
+	function ( $resources ) {
+		$resources[] = array(
+			'href'        => GL_URL . '/assets/fonts/red-hat-text-latin.woff2',
+			'as'          => 'font',
+			'type'        => 'font/woff2',
+			'crossorigin' => 'anonymous',
+		);
+		return $resources;
+	}
 );
 
 add_action(
