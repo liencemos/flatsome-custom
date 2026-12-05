@@ -1,0 +1,417 @@
+<?php
+/**
+ * Tonehaus demo seed. Run with: wp eval-file seed.php
+ *
+ * Expects catalog.json next to this file, the demo images in
+ * wp-content/uploads/tonehaus-demo/ and the UX Builder exports in
+ * wp-content/uploads/tonehaus-demo/ux-builder/. Safe to re-run: records are
+ * matched by slug or SKU, and pages or UX Blocks edited after seeding are left alone.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+if ( ! class_exists( 'WooCommerce' ) ) {
+	WP_CLI::error( 'WooCommerce must be active before seeding.' );
+}
+if ( 'flatsome' !== get_template() ) {
+	WP_CLI::error( 'Activate the Tonehaus child theme (parent: Flatsome) before seeding.' );
+}
+
+$th_uploads = wp_upload_dir();
+define( 'TH_SEED_DIR', trailingslashit( $th_uploads['basedir'] ) . 'tonehaus-demo/' );
+$th_catalog = json_decode( (string) file_get_contents( __DIR__ . '/catalog.json' ), true );
+if ( ! $th_catalog ) {
+	WP_CLI::error( 'catalog.json is missing or invalid.' );
+}
+
+function th_seed_asset( $filename ) {
+	static $cache = array();
+	if ( isset( $cache[ $filename ] ) ) {
+		return $cache[ $filename ];
+	}
+	$existing = get_posts( array( 'post_type' => 'attachment', 'post_status' => 'inherit', 'posts_per_page' => 1, 'meta_key' => '_th_seed_asset', 'meta_value' => $filename, 'fields' => 'ids' ) );
+	if ( $existing ) {
+		return $cache[ $filename ] = (int) $existing[0];
+	}
+	$file = TH_SEED_DIR . $filename;
+	if ( ! file_exists( $file ) ) {
+		WP_CLI::warning( 'Missing demo image: ' . $filename );
+		return $cache[ $filename ] = 0;
+	}
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	$id = wp_insert_attachment(
+		array(
+			'post_title'     => ucwords( str_replace( '-', ' ', pathinfo( $filename, PATHINFO_FILENAME ) ) ),
+			// Prefixed so an image such as about.webp cannot take the slug of the About page.
+			'post_name'      => 'tonehaus-image-' . sanitize_title( pathinfo( $filename, PATHINFO_FILENAME ) ),
+			'post_status'    => 'inherit',
+			'post_mime_type' => wp_check_filetype( $file )['type'],
+		),
+		$file
+	);
+	if ( is_wp_error( $id ) ) {
+		return $cache[ $filename ] = 0;
+	}
+	update_post_meta( $id, '_th_seed_asset', $filename );
+	update_post_meta( $id, '_wp_attachment_image_alt', ucwords( str_replace( '-', ' ', pathinfo( $filename, PATHINFO_FILENAME ) ) ) );
+	wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $file ) );
+	return $cache[ $filename ] = (int) $id;
+}
+
+function th_seed_term( $taxonomy, $name, $slug = '', $args = array() ) {
+	$slug = $slug ? $slug : sanitize_title( $name );
+	$term = get_term_by( 'slug', $slug, $taxonomy );
+	if ( $term ) {
+		wp_update_term( $term->term_id, $taxonomy, array_merge( array( 'name' => $name ), $args ) );
+		return (int) $term->term_id;
+	}
+	$created = wp_insert_term( $name, $taxonomy, array_merge( array( 'slug' => $slug ), $args ) );
+	if ( is_wp_error( $created ) ) {
+		WP_CLI::error( "Term $name ($taxonomy): " . $created->get_error_message() );
+	}
+	return (int) $created['term_id'];
+}
+
+/**
+ * Create or refresh a page / UX Block unless the merchant has edited it.
+ */
+function th_seed_post( $type, $slug, $title, $content, $extra = array() ) {
+	// get_page_by_path() also matches attachments, so look the slug up for this post type only.
+	$found    = get_posts( array( 'post_type' => $type, 'name' => $slug, 'post_status' => 'any', 'posts_per_page' => 1 ) );
+	$existing = $found ? $found[0] : null;
+	if ( $existing ) {
+		$seeded = get_post_meta( $existing->ID, '_th_seed_hash', true );
+		if ( $seeded && md5( $existing->post_content ) !== $seeded ) {
+			WP_CLI::log( "Kept edited $type: $slug" );
+			return (int) $existing->ID;
+		}
+		if ( ! $seeded && '' !== trim( $existing->post_content ) && empty( $extra['force'] ) ) {
+			WP_CLI::log( "Kept existing $type: $slug" );
+			return (int) $existing->ID;
+		}
+		// Only the body is refreshed; a renamed title, status or template stays as the merchant left it.
+		wp_update_post( wp_slash( array( 'ID' => $existing->ID, 'post_content' => $content ) ) );
+		$id = (int) $existing->ID;
+	} else {
+		// Stop before inserting when other content (e.g. a media file) owns the slug; WordPress would publish "slug-2".
+		if ( wp_unique_post_slug( $slug, 0, 'publish', $type, 0 ) !== $slug ) {
+			WP_CLI::error( "$type $slug: the slug is already used by other content." );
+		}
+		$id = wp_insert_post( wp_slash( array( 'post_type' => $type, 'post_name' => $slug, 'post_title' => $title, 'post_content' => $content, 'post_status' => 'publish' ) ), true );
+		if ( is_wp_error( $id ) ) {
+			WP_CLI::error( "$type $slug: " . $id->get_error_message() );
+		}
+		if ( 'page' === $type ) {
+			update_post_meta( $id, '_wp_page_template', isset( $extra['template'] ) ? $extra['template'] : 'page-blank.php' );
+		}
+	}
+	update_post_meta( $id, '_th_seed_hash', md5( get_post_field( 'post_content', $id ) ) );
+	return (int) $id;
+}
+
+function th_seed_render( $text, $context ) {
+	return preg_replace_callback(
+		'/\{\{(img|src|url|block|ids):([^}]+)\}\}/',
+		function ( $match ) use ( $context ) {
+			list( , $kind, $value ) = $match;
+			switch ( $kind ) {
+				case 'img':
+					return (string) th_seed_asset( $value );
+				case 'src':
+					return esc_url( (string) wp_get_attachment_url( th_seed_asset( $value ) ) );
+				case 'url':
+					// "Shop" links follow the page chosen under WooCommerce > Settings > Products. Built from its
+					// path, not its permalink: that is the site root while the shop is still the front page.
+					if ( '/shop/' === $value && function_exists( 'wc_get_page_id' ) && wc_get_page_id( 'shop' ) > 0 ) {
+						$shop_uri = get_page_uri( wc_get_page_id( 'shop' ) );
+						if ( $shop_uri ) {
+							return esc_url( home_url( '/' . $shop_uri . '/' ) );
+						}
+					}
+					return esc_url( home_url( $value ) );
+				case 'block':
+					return isset( $context['blocks'][ $value ] ) ? (string) $context['blocks'][ $value ] : '0';
+				case 'ids':
+					return isset( $context['ids'][ $value ] ) ? implode( ',', $context['ids'][ $value ] ) : '';
+			}
+			return '';
+		},
+		$text
+	);
+}
+
+// ---------------------------------------------------------------- Store basics.
+update_option( 'blogname', 'Tonehaus' );
+update_option( 'blogdescription', 'Musical instruments, pro audio and more' );
+update_option( 'woocommerce_currency', 'USD' );
+update_option( 'woocommerce_default_country', 'US:CA' );
+update_option( 'woocommerce_price_num_decimals', 2 );
+// Fresh WooCommerce installs start in Coming Soon mode, which hides the demo catalog from shoppers.
+update_option( 'woocommerce_coming_soon', 'no' );
+// The homepage's Create Account button links to My Account, which needs the registration form.
+update_option( 'woocommerce_enable_myaccount_registration', 'yes' );
+
+// Flatsome stores part of its options (Advanced) outside theme mods; initialise them once.
+if ( ! get_theme_mod( 'smof_init' ) ) {
+	$th_advanced = get_template_directory() . '/inc/admin/advanced/index.php';
+	if ( ! function_exists( 'of_save_options' ) && file_exists( $th_advanced ) ) {
+		require_once $th_advanced;
+	}
+	if ( function_exists( 'of_options' ) && function_exists( 'of_save_options' ) && class_exists( 'Options_Machine' ) ) {
+		of_options();
+		$th_machine = new Options_Machine( $GLOBALS['of_options'] );
+		of_get_options();
+		of_save_options( $th_machine->Defaults );
+		of_save_options( gmdate( 'r' ), 'smof_init' );
+	} else {
+		WP_CLI::warning( 'Flatsome Advanced options could not be initialised; re-run this script after the first wp-admin visit.' );
+	}
+}
+
+// ---------------------------------------------------------------- Categories and brands.
+$th_cats = array();
+$th_order = 0;
+foreach ( $th_catalog['categories'] as $th_slug => $th_cat ) {
+	$th_cats[ $th_slug ] = th_seed_term( 'product_cat', $th_cat['name'], $th_slug );
+	update_term_meta( $th_cats[ $th_slug ], 'thumbnail_id', th_seed_asset( $th_cat['image'] ) );
+	update_term_meta( $th_cats[ $th_slug ], 'order', $th_order++ );
+	foreach ( $th_cat['children'] as $th_child_slug => $th_child ) {
+		$th_cats[ $th_child_slug ] = th_seed_term( 'product_cat', $th_child, $th_child_slug, array( 'parent' => $th_cats[ $th_slug ] ) );
+	}
+}
+$th_has_brands = taxonomy_exists( 'product_brand' );
+if ( ! $th_has_brands ) {
+	WP_CLI::warning( 'WooCommerce Brands (product_brand) is not available; brand names will not show on product cards.' );
+}
+
+// ---------------------------------------------------------------- Products.
+$th_ids = array( 'all' => array() );
+$th_by_slug = array();
+foreach ( $th_catalog['products'] as $th_index => $th_item ) {
+	$th_sku     = 'TH-' . strtoupper( $th_item['slug'] );
+	$th_id      = wc_get_product_id_by_sku( $th_sku );
+	$th_product = $th_id ? wc_get_product( $th_id ) : new WC_Product_Simple();
+	$th_cat_ids = array();
+	foreach ( $th_item['cats'] as $th_cat_slug ) {
+		$th_term = get_term( $th_cats[ $th_cat_slug ], 'product_cat' );
+		$th_cat_ids[] = $th_cats[ $th_cat_slug ];
+		if ( $th_term && $th_term->parent ) {
+			$th_cat_ids[] = (int) $th_term->parent;
+		}
+	}
+	$th_product->set_name( $th_item['name'] );
+	$th_product->set_slug( $th_item['slug'] );
+	$th_product->set_sku( $th_sku );
+	$th_product->set_status( 'publish' );
+	$th_product->set_catalog_visibility( 'visible' );
+	$th_product->set_regular_price( (string) $th_item['regular'] );
+	$th_product->set_sale_price( $th_item['sale'] ? (string) $th_item['sale'] : '' );
+	$th_product->set_short_description( $th_item['short'] );
+	$th_product->set_description( '<p>' . esc_html( $th_item['short'] ) . '</p><ul><li>Free shipping and a free 2-year warranty</li><li>Inspected and tested by our gear experts before it ships</li><li>30-day hassle-free returns</li></ul>' );
+	$th_product->set_category_ids( array_values( array_unique( $th_cat_ids ) ) );
+	$th_product->set_image_id( th_seed_asset( $th_item['slug'] . '.webp' ) );
+	$th_product->set_manage_stock( false );
+	$th_product->set_stock_status( 'instock' );
+	$th_product->set_menu_order( $th_index );
+	$th_product->set_reviews_allowed( true );
+	$th_product->update_meta_data( '_th_badge', $th_item['badge'] );
+	$th_product->update_meta_data( '_th_seed', 1 );
+	$th_id = $th_product->save();
+	if ( $th_has_brands ) {
+		wp_set_object_terms( $th_id, array( th_seed_term( 'product_brand', $th_item['brand'] ) ), 'product_brand' );
+	}
+	$th_ids['all'][]                 = $th_id;
+	$th_by_slug[ $th_item['slug'] ] = $th_id;
+}
+foreach ( $th_catalog['groups'] as $th_group => $th_slugs ) {
+	$th_ids[ $th_group ] = array_map( function ( $slug ) use ( $th_by_slug ) { return $th_by_slug[ $slug ]; }, $th_slugs );
+}
+
+// ---------------------------------------------------------------- UX Blocks and pages.
+$th_ux      = TH_SEED_DIR . 'ux-builder/';
+$th_context = array( 'ids' => $th_ids, 'blocks' => array() );
+foreach ( array( 'footer' => 'Footer', 'mega-shop' => 'Mega Menu: Shop By Category' ) as $th_slug => $th_title ) {
+	$th_context['blocks'][ $th_slug ] = th_seed_post( 'blocks', $th_slug, $th_title, th_seed_render( (string) file_get_contents( $th_ux . 'blocks/' . $th_slug . '.txt' ), $th_context ) );
+}
+$th_home = th_seed_post( 'page', 'home', 'Home', th_seed_render( (string) file_get_contents( $th_ux . 'home.txt' ), $th_context ) );
+// A kept draft or private Home page may hold content the merchant has not released, so it is never published here.
+if ( 'publish' === get_post_status( $th_home ) ) {
+	update_option( 'show_on_front', 'page' );
+	update_option( 'page_on_front', $th_home );
+} else {
+	WP_CLI::warning( 'The Home page is not published, so it was not set as the front page.' );
+}
+
+// ---------------------------------------------------------------- Menus.
+$th_menu    = wp_get_nav_menu_object( 'Tonehaus Main' );
+$th_menu_id = $th_menu ? (int) $th_menu->term_id : (int) wp_create_nav_menu( 'Tonehaus Main' );
+if ( ! wp_get_nav_menu_items( $th_menu_id ) ) {
+	$th_links = array(
+		array( 'Shop By Category', home_url( '/shop/' ), 'mega-shop', 'th-nav-shop' ),
+		array( 'What\'s New', home_url( '/shop/?orderby=date' ), '', '' ),
+		array( 'Deals', home_url( '/shop/' ), '', 'th-nav-deals' ),
+		array( 'Guitars', get_term_link( $th_cats['guitars'], 'product_cat' ), '', '' ),
+		array( 'Recording', get_term_link( $th_cats['studio-recording'], 'product_cat' ), '', '' ),
+		array( 'Keys', get_term_link( $th_cats['keyboards-synthesizers'], 'product_cat' ), '', '' ),
+		array( 'Drums', get_term_link( $th_cats['drums-percussion'], 'product_cat' ), '', '' ),
+		array( 'Live Sound', get_term_link( $th_cats['live-sound-lighting'], 'product_cat' ), '', '' ),
+		array( 'Home Audio', get_term_link( $th_cats['home-audio'], 'product_cat' ), '', '' ),
+		array( 'Tonehaus Card', home_url( '/financing/' ), '', '' ),
+	);
+	foreach ( $th_links as $th_position => $th_link ) {
+		$th_item_id = wp_update_nav_menu_item( $th_menu_id, 0, array( 'menu-item-title' => $th_link[0], 'menu-item-url' => $th_link[1], 'menu-item-status' => 'publish', 'menu-item-type' => 'custom', 'menu-item-position' => $th_position + 1, 'menu-item-classes' => $th_link[3] ) );
+		if ( $th_link[2] && ! is_wp_error( $th_item_id ) ) {
+			update_post_meta( $th_item_id, '_menu_item_block', $th_context['blocks'][ $th_link[2] ] );
+			update_post_meta( $th_item_id, '_menu_item_design', 'container-width' );
+		}
+	}
+}
+$th_mobile    = wp_get_nav_menu_object( 'Tonehaus Mobile' );
+$th_mobile_id = $th_mobile ? (int) $th_mobile->term_id : (int) wp_create_nav_menu( 'Tonehaus Mobile' );
+if ( ! wp_get_nav_menu_items( $th_mobile_id ) ) {
+	$th_position = 0;
+	wp_update_nav_menu_item( $th_mobile_id, 0, array( 'menu-item-title' => 'Deals', 'menu-item-url' => home_url( '/shop/' ), 'menu-item-status' => 'publish', 'menu-item-type' => 'custom', 'menu-item-position' => ++$th_position, 'menu-item-classes' => 'th-nav-deals' ) );
+	foreach ( $th_catalog['categories'] as $th_slug => $th_cat ) {
+		wp_update_nav_menu_item( $th_mobile_id, 0, array( 'menu-item-title' => $th_cat['name'], 'menu-item-object' => 'product_cat', 'menu-item-object-id' => $th_cats[ $th_slug ], 'menu-item-type' => 'taxonomy', 'menu-item-status' => 'publish', 'menu-item-position' => ++$th_position ) );
+	}
+}
+$th_locations                   = get_theme_mod( 'nav_menu_locations', array() );
+$th_locations['primary']        = $th_menu_id;
+$th_locations['primary_mobile'] = $th_mobile_id;
+set_theme_mod( 'nav_menu_locations', $th_locations );
+
+// ---------------------------------------------------------------- Flatsome Theme Options.
+$th_topbar_left  = '<ul class="th-topbar__links"><li><a href="' . esc_url( home_url( '/financing/' ) ) . '">Tonehaus Card</a></li><li><a href="' . esc_url( home_url( '/shop/' ) ) . '">Gear Exchange</a></li><li><a href="' . esc_url( home_url( '/blog/' ) ) . '">Articles &amp; Videos</a></li><li><a href="' . esc_url( home_url( '/new-gear-day/' ) ) . '">#NewGearDay</a></li></ul>';
+$th_topbar_right = '<ul class="th-topbar__links"><li><span class="th-topbar__ship">Free Shipping &amp; Free 2-year Warranty</span></li><li><a href="' . esc_url( home_url( '/help/' ) ) . '">Help Center</a></li><li><a href="' . esc_url( home_url( '/my-account/orders/' ) ) . '">Order Status</a></li></ul>';
+$th_mods = array(
+	'site_logo'                    => '',
+	'color_primary'                => '#1cfeba',
+	'color_secondary'              => '#d62932',
+	'color_success'                => '#0b9e6f',
+	'color_alert'                  => '#d62932',
+	'color_texts'                  => '#1d1e21',
+	'type_headings_color'          => '#1d1e21',
+	'color_links'                  => '#1d1e21',
+	'color_links_hover'            => '#0a7c5b',
+	'body_bg'                      => '#ffffff',
+	'body_layout'                  => 'full-width',
+	'site_width'                   => '1440',
+	'type_texts'                   => array( 'font-family' => 'Figtree', 'variant' => 'regular' ),
+	'type_headings'                => array( 'font-family' => 'Figtree', 'variant' => '800' ),
+	'type_nav'                     => array( 'font-family' => 'Figtree', 'variant' => '600' ),
+	'type_alt'                     => array( 'font-family' => 'Figtree', 'variant' => '700' ),
+	'type_size'                    => 100,
+	'type_size_mobile'             => 100,
+	'text_transform_headings'      => 'none',
+	'text_transform_buttons'       => 'none',
+	'text_transform_navigation'    => 'none',
+	'text_transform_section_titles' => 'none',
+	'text_transform_widget_titles' => 'none',
+	'topbar_show'                  => 1,
+	'topbar_bg'                    => '#000000',
+	'topbar_color'                 => 'dark',
+	'header_top_height'            => '32',
+	'topbar_elements_left'         => array( 'html' ),
+	'topbar_elements_center'       => array(),
+	'topbar_elements_right'        => array( 'html-2' ),
+	'topbar_left'                  => $th_topbar_left,
+	'topbar_right'                 => $th_topbar_right,
+	'top_right_text'               => '[th_header_contact]',
+	'logo_position'                => 'left',
+	'logo_position_mobile'         => 'center',
+	'logo_width'                   => 200,
+	'header_height'                => '86',
+	'header_height_mobile'         => '60',
+	'header_bg'                    => '#0b0b0d',
+	'header_color'                 => 'dark',
+	'header_elements_left'         => array( 'search-form' ),
+	'header_elements_right'        => array( 'html-3', 'account', 'cart' ),
+	'header_search_form_style'     => 'flat',
+	'search_placeholder'           => 'Search for gear, brands and more',
+	'search_icon_style'            => '',
+	'header_bottom_height'         => '46',
+	'header_bg_bottom'             => '#1d1e21',
+	'nav_position_color'           => 'dark',
+	'header_elements_bottom_left'  => array( 'nav' ),
+	'header_elements_bottom_center' => array(),
+	'header_elements_bottom_right' => array(),
+	'nav_position'                 => 'bottom',
+	'nav_position_bg'              => '#1d1e21',
+	'nav_height_bottom'            => '46',
+	'nav_size_bottom'              => 'medium',
+	'nav_spacing_bottom'           => 'large',
+	'nav_uppercase_bottom'         => 0,
+	'nav_style_bottom'             => '',
+	'header_mobile_elements_left'  => array( 'menu-icon' ),
+	'header_mobile_elements_right' => array( 'account', 'cart' ),
+	'header_mobile_elements_top'   => array(),
+	'header_sticky'                => 1,
+	'header_sticky_show'           => 'always',
+	'sticky_hide_on_scroll'        => 0,
+	'dropdown_style'               => 'simple',
+	'dropdown_border_enabled'      => 0,
+	'header_account_title'         => 1,
+	'account_icon_style'           => 'plain',
+	'header_account_username'      => 0,
+	'account_login_style'          => 'lightbox',
+	'header_cart_style'            => 'off-canvas',
+	'header_cart_total'            => 0,
+	'header_cart_title'            => 1,
+	'cart_icon_style'              => 'plain',
+	'cart_icon'                    => 'cart',
+	'header_cart_sticky_footer'    => 1,
+	'mobile_overlay'               => 'left',
+	'mobile_overlay_bg'            => '#0b0b0d',
+	'mobile_overlay_color'         => 'dark',
+	'mobile_sidebar_search'        => 1,
+	'footer_block'                 => $th_context['blocks']['footer'],
+	'footer_1'                     => 0,
+	'footer_2'                     => 0,
+	'footer_left_text'             => '',
+	'footer_right_text'            => '',
+	'back_to_top'                  => 0,
+	'sale_bubble'                  => 1,
+	'sale_bubble_percentage'       => 0,
+	'bubble_style'                 => 'square',
+	'grid_style'                   => 'grid1',
+	'category_grid_style'          => 'grid',
+	'equalize_product_box'         => 0,
+	'product_box_category'         => 0,
+	'product_box_rating'           => 0,
+	'add_to_cart_icon'             => 'disabled',
+	'product_hover'                => 'none',
+	'disable_quick_view'           => 1,
+	'category_sidebar'             => 'left-sidebar',
+	'category_row_count'           => 4,
+	'category_row_count_tablet'    => 3,
+	'category_row_count_mobile'    => 2,
+	'products_pr_page'             => 24,
+	'flatsome_lightbox'            => 1,
+	'lazy_load_images'             => 0,
+);
+foreach ( $th_mods as $th_key => $th_value ) {
+	set_theme_mod( $th_key, $th_value );
+}
+
+// ---------------------------------------------------------------- Shipping and demo payment.
+$th_zone = null;
+foreach ( WC_Shipping_Zones::get_zones() as $th_existing_zone ) {
+	if ( 'Tonehaus Demo (US)' === $th_existing_zone['zone_name'] ) {
+		$th_zone = new WC_Shipping_Zone( $th_existing_zone['id'] );
+	}
+}
+if ( ! $th_zone ) {
+	$th_zone = new WC_Shipping_Zone();
+	$th_zone->set_zone_name( 'Tonehaus Demo (US)' );
+	$th_zone->add_location( 'US', 'country' );
+	$th_zone->save();
+	$th_free = $th_zone->add_shipping_method( 'free_shipping' );
+	update_option( 'woocommerce_free_shipping_' . $th_free . '_settings', array( 'title' => 'Free Shipping', 'requires' => '' ) );
+}
+WC_Cache_Helper::get_transient_version( 'shipping', true );
+$th_cod = get_option( 'woocommerce_cod_settings', array() );
+update_option( 'woocommerce_cod_settings', array_merge( is_array( $th_cod ) ? $th_cod : array(), array( 'enabled' => 'yes', 'title' => 'Cash on delivery (demo)' ) ) );
+
+flush_rewrite_rules();
+WP_CLI::success( sprintf( 'Tonehaus demo seeded: %d products, %d UX Blocks.', count( $th_ids['all'] ), count( $th_context['blocks'] ) ) );

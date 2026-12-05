@@ -1,0 +1,350 @@
+[section class="th-hero-wrap" bg_color="rgb(11, 11, 13)" padding="0px"]
+[row style="collapse" width="full-width"]
+[col span__sm="12"]
+[ux_banner height="440px" height__md="380px" height__sm="420px" bg="{{img:hero.webp}}" bg_size="original" bg_pos="50% 50%" link="{{url:/shop/}}" class="th-hero"]
+[text_box width="44" width__md="56" width__sm="90" position_x="50" position_y="50" text_align="center" class="th-hero__box"]
+<p class="th-hero__eyebrow">Holiday Gear Week</p>
+<h1 class="th-hero__title">Up to <span>70%</span> Off</h1>
+<p class="th-hero__sub">Thousands of deals on guitars, recording gear, drums, keys and live sound. Free shipping on almost everything.</p>
+[button text="Shop Deals" color="white" radius="99" link="{{url:/shop/}}" class="th-btn-mint"]
+[/text_box]
+[/ux_banner]
+[/col]
+[/row]
+[/section]
+[section class="th-welcome" bg_color="rgb(11, 11, 13)" dark="true" padding="22px" padding__sm="16px"]
+[row class="th-welcome__head" v_align="middle"]
+[col span="12"]
+<h2 class="th-h2">Welcome!</h2>
+[/col]
+[/row]
+[row col_style="solid" class="th-scroller th-cards"]
+[col span="3" class="th-card th-card--trending"]
+<h3 class="th-card__title">Trending Categories</h3>
+<ul class="th-mini-cats">
+<li><a href="{{url:/product-category/guitars/electric-guitars/}}"><img src="{{src:nova-s7.webp}}" alt="" loading="lazy" width="120" height="120"><span>Electric Guitars</span></a></li>
+<li><a href="{{url:/product-category/studio-recording/audio-interfaces/}}"><img src="{{src:interface-4.webp}}" alt="" loading="lazy" width="120" height="120"><span>Audio Interfaces</span></a></li>
+<li><a href="{{url:/product-category/drums-percussion/electronic-drums/}}"><img src="{{src:e-drums.webp}}" alt="" loading="lazy" width="120" height="120"><span>Electronic Drums</span></a></li>
+<li><a href="{{url:/product-category/keyboards-synthesizers/}}"><img src="{{src:synth.webp}}" alt="" loading="lazy" width="120" height="120"><span>Synthesizers</span></a></li>
+</ul>
+[/col]
+[col span="3" class="th-card th-card--deal"]
+<a class="th-card__link" href="{{url:/shop/}}">
+<h3 class="th-card__title">Daily Deal Drop</h3>
+<p class="th-card__more">Shop Now</p>
+<img class="th-card__img" src="{{src:daily-deal.webp}}" alt="" loading="lazy" width="480" height="480">
+<p class="th-card__caption">New deals daily, only while supplies last</p>
+</a>
+[/col]
+[col span="3" class="th-card"]
+<a class="th-card__link" href="{{url:/product-category/cameras-video/}}">
+<h3 class="th-card__title">Best Time to Buy a Camera</h3>
+<img class="th-card__img" src="{{src:camera-deal.webp}}" alt="" loading="lazy" width="480" height="480">
+<p class="th-card__caption">Save on cameras, lenses and lighting kits</p>
+</a>
+[/col]
+[col span="3" class="th-card th-card--products"]
+<h3 class="th-card__title">Top Deals</h3>
+[ux_products type="row" columns="2" columns__md="2" columns__sm="2" col_spacing="xsmall" products="4" ids="{{ids:top}}" show_cat="false" show_rating="false" show_add_to_cart="false" show_quick_view="false" image_height="100%" image_size="woocommerce_thumbnail" text_align="left" class="th-mini-products"]
+[/col]
+[col span="3" class="th-card"]
+<a class="th-card__link" href="{{url:/product-category/home-audio/}}">
+<h3 class="th-card__title">Listen Like Never Before</h3>
+<img class="th-card__img" src="{{src:listen.webp}}" alt="" loading="lazy" width="480" height="480">
+<p class="th-card__caption">Home audio for music lovers</p>
+</a>
+[/col]
+[col span="3" class="th-card"]
+<a class="th-card__link" href="{{url:/shop/}}">
+<h3 class="th-card__title">Talk to a Gear Expert</h3>
+<img class="th-card__img" src="{{src:engineer.webp}}" alt="" loading="lazy" width="480" height="480">
+<p class="th-card__caption">Free advice from musicians who know the gear</p>
+</a>
+[/col]
+[/row]
+[/section]
+[section class="th-signin" bg_color="rgb(38, 39, 44)" dark="true" padding="14px"]
+[row v_align="middle" class="th-signin__row"]
+[col span="8" span__sm="12"]
+<p class="th-signin__text"><strong>Sign in for the best experience.</strong> Track orders, save gear lists and get personal recommendations.</p>
+[/col]
+[col span="4" span__sm="12" align="right" align__sm="left"]
+[button text="Sign In" style="outline" radius="99" link="{{url:/my-account/}}" class="th-btn-outline-mint"]
+[button text="Create Account" radius="99" link="{{url:/my-account/}}" class="th-btn-mint"]
+[/col]
+[/row]
+[/section]
+[section class="th-popular" bg_color="rgb(255, 255, 255)" padding="40px" padding__sm="28px"]
+[row]
+[col span="12"]
+[title style="center" text="Popular Categories" size="undefined" class="th-title-lines"]
+[/col]
+[/row]
+[row col_spacing="small" class="th-cats"]
+[col span="2" span__sm="4" class="th-cat"]
+<a href="{{url:/product-category/guitars/}}"><img src="{{src:nova-s7.webp}}" alt="" loading="lazy" width="200" height="200"><span>Guitars</span></a>
+[/col]
+[col span="2" span__sm="4" class="th-cat"]
+<a href="{{url:/product-category/studio-recording/}}"><img src="{{src:interface-x.webp}}" alt="" loading="lazy" width="200" height="200"><span>Recording</span></a>
+[/col]
+[col span="2" span__sm="4" class="th-cat"]
+<a href="{{url:/product-category/keyboards-synthesizers/}}"><img src="{{src:stage-piano.webp}}" alt="" loading="lazy" width="200" height="200"><span>Keyboards &amp; Synthesizers</span></a>
+[/col]
+[col span="2" span__sm="4" class="th-cat"]
+<a href="{{url:/product-category/bass/}}"><img src="{{src:bass-4.webp}}" alt="" loading="lazy" width="200" height="200"><span>Bass</span></a>
+[/col]
+[col span="2" span__sm="4" class="th-cat"]
+<a href="{{url:/product-category/drums-percussion/}}"><img src="{{src:shell-pack.webp}}" alt="" loading="lazy" width="200" height="200"><span>Drums &amp; Percussion</span></a>
+[/col]
+[col span="2" span__sm="4" class="th-cat"]
+<a href="{{url:/product-category/live-sound-lighting/}}"><img src="{{src:pa-12.webp}}" alt="" loading="lazy" width="200" height="200"><span>Live Sound &amp; Lighting</span></a>
+[/col]
+[col span="2" span__sm="4" class="th-cat"]
+<a href="{{url:/product-category/microphones-wireless/}}"><img src="{{src:condenser.webp}}" alt="" loading="lazy" width="200" height="200"><span>Microphones &amp; Wireless</span></a>
+[/col]
+[col span="2" span__sm="4" class="th-cat"]
+<a href="{{url:/product-category/home-audio/}}"><span class="th-cat__new">New</span><img src="{{src:soundbar.webp}}" alt="" loading="lazy" width="200" height="200"><span>Home Audio</span></a>
+[/col]
+[col span="2" span__sm="4" class="th-cat"]
+<a href="{{url:/product-category/dj-equipment/}}"><img src="{{src:dj-controller.webp}}" alt="" loading="lazy" width="200" height="200"><span>DJ Equipment</span></a>
+[/col]
+[col span="2" span__sm="4" class="th-cat"]
+<a href="{{url:/product-category/cameras-video/}}"><span class="th-cat__new">New</span><img src="{{src:camera.webp}}" alt="" loading="lazy" width="200" height="200"><span>Cameras &amp; Video</span></a>
+[/col]
+[col span="2" span__sm="4" class="th-cat"]
+<a href="{{url:/product-category/band-orchestra/}}"><img src="{{src:trumpet.webp}}" alt="" loading="lazy" width="200" height="200"><span>Band &amp; Orchestra</span></a>
+[/col]
+[col span="2" span__sm="4" class="th-cat"]
+<a href="{{url:/product-category/software-plugins/}}"><img src="{{src:drum-software.webp}}" alt="" loading="lazy" width="200" height="200"><span>Software &amp; Plug-ins</span></a>
+[/col]
+[col span="2" span__sm="4" class="th-cat"]
+<a href="{{url:/product-category/guitars/guitar-amps/}}"><img src="{{src:combo-amp.webp}}" alt="" loading="lazy" width="200" height="200"><span>Guitar Amps</span></a>
+[/col]
+[col span="2" span__sm="4" class="th-cat"]
+<a href="{{url:/product-category/cables-cases-stands/}}"><img src="{{src:cable.webp}}" alt="" loading="lazy" width="200" height="200"><span>Cables, Cases &amp; Stands</span></a>
+[/col]
+[/row]
+[/section]
+[section class="th-spotlight" padding="0px" padding__sm="0px"]
+[row]
+[col span="12"]
+[title style="center" text="Deal Spotlight" size="undefined" class="th-title-lines"]
+[ux_banner height="200px" height__sm="240px" bg="{{img:flash.webp}}" bg_size="original" bg_pos="70% 50%" link="{{url:/product-category/guitars/}}" class="th-promo th-promo--flash"]
+[text_box width="46" width__sm="88" position_x="5" position_x__sm="50" position_y="50" text_align="left" text_align__sm="center"]
+<p class="th-promo__eyebrow">Flash Sale</p>
+<h2 class="th-promo__title">10% Off Guitars, Amps &amp; More</h2>
+<p class="th-promo__note">Ends Sunday at midnight. Exclusions apply.</p>
+[/text_box]
+[/ux_banner]
+[/col]
+[/row]
+[/section]
+[section class="th-hot" bg_color="rgb(28, 254, 186)" padding="34px" padding__sm="24px"]
+[row v_align="equal" class="th-hot__row"]
+[col span="3" span__sm="12" class="th-hot__lead"]
+<p class="th-hot__eyebrow">Shop Now</p>
+<h2 class="th-hot__title">Hottest Deals</h2>
+<p class="th-hot__text">Our most-wanted gear at the lowest prices of the season.</p>
+[button text="See All Deals" style="outline" radius="99" link="{{url:/shop/}}" class="th-btn-outline-mint"]
+[/col]
+[col span="9" span__sm="12" class="th-hot__products"]
+[ux_products columns="4" columns__md="3" columns__sm="2" col_spacing="small" products="10" ids="{{ids:hottest}}" slider_nav_style="circle" slider_nav_position="outside" show_cat="false" show_rating="false" show_add_to_cart="false" show_quick_view="false" image_height="100%" text_align="left" class="th-rail"]
+[/col]
+[/row]
+[/section]
+[section class="th-finance" padding="30px" padding__sm="20px"]
+[row]
+[col span="12"]
+[ux_banner height="210px" height__sm="250px" bg="{{img:financing.webp}}" bg_size="original" bg_pos="80% 50%" link="{{url:/financing/}}" class="th-promo th-promo--finance"]
+[text_box width="48" width__sm="88" position_x="5" position_x__sm="50" position_y="50" text_align="left" text_align__sm="center"]
+<p class="th-promo__eyebrow">Tonehaus Card</p>
+<h2 class="th-promo__title">Up to 48-Month Special Financing*</h2>
+<p class="th-promo__note">On qualifying purchases with approved credit. <u>Learn More</u></p>
+[/text_box]
+[/ux_banner]
+[/col]
+[/row]
+[/section]
+[section class="th-dealrow" bg_color="rgb(29, 30, 33)" dark="true" padding="34px" padding__sm="24px"]
+[row v_align="equal"]
+[col span="3" span__sm="12" class="th-dealrow__lead"]
+<p class="th-dealrow__eyebrow">Up to 35% Off</p>
+<h2 class="th-dealrow__title">Guitar Deals</h2>
+<p class="th-dealrow__text">Electric, acoustic, bass, amps and pedals.</p>
+[button text="Shop Guitar Deals" style="outline" radius="99" link="{{url:/product-category/guitars/}}" class="th-btn-outline-mint"]
+[/col]
+[col span="9" span__sm="12" class="th-dealrow__tabs"]
+[tabgroup style="pills" nav_style="normal" nav_size="small" align="left" class="th-pills"]
+[tab title="All"]
+[ux_products columns="4" columns__md="3" columns__sm="2" col_spacing="small" products="10" ids="{{ids:guitars}}" slider_nav_style="circle" slider_nav_position="outside" show_cat="false" show_rating="false" show_add_to_cart="false" show_quick_view="false" image_height="100%" text_align="left" class="th-rail"]
+[/tab]
+[tab title="Electric Guitars"]
+[ux_products columns="4" columns__md="3" columns__sm="2" col_spacing="small" products="10" ids="{{ids:electric}}" slider_nav_style="circle" slider_nav_position="outside" show_cat="false" show_rating="false" show_add_to_cart="false" show_quick_view="false" image_height="100%" text_align="left" class="th-rail"]
+[/tab]
+[tab title="Acoustic Guitars"]
+[ux_products columns="4" columns__md="3" columns__sm="2" col_spacing="small" products="10" ids="{{ids:acoustic}}" slider_nav_style="circle" slider_nav_position="outside" show_cat="false" show_rating="false" show_add_to_cart="false" show_quick_view="false" image_height="100%" text_align="left" class="th-rail"]
+[/tab]
+[tab title="Amps &amp; Effects"]
+[ux_products columns="4" columns__md="3" columns__sm="2" col_spacing="small" products="10" ids="{{ids:amps}}" slider_nav_style="circle" slider_nav_position="outside" show_cat="false" show_rating="false" show_add_to_cart="false" show_quick_view="false" image_height="100%" text_align="left" class="th-rail"]
+[/tab]
+[/tabgroup]
+[/col]
+[/row]
+[/section]
+[section class="th-dealrow" bg_color="rgb(11, 11, 13)" dark="true" padding="34px" padding__sm="24px"]
+[row v_align="equal"]
+[col span="3" span__sm="12" class="th-dealrow__lead"]
+<p class="th-dealrow__eyebrow">Up to 40% Off</p>
+<h2 class="th-dealrow__title">Studio &amp; Recording Deals</h2>
+<p class="th-dealrow__text">Interfaces, monitors, microphones and plug-ins.</p>
+[button text="Shop Recording Deals" style="outline" radius="99" link="{{url:/product-category/studio-recording/}}" class="th-btn-outline-mint"]
+[/col]
+[col span="9" span__sm="12" class="th-dealrow__tabs"]
+[tabgroup style="pills" nav_style="normal" nav_size="small" align="left" class="th-pills"]
+[tab title="All"]
+[ux_products columns="4" columns__md="3" columns__sm="2" col_spacing="small" products="10" ids="{{ids:studio}}" slider_nav_style="circle" slider_nav_position="outside" show_cat="false" show_rating="false" show_add_to_cart="false" show_quick_view="false" image_height="100%" text_align="left" class="th-rail"]
+[/tab]
+[tab title="Audio Interfaces"]
+[ux_products columns="4" columns__md="3" columns__sm="2" col_spacing="small" products="10" ids="{{ids:interfaces}}" slider_nav_style="circle" slider_nav_position="outside" show_cat="false" show_rating="false" show_add_to_cart="false" show_quick_view="false" image_height="100%" text_align="left" class="th-rail"]
+[/tab]
+[tab title="Microphones"]
+[ux_products columns="4" columns__md="3" columns__sm="2" col_spacing="small" products="10" ids="{{ids:mics}}" slider_nav_style="circle" slider_nav_position="outside" show_cat="false" show_rating="false" show_add_to_cart="false" show_quick_view="false" image_height="100%" text_align="left" class="th-rail"]
+[/tab]
+[tab title="Monitors &amp; Headphones"]
+[ux_products columns="4" columns__md="3" columns__sm="2" col_spacing="small" products="10" ids="{{ids:monitors}}" slider_nav_style="circle" slider_nav_position="outside" show_cat="false" show_rating="false" show_add_to_cart="false" show_quick_view="false" image_height="100%" text_align="left" class="th-rail"]
+[/tab]
+[/tabgroup]
+[/col]
+[/row]
+[/section]
+[section class="th-dealrow" bg_color="rgb(29, 30, 33)" dark="true" padding="34px" padding__sm="24px"]
+[row v_align="equal"]
+[col span="3" span__sm="12" class="th-dealrow__lead"]
+<p class="th-dealrow__eyebrow">Up to 30% Off</p>
+<h2 class="th-dealrow__title">Live Sound &amp; Drum Deals</h2>
+<p class="th-dealrow__text">PA speakers, mixers, lighting, kits and cymbals.</p>
+[button text="Shop Live Sound" style="outline" radius="99" link="{{url:/product-category/live-sound-lighting/}}" class="th-btn-outline-mint"]
+[/col]
+[col span="9" span__sm="12" class="th-dealrow__tabs"]
+[tabgroup style="pills" nav_style="normal" nav_size="small" align="left" class="th-pills"]
+[tab title="All"]
+[ux_products columns="4" columns__md="3" columns__sm="2" col_spacing="small" products="10" ids="{{ids:live}}" slider_nav_style="circle" slider_nav_position="outside" show_cat="false" show_rating="false" show_add_to_cart="false" show_quick_view="false" image_height="100%" text_align="left" class="th-rail"]
+[/tab]
+[tab title="PA &amp; Mixers"]
+[ux_products columns="4" columns__md="3" columns__sm="2" col_spacing="small" products="10" ids="{{ids:pa}}" slider_nav_style="circle" slider_nav_position="outside" show_cat="false" show_rating="false" show_add_to_cart="false" show_quick_view="false" image_height="100%" text_align="left" class="th-rail"]
+[/tab]
+[tab title="Drums &amp; Cymbals"]
+[ux_products columns="4" columns__md="3" columns__sm="2" col_spacing="small" products="10" ids="{{ids:drums}}" slider_nav_style="circle" slider_nav_position="outside" show_cat="false" show_rating="false" show_add_to_cart="false" show_quick_view="false" image_height="100%" text_align="left" class="th-rail"]
+[/tab]
+[/tabgroup]
+[/col]
+[/row]
+[/section]
+[section class="th-dealrow" bg_color="rgb(11, 11, 13)" dark="true" padding="34px" padding__sm="24px"]
+[row v_align="equal"]
+[col span="3" span__sm="12" class="th-dealrow__lead"]
+<p class="th-dealrow__eyebrow">Up to 33% Off</p>
+<h2 class="th-dealrow__title">Home Audio &amp; DJ Deals</h2>
+<p class="th-dealrow__text">Speakers, soundbars, turntables and controllers.</p>
+[button text="Shop Home Audio" style="outline" radius="99" link="{{url:/product-category/home-audio/}}" class="th-btn-outline-mint"]
+[/col]
+[col span="9" span__sm="12" class="th-dealrow__tabs"]
+[tabgroup style="pills" nav_style="normal" nav_size="small" align="left" class="th-pills"]
+[tab title="All"]
+[ux_products columns="4" columns__md="3" columns__sm="2" col_spacing="small" products="10" ids="{{ids:home}}" slider_nav_style="circle" slider_nav_position="outside" show_cat="false" show_rating="false" show_add_to_cart="false" show_quick_view="false" image_height="100%" text_align="left" class="th-rail"]
+[/tab]
+[tab title="Speakers"]
+[ux_products columns="4" columns__md="3" columns__sm="2" col_spacing="small" products="10" ids="{{ids:speakers}}" slider_nav_style="circle" slider_nav_position="outside" show_cat="false" show_rating="false" show_add_to_cart="false" show_quick_view="false" image_height="100%" text_align="left" class="th-rail"]
+[/tab]
+[tab title="DJ &amp; Turntables"]
+[ux_products columns="4" columns__md="3" columns__sm="2" col_spacing="small" products="10" ids="{{ids:dj}}" slider_nav_style="circle" slider_nav_position="outside" show_cat="false" show_rating="false" show_add_to_cart="false" show_quick_view="false" image_height="100%" text_align="left" class="th-rail"]
+[/tab]
+[/tabgroup]
+[/col]
+[/row]
+[/section]
+[section class="th-extras" bg_color="rgb(255, 255, 255)" padding="40px" padding__sm="28px"]
+[row]
+[col span="12"]
+[title style="center" text="Extra Savings &amp; Free Gifts" size="undefined" class="th-title-lines"]
+[/col]
+[/row]
+[row class="th-scroller th-extras__row"]
+[col span="3" class="th-extra"]
+<a href="{{url:/product-category/guitars/electric-guitars/}}"><span class="th-extra__tag">Free Gift</span><img src="{{src:extra-electric.webp}}" alt="" loading="lazy" width="480" height="360"><strong>Free Gig Bag</strong><span>With select electric guitars</span></a>
+[/col]
+[col span="3" class="th-extra"]
+<a href="{{url:/product-category/guitars/acoustic-guitars/}}"><span class="th-extra__tag">Save $100</span><img src="{{src:extra-acoustic.webp}}" alt="" loading="lazy" width="480" height="360"><strong>Acoustic Upgrade Event</strong><span>Instant savings on solid-top acoustics</span></a>
+[/col]
+[col span="3" class="th-extra"]
+<a href="{{url:/product-category/microphones-wireless/}}"><span class="th-extra__tag">Bundle</span><img src="{{src:extra-mic.webp}}" alt="" loading="lazy" width="480" height="360"><strong>Mic + Stand + Cable</strong><span>Free stand and cable with studio mics</span></a>
+[/col]
+[col span="3" class="th-extra"]
+<a href="{{url:/product-category/keyboards-synthesizers/}}"><span class="th-extra__tag">Free Gift</span><img src="{{src:extra-synth.webp}}" alt="" loading="lazy" width="480" height="360"><strong>Free Sound Pack</strong><span>With select synthesizers</span></a>
+[/col]
+[col span="3" class="th-extra"]
+<a href="{{url:/product-category/studio-recording/}}"><span class="th-extra__tag">Save 20%</span><img src="{{src:interface-x.webp}}" alt="" loading="lazy" width="480" height="360"><strong>Studio Starter Bundle</strong><span>Interface, monitors and headphones</span></a>
+[/col]
+[/row]
+[/section]
+[section class="th-guides" bg_color="rgb(242, 241, 239)" padding="40px" padding__sm="28px"]
+[row]
+[col span="12"]
+[title style="center" text="Gift Guides" size="undefined" class="th-title-lines"]
+[/col]
+[/row]
+[row col_spacing="small"]
+[col span="6" span__sm="12"]
+[ux_banner height="260px" height__sm="200px" bg="{{img:guide-guitar.webp}}" bg_size="original" bg_overlay="rgba(0, 0, 0, 0.35)" link="{{url:/product-category/guitars/}}" class="th-guide"]
+[text_box width="70" position_x="50" position_y="50"]
+<h3 class="th-guide__title">Gifts for Guitarists</h3>
+[button text="Shop Now" style="outline" color="white" radius="99" class="th-btn-outline-mint"]
+[/text_box]
+[/ux_banner]
+[/col]
+[col span="6" span__sm="12"]
+[ux_banner height="260px" height__sm="200px" bg="{{img:guide-recording.webp}}" bg_size="original" bg_overlay="rgba(0, 0, 0, 0.35)" link="{{url:/product-category/studio-recording/}}" class="th-guide"]
+[text_box width="70" position_x="50" position_y="50"]
+<h3 class="th-guide__title">Gifts for Home Recording</h3>
+[button text="Shop Now" style="outline" color="white" radius="99" class="th-btn-outline-mint"]
+[/text_box]
+[/ux_banner]
+[/col]
+[col span="6" span__sm="12"]
+[ux_banner height="260px" height__sm="200px" bg="{{img:guide-home.webp}}" bg_size="original" bg_overlay="rgba(0, 0, 0, 0.35)" link="{{url:/product-category/home-audio/}}" class="th-guide"]
+[text_box width="70" position_x="50" position_y="50"]
+<h3 class="th-guide__title">Gifts for Music Lovers</h3>
+[button text="Shop Now" style="outline" color="white" radius="99" class="th-btn-outline-mint"]
+[/text_box]
+[/ux_banner]
+[/col]
+[col span="6" span__sm="12"]
+[ux_banner height="260px" height__sm="200px" bg="{{img:guide-camera.webp}}" bg_size="original" bg_overlay="rgba(0, 0, 0, 0.35)" link="{{url:/product-category/cameras-video/}}" class="th-guide"]
+[text_box width="70" position_x="50" position_y="50"]
+<h3 class="th-guide__title">Gifts for Creators</h3>
+[button text="Shop Now" style="outline" color="white" radius="99" class="th-btn-outline-mint"]
+[/text_box]
+[/ux_banner]
+[/col]
+[/row]
+[/section]
+[section class="th-ngd" bg_color="rgb(31, 63, 166)" dark="true" padding="36px" padding__sm="26px"]
+[row v_align="middle"]
+[col span="4" span__sm="12" class="th-ngd__copy"]
+<p class="th-ngd__eyebrow">Show us your setup</p>
+<h2 class="th-ngd__title">#NewGearDay</h2>
+<p>Tag your photos with #NewGearDay and @tonehaus for a chance to be featured.</p>
+[button text="Share Your Gear" style="outline" color="white" radius="99" link="{{url:/new-gear-day/}}" class="th-btn-outline-white"]
+[/col]
+[col span="8" span__sm="12"]
+<ul class="th-ngd__grid">
+<li><img src="{{src:ngd-1.webp}}" alt="" loading="lazy" width="240" height="240"></li>
+<li><img src="{{src:ngd-2.webp}}" alt="" loading="lazy" width="240" height="240"></li>
+<li><img src="{{src:ngd-3.webp}}" alt="" loading="lazy" width="240" height="240"></li>
+<li><img src="{{src:ngd-4.webp}}" alt="" loading="lazy" width="240" height="240"></li>
+<li><img src="{{src:ngd-5.webp}}" alt="" loading="lazy" width="240" height="240"></li>
+<li><img src="{{src:ngd-6.webp}}" alt="" loading="lazy" width="240" height="240"></li>
+</ul>
+[/col]
+[/row]
+[/section]
