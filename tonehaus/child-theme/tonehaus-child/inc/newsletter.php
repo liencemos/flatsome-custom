@@ -89,13 +89,14 @@ add_shortcode( 'th_newsletter', 'th_newsletter_form' );
 
 function th_newsletter_submit() {
 	check_ajax_referer( 'th_newsletter', 'nonce' );
-	$email   = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+	$email   = isset( $_POST['email'] ) ? trim( (string) wp_unslash( $_POST['email'] ) ) : '';
 	$trap    = isset( $_POST['company'] ) ? trim( (string) wp_unslash( $_POST['company'] ) ) : '';
 	$success = __( 'Thanks! You are on the list for deals and new gear.', 'tonehaus' );
 	if ( '' !== $trap ) {
 		wp_send_json_success( array( 'message' => $success ) );
 	}
-	if ( ! is_email( $email ) ) {
+	// Validate what the shopper typed; sanitize_email() could silently turn a typo into another address.
+	if ( ! is_email( $email ) || sanitize_email( $email ) !== $email ) {
 		wp_send_json_error( array( 'message' => __( 'Please enter a valid email address.', 'tonehaus' ) ), 400 );
 	}
 	$ip_key = 'th_news_' . md5( isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown' );
