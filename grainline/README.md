@@ -89,6 +89,8 @@ wp --path="$SITE" eval-file grainline/setup/regenerate-catalog-webp.php
 
 Optionally pass product IDs for a pilot. The command adds WebP siblings of the existing WooCommerce crop and reuses existing derivatives on reruns. It does not replace originals, product gallery images, or regular WooCommerce thumbnail files. If a product has no generated WooCommerce thumbnail, generate that size with the core media tooling first; the storefront uses the existing image until WebP derivatives are available. Run again after importing products or regenerating the WooCommerce thumbnails.
 
+On a local demo with GD and a WebP-capable image editor, run `wp eval-file grainline/setup/check-catalog-webp.php` to check that two photos with the same stem but different source formats retain separate WebP derivatives.
+
 ## Edit the storefront
 
 - **Pages → Home → Edit with UX Builder**: storefront sections and product rails.

@@ -46,11 +46,14 @@ foreach ( array_unique( array_filter( $attachments ) ) as $id ) {
 	$changed   = false;
 	$max_width = (int) $thumb['width'];
 	foreach ( array_unique( array( min( 240, $max_width ), min( 360, $max_width ), min( 480, $max_width ), $max_width ) ) as $width ) {
-		if ( isset( $available[ $width ] ) && is_file( trailingslashit( dirname( $file ) ) . $available[ $width ]['file'] ) ) {
+		$height = max( 1, (int) round( $width * $thumb['height'] / $max_width ) );
+		$suffix = 'gl-catalog-' . $id . '-' . $width . 'x' . $height;
+		$name   = pathinfo( $thumb['file'], PATHINFO_FILENAME ) . '-' . $suffix . '.webp';
+		$target = trailingslashit( dirname( $file ) ) . $name;
+		if ( ( $available[ $width ]['file'] ?? '' ) === $name && is_file( $target ) ) {
 			++$existing;
 			continue;
 		}
-		$height = max( 1, (int) round( $width * $thumb['height'] / $max_width ) );
 		$editor = wp_get_image_editor( $source );
 		if ( ! is_wp_error( $editor ) && $width < $max_width ) {
 			$result = $editor->resize( $width, $height );
@@ -58,7 +61,7 @@ foreach ( array_unique( array_filter( $attachments ) ) as $id ) {
 			$result = $editor;
 		}
 		if ( ! is_wp_error( $result ) ) {
-			$result = $editor->save( $editor->generate_filename( 'gl-catalog-' . $width . 'x' . $height, null, 'webp' ), 'image/webp' );
+			$result = $editor->save( $target, 'image/webp' );
 		}
 		if ( is_wp_error( $result ) || 'image/webp' !== $result['mime-type'] || $width !== $result['width'] ) {
 			WP_CLI::warning( sprintf( 'Attachment %d width %d could not be generated: %s', $id, $width, is_wp_error( $result ) ? $result->get_error_message() : 'unexpected WebP dimensions or format' ) );
