@@ -147,6 +147,8 @@ update_option( 'blogdescription', 'Musical instruments, pro audio and more' );
 update_option( 'woocommerce_currency', 'USD' );
 update_option( 'woocommerce_default_country', 'US:CA' );
 update_option( 'woocommerce_price_num_decimals', 2 );
+// Fresh WooCommerce installs start in Coming Soon mode, which hides the demo catalog from shoppers.
+update_option( 'woocommerce_coming_soon', 'no' );
 
 // Flatsome stores part of its options (Advanced) outside theme mods; initialise them once.
 if ( ! get_theme_mod( 'smof_init' ) ) {
