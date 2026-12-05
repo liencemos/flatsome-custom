@@ -79,6 +79,16 @@ wp --path="$SITE" eval-file grainline/setup/import-shopify-collection.php https:
 
 The importer downloads the public Shopify JSON and media via WordPress, retains Shopify IDs for updates, and preserves the source's availability and numeric prices (no currency conversion). A Shopify product with only the placeholder “Default Title” becomes a simple WooCommerce product. A conflicting SKU is kept in source metadata, not assigned twice. Unrecognized color shades remain selectable as labels. The importer doesn't change store settings or menus. A fetch failure stops before any writes; if individual media or product errors occur, resolve them and rerun. Large collections can take time to download and generate thumbnails.
 
+## Generate responsive catalog WebP thumbnails
+
+After updating the active child theme, back up the database and run with a WebP-capable WordPress image editor:
+
+```sh
+wp --path="$SITE" eval-file grainline/setup/regenerate-catalog-webp.php
+```
+
+Optionally pass product IDs for a pilot. The command adds WebP siblings of the existing WooCommerce crop and reuses existing derivatives on reruns. It does not replace originals, product gallery images, or regular WooCommerce thumbnail files. If a product has no generated WooCommerce thumbnail, generate that size with the core media tooling first; the storefront uses the existing image until WebP derivatives are available. Run again after importing products or regenerating the WooCommerce thumbnails.
+
 ## Edit the storefront
 
 - **Pages → Home → Edit with UX Builder**: storefront sections and product rails.

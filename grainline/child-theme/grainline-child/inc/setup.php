@@ -10,7 +10,8 @@ add_action(
 	function () {
 		// Body, heading and serif accent fonts are set in Flatsome > Theme Options > Typography.
 		wp_enqueue_style( 'grainline-child', GL_URL . '/assets/css/grainline.css', array(), (string) filemtime( GL_DIR . '/assets/css/grainline.css' ) );
-		wp_enqueue_script( 'grainline-child', GL_URL . '/assets/js/grainline.js', array( 'jquery' ), (string) filemtime( GL_DIR . '/assets/js/grainline.js' ), true );
+		wp_enqueue_script( 'grainline-child', GL_URL . '/assets/js/grainline.js', array( 'jquery' ), (string) filemtime( GL_DIR . '/assets/js/grainline.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+		wp_script_add_data( 'flatsome-live-search', 'strategy', 'defer' );
 		wp_localize_script(
 			'grainline-child',
 			'glStore',
@@ -24,6 +25,38 @@ add_action(
 		);
 	},
 	20
+);
+
+add_action(
+	'init',
+	function () {
+		if ( ! is_admin() ) {
+			remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+			remove_action( 'wp_enqueue_scripts', 'wp_enqueue_emoji_styles' );
+			remove_action( 'wp_print_styles', 'print_emoji_styles' );
+		}
+	}
+);
+
+function gl_load_contact_form_assets( $load ) {
+	$catalog = function_exists( 'is_shop' ) && ( is_shop() || is_product_taxonomy() || is_product() || is_cart() );
+	return $load && ( is_customize_preview() || ( ! is_front_page() && ! $catalog ) );
+}
+
+add_filter( 'wpcf7_load_js', 'gl_load_contact_form_assets' );
+add_filter( 'wpcf7_load_css', 'gl_load_contact_form_assets' );
+
+add_filter(
+	'wpcf7_form_hidden_fields',
+	function ( $fields ) {
+		if ( wp_script_is( 'contact-form-7', 'registered' ) && ! wp_script_is( 'contact-form-7', 'enqueued' ) ) {
+			wpcf7_enqueue_scripts();
+		}
+		if ( wp_style_is( 'contact-form-7', 'registered' ) && ! wp_style_is( 'contact-form-7', 'enqueued' ) ) {
+			wpcf7_enqueue_styles();
+		}
+		return $fields;
+	}
 );
 
 add_filter(
