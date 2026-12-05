@@ -235,11 +235,13 @@ foreach ( array( 'footer' => 'Footer', 'mega-shop' => 'Mega Menu: Shop By Catego
 	$th_context['blocks'][ $th_slug ] = th_seed_post( 'blocks', $th_slug, $th_title, th_seed_render( (string) file_get_contents( $th_ux . 'blocks/' . $th_slug . '.txt' ), $th_context ) );
 }
 $th_home = th_seed_post( 'page', 'home', 'Home', th_seed_render( (string) file_get_contents( $th_ux . 'home.txt' ), $th_context ) );
-if ( 'publish' !== get_post_status( $th_home ) ) {
-	wp_update_post( array( 'ID' => $th_home, 'post_status' => 'publish' ) );
+// A kept draft or private Home page may hold content the merchant has not released, so it is never published here.
+if ( 'publish' === get_post_status( $th_home ) ) {
+	update_option( 'show_on_front', 'page' );
+	update_option( 'page_on_front', $th_home );
+} else {
+	WP_CLI::warning( 'The Home page is not published, so it was not set as the front page.' );
 }
-update_option( 'show_on_front', 'page' );
-update_option( 'page_on_front', $th_home );
 
 // ---------------------------------------------------------------- Menus.
 $th_menu    = wp_get_nav_menu_object( 'Tonehaus Main' );
