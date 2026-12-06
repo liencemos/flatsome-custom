@@ -59,7 +59,8 @@ function th_pdp_brand_term( $product ) {
 
 function th_pdp_head() {
 	global $product;
-	if ( ! $product instanceof WC_Product ) {
+	// WooCommerce shows its password form after this hook, so protected products must not leak details here.
+	if ( ! $product instanceof WC_Product || post_password_required() ) {
 		return;
 	}
 	echo '<div class="row th-pdp-head"><div class="col large-12">';
