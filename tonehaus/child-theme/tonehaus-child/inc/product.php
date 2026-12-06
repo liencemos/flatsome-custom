@@ -50,7 +50,8 @@ function th_pdp_id_line() {
 	echo '<div class="th-pdp-id">';
 	$count = $product->get_review_count();
 	if ( $count && wc_review_ratings_enabled() ) {
-		echo '<a class="th-pdp-id__rating" href="#th-reviews">' . wc_get_rating_html( $product->get_average_rating(), $count ) . '<span>' . esc_html( sprintf( /* translators: %d: review count. */ _n( '%d Review', '%d Reviews', $count, 'tonehaus' ), $count ) ) . '</span></a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		$tag = comments_open() ? 'a href="#th-reviews"' : 'span';
+		echo '<' . $tag . ' class="th-pdp-id__rating">' . wc_get_rating_html( $product->get_average_rating(), $count ) . '<span>' . esc_html( sprintf( /* translators: %d: review count. */ _n( '%d Review', '%d Reviews', $count, 'tonehaus' ), $count ) ) . '</span></' . strtok( $tag, ' ' ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 	if ( $product->get_sku() ) {
 		echo '<span class="th-pdp-id__sku">' . esc_html__( 'Item ID:', 'tonehaus' ) . ' ' . esc_html( $product->get_sku() ) . '</span>';
