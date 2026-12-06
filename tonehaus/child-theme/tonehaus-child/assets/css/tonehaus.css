@@ -539,12 +539,12 @@
 .th-pdp-expert__phone .th-phone { color: var(--th-ink); font-size: 20px; font-weight: 900; }
 .th-pdp-expert__hours { font-size: 12px; color: #5b5c61; }
 .th-pdp-sections { margin-top: 24px; }
-.th-pdp-nav { position: sticky; top: 0; z-index: 20; margin-bottom: 8px; background: #fff; border-bottom: 1px solid #e3e2df; }
+.th-pdp-nav { position: sticky; top: var(--th-header-h, 0px); z-index: 20; margin-bottom: 8px; background: #fff; border-bottom: 1px solid #e3e2df; }
 .th-pdp-nav ul { display: flex; gap: 30px; margin: 0; list-style: none; overflow-x: auto; }
 .th-pdp-nav li { margin: 0; }
 .th-pdp-nav a { display: block; padding: 16px 0 14px; border-bottom: 3px solid transparent; color: var(--th-ink); font-size: 16px; font-weight: 800; white-space: nowrap; }
 .th-pdp-nav a:hover { border-color: var(--th-mint); }
-.th-pdp-section { padding: 36px 0; border-bottom: 1px solid #e3e2df; scroll-margin-top: 70px; }
+.th-pdp-section { padding: 36px 0; border-bottom: 1px solid #e3e2df; scroll-margin-top: calc(var(--th-header-h, 0px) + 70px); }
 .th-pdp-section > h2, .th-pdp-reviews #reviews h2 { margin-bottom: 18px; font-size: 26px; font-weight: 800; }
 .th-pdp-overview__body { max-width: 860px; font-size: 16px; }
 .th-pdp-specs table { max-width: 860px; margin: 0; }
@@ -566,3 +566,4 @@
 .single-product .product-info .next-prev-thumbs { display: none; }
 .single-product .related .th-title { font-size: 14px; line-height: 1.35; }
 .single-product .related .th-title__brand { font-weight: 800; }
+

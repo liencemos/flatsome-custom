@@ -90,4 +90,16 @@
 	$( document ).on( 'flatsome-infiniteScroll-append', function () {
 		initScrollers();
 	} );
+
+	// Elements pinned under the sticky header (product section nav, anchor targets) read its height from --th-header-h.
+	var headerWrap = document.querySelector( '#header .header-wrapper' );
+	if ( headerWrap ) {
+		var syncHeader = function () {
+			var height = headerWrap.classList.contains( 'stuck' ) ? Math.max( 0, headerWrap.getBoundingClientRect().bottom ) : headerWrap.offsetHeight;
+			document.documentElement.style.setProperty( '--th-header-h', Math.round( height ) + 'px' );
+		};
+		window.addEventListener( 'scroll', syncHeader, { passive: true } );
+		window.addEventListener( 'resize', syncHeader );
+		syncHeader();
+	}
 }( jQuery ) );
