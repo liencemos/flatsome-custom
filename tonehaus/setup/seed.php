@@ -386,6 +386,7 @@ if ( 'publish' === get_post_status( $th_home ) ) {
 }
 
 th_seed_post( 'page', 'contact', 'Contact Us', th_seed_render( (string) file_get_contents( $th_ux . 'pages/contact.txt' ), $th_context ) );
+th_seed_post( 'page', 'help', 'Help Center', th_seed_render( (string) file_get_contents( $th_ux . 'pages/help.txt' ), $th_context ) );
 
 // Flatsome lays out and hooks into the classic cart; the default Cart block bypasses both.
 $th_cart_page = wc_get_page_id( 'cart' );
