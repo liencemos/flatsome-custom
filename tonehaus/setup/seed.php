@@ -112,7 +112,7 @@ function th_seed_post( $type, $slug, $title, $content, $extra = array() ) {
 
 function th_seed_render( $text, $context ) {
 	return preg_replace_callback(
-		'/\{\{(img|src|url|block|ids):([^}]+)\}\}/',
+		'/\{\{(img|src|url|block|ids|form):([^}]+)\}\}/',
 		function ( $match ) use ( $context ) {
 			list( , $kind, $value ) = $match;
 			switch ( $kind ) {
