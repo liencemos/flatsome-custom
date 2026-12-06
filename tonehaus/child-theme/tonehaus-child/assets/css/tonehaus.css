@@ -571,6 +571,7 @@
 .woocommerce-cart .checkout-breadcrumbs a, .woocommerce-cart .checkout-breadcrumbs .current { font-weight: 800; }
 .woocommerce-cart .checkout-breadcrumbs .current { color: var(--th-ink); }
 .woocommerce-cart .cart-container { padding-bottom: 56px; }
+.woocommerce-cart .cart-container .message-wrapper { outline: 0; }
 .woocommerce-cart .woocommerce.row > .col { border: 0 !important; }
 .woocommerce-cart table.cart, .woocommerce-cart table.cart tbody, .woocommerce-cart table.cart tbody > tr { display: block; }
 .woocommerce-cart table.cart { margin: 0; border: 0; }
@@ -605,7 +606,8 @@
 .woocommerce-cart .cross-sells > h2 { font-size: 20px; font-weight: 800; text-transform: none; letter-spacing: 0; }
 
 /* Cart help: FAQ, question form, Why Choose Tonehaus. */
-.th-cart-help { display: grid; gap: 30px; max-width: 980px; margin: 40px 0 0; }
+.th-cart-help { display: grid; gap: 30px; margin: 40px 0 0; }
+@media (min-width: 850px) { .woocommerce-cart .th-cart-help { max-width: calc(58.333% - 15px); } }
 .th-cart-faq, .th-cart-ask { border: 1px solid #e3e2df; border-radius: var(--th-radius); background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .05); overflow: hidden; }
 .th-cart-panel__title { margin: 0; padding: 18px 20px; font-size: 18px; font-weight: 700; }
 .th-cart-faq .accordion { margin: 0; }
