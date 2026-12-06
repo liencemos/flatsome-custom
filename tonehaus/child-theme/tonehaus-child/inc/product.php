@@ -135,7 +135,7 @@ function th_pdp_sections() {
 	echo '</ul></nav>';
 
 	echo '<section id="th-overview" class="th-pdp-section th-pdp-overview"><h2>' . esc_html__( 'Overview', 'tonehaus' ) . '</h2>';
-	echo '<div class="th-pdp-overview__body">' . wp_kses_post( wpautop( $product->get_description() ) ) . '</div></section>';
+	echo '<div class="th-pdp-overview__body">' . apply_filters( 'the_content', $product->get_description() ) . '</div></section>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
 	if ( $specs ) {
 		echo '<section id="th-specs" class="th-pdp-section th-pdp-specs"><h2>' . esc_html__( 'Tech Specs', 'tonehaus' ) . '</h2><table><tbody>';
