@@ -193,8 +193,8 @@ function th_filter_render() {
 	}
 
 	// Price Range: one range at a time, plus a custom min / max form.
-	$min   = isset( $current['min_price'] ) ? (string) absint( $current['min_price'] ) : '';
-	$max   = isset( $current['max_price'] ) ? (string) absint( $current['max_price'] ) : '';
+	$min   = isset( $current['min_price'] ) ? wc_format_decimal( $current['min_price'] ) : '';
+	$max   = isset( $current['max_price'] ) ? wc_format_decimal( $current['max_price'] ) : '';
 	$items = array();
 	foreach ( th_filter_ranges() as $range ) {
 		$count = 0;
@@ -220,8 +220,8 @@ function th_filter_render() {
 				$form .= '<input type="hidden" name="' . esc_attr( $key ) . '" value="' . esc_attr( $value ) . '">';
 			}
 		}
-		$form .= '<label><span class="screen-reader-text">' . esc_html__( 'Minimum price', 'tonehaus' ) . '</span><input type="number" min="0" name="min_price" value="' . esc_attr( $min ) . '" placeholder="' . esc_attr( get_woocommerce_currency_symbol() ) . '"></label><span>' . esc_html__( 'to', 'tonehaus' ) . '</span>';
-		$form .= '<label><span class="screen-reader-text">' . esc_html__( 'Maximum price', 'tonehaus' ) . '</span><input type="number" min="0" name="max_price" value="' . esc_attr( $max ) . '" placeholder="' . esc_attr( get_woocommerce_currency_symbol() ) . '"></label><button type="submit" class="button">' . esc_html__( 'Go', 'tonehaus' ) . '</button></form>';
+		$form .= '<label><span class="screen-reader-text">' . esc_html__( 'Minimum price', 'tonehaus' ) . '</span><input type="number" min="0" step="any" name="min_price" value="' . esc_attr( $min ) . '" placeholder="' . esc_attr( get_woocommerce_currency_symbol() ) . '"></label><span>' . esc_html__( 'to', 'tonehaus' ) . '</span>';
+		$form .= '<label><span class="screen-reader-text">' . esc_html__( 'Maximum price', 'tonehaus' ) . '</span><input type="number" min="0" step="any" name="max_price" value="' . esc_attr( $max ) . '" placeholder="' . esc_attr( get_woocommerce_currency_symbol() ) . '"></label><button type="submit" class="button">' . esc_html__( 'Go', 'tonehaus' ) . '</button></form>';
 		$html .= str_replace( '</ul></details>', '</ul>' . $form . '</details>', th_filter_group( __( 'Price Range', 'tonehaus' ), $items ) );
 		if ( '' !== $min || '' !== $max ) {
 			$chips[ ( '' !== $min ? wp_strip_all_tags( wc_price( $min, array( 'decimals' => 0 ) ) ) : '' ) . ' – ' . ( '' !== $max ? wp_strip_all_tags( wc_price( $max, array( 'decimals' => 0 ) ) ) : '' ) ] = th_filter_url( array( 'min_price' => '', 'max_price' => '' ) );
