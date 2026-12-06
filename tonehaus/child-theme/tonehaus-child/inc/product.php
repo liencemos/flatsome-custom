@@ -68,7 +68,7 @@ function th_pdp_head() {
 	echo '<div class="th-pdp-head__main"><div class="th-pdp-head__text">';
 	the_title( '<h1 class="product-title product_title entry-title">', '</h1>' );
 	if ( $product->get_short_description() ) {
-		echo '<div class="th-pdp-head__sub">' . wp_kses_post( wp_strip_all_tags( $product->get_short_description() ) ) . '</div>';
+		echo '<div class="th-pdp-head__sub">' . wp_kses( $product->get_short_description(), array( 'a' => array( 'href' => true, 'target' => true, 'rel' => true ), 'strong' => array(), 'em' => array(), 'br' => array() ) ) . '</div>';
 	}
 	echo '<div class="th-pdp-id">';
 	$count = $product->get_review_count();
