@@ -13,6 +13,18 @@ function th_filter_list( $key ) {
 	return array_values( array_filter( array_map( 'sanitize_title', explode( ',', sanitize_text_field( wp_unslash( $_GET[ $key ] ) ) ) ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 }
 
+// The custom price form submits both bounds; WooCommerce reads an empty max_price as 0 and matches nothing.
+add_action(
+	'init',
+	function () {
+		foreach ( array( 'min_price', 'max_price' ) as $key ) {
+			if ( isset( $_GET[ $key ] ) && '' === trim( (string) $_GET[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput
+				unset( $_GET[ $key ], $_REQUEST[ $key ] );
+			}
+		}
+	}
+);
+
 add_action(
 	'woocommerce_product_query',
 	function ( $q ) {
