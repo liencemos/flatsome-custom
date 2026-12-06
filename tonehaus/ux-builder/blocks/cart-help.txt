@@ -1,6 +1,5 @@
 <div class="th-cart-faq">
-<h2 class="th-cart-panel__title">Frequently Asked Questions</h2>
-[accordion]
+[accordion title="Frequently Asked Questions" faq_schema="true"]
 [accordion-item title="What is your return policy?"]
 <p>Most gear can be returned within 30 days of delivery for a full refund or exchange. Start a return from your account or call your Sales Engineer and we will send a prepaid label.</p>
 [/accordion-item]

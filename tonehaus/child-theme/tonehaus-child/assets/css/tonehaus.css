@@ -607,16 +607,16 @@
 
 /* Cart help: FAQ, question form, Why Choose Tonehaus. */
 .th-cart-help { display: grid; gap: 30px; margin: 40px 0 0; }
-@media (min-width: 850px) { .woocommerce-cart .th-cart-help { max-width: calc(58.333% - 15px); } }
-.th-cart-faq, .th-cart-ask { border: 1px solid #e3e2df; border-radius: var(--th-radius); background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .05); overflow: hidden; }
+.woocommerce-cart .woocommerce.row > .th-cart-help { order: 3; margin: 10px 0 0; border-left: 0; }
+@media (min-width: 850px) {
+	.woocommerce-cart .woocommerce.row { display: grid; grid-template-columns: 7fr 5fr; align-items: start; }
+	.woocommerce-cart .woocommerce.row > .col { max-width: none; width: auto; }
+	.woocommerce-cart .woocommerce.row > .cart-collaterals { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; }
+	.woocommerce-cart .woocommerce.row > .th-cart-help { grid-column: 1; grid-row: 2; }
+}
+.th-cart-ask { border: 1px solid var(--th-line-soft); border-radius: var(--th-radius); background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .05); overflow: hidden; }
 .th-cart-panel__title { margin: 0; padding: 18px 20px; font-size: 18px; font-weight: 700; }
 .th-cart-faq .accordion { margin: 0; }
-.th-cart-faq .accordion-item { border-top: 1px solid #e3e2df; }
-.th-cart-faq .accordion-title { padding: 13px 20px 13px 44px; border: 0; color: var(--th-ink); font-size: 14px; font-weight: 700; }
-.th-cart-faq .accordion-title.active { background: var(--th-paper); color: var(--th-ink); }
-.th-cart-faq .accordion-title .toggle { left: 12px; color: #9a9a9e; }
-.th-cart-faq .accordion-inner { padding: 4px 20px 16px 44px; font-size: 14px; }
-.th-cart-faq .accordion-inner p:last-child { margin: 0; }
 .th-cart-ask .th-cart-panel__title { background: var(--th-blue); color: #fff; padding: 12px 20px; }
 .th-cart-ask__body { display: flex; align-items: flex-end; gap: 24px; padding: 16px 0 0 16px; }
 .th-cart-ask__form { flex: 1; min-width: 0; padding-bottom: 16px; }
@@ -654,3 +654,22 @@
 	.th-cart-why { padding: 26px 20px; }
 	.th-cart-why__list { grid-template-columns: 1fr; }
 }
+
+/* Accordions, site-wide: one card, grey plus toggles on the left, bold questions, hairline rows.
+   Selectors carry an extra class because flatsome.css loads after this file. */
+:root { --th-line-soft: #e3e2df; }
+.accordion_title { margin: 0; padding: 18px 20px; border: 1px solid var(--th-line-soft); border-bottom: 0; border-radius: var(--th-radius) var(--th-radius) 0 0; background: #fff; color: var(--th-ink); font-size: 18px; font-weight: 700; letter-spacing: 0; text-transform: none; }
+.accordion { margin-bottom: 30px; border: 1px solid var(--th-line-soft); border-radius: var(--th-radius); background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .05); overflow: hidden; }
+.accordion_title + .accordion { border-top: 0; border-radius: 0 0 var(--th-radius) var(--th-radius); }
+.accordion .accordion-title { padding: 13px 20px 13px 44px; border-top: 1px solid var(--th-line-soft); background: #fff; color: var(--th-ink); font-size: 14px; font-weight: 700; line-height: 1.45; }
+.accordion > .accordion-item:first-child > .accordion-title { border-top: 0; }
+.accordion_title + .accordion > .accordion-item:first-child > .accordion-title { border-top: 1px solid var(--th-line-soft); }
+.accordion .accordion-title:hover, .accordion .accordion-title.active { background: var(--th-paper); color: var(--th-ink); border-color: var(--th-line-soft); }
+.accordion .accordion-title .toggle { top: 50%; left: 12px; width: 20px; height: 20px; min-height: 0; margin: -10px 0 0; padding: 0; border: 0; background: none; color: #9a9a9e; opacity: 1; transform: none !important; }
+.accordion .accordion-title .toggle i { display: none; }
+.accordion .toggle::before, .accordion .toggle::after { content: ""; position: absolute; top: 50%; left: 50%; width: 12px; height: 2px; margin: -1px 0 0 -6px; border-radius: 1px; background: currentColor; transition: transform .2s; }
+.accordion .toggle::after { transform: rotate(90deg); }
+.accordion .accordion-title.active .toggle { color: var(--th-ink); }
+.accordion .active .toggle::after { transform: rotate(0); }
+.accordion .accordion-inner { padding: 4px 20px 16px 44px; background: var(--th-paper); color: var(--th-ink); font-size: 14px; }
+.accordion .accordion-inner p:last-child { margin-bottom: 0; }
