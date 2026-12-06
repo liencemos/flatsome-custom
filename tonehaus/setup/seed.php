@@ -132,6 +132,8 @@ function th_seed_render( $text, $context ) {
 					return esc_url( home_url( $value ) );
 				case 'block':
 					return isset( $context['blocks'][ $value ] ) ? (string) $context['blocks'][ $value ] : '0';
+				case 'form':
+					return isset( $context['forms'][ $value ] ) ? (string) $context['forms'][ $value ] : '0';
 				case 'ids':
 					return isset( $context['ids'][ $value ] ) ? implode( ',', $context['ids'][ $value ] ) : '';
 			}
@@ -230,7 +232,37 @@ foreach ( $th_catalog['groups'] as $th_group => $th_slugs ) {
 
 // ---------------------------------------------------------------- UX Blocks and pages.
 $th_ux      = TH_SEED_DIR . 'ux-builder/';
-$th_context = array( 'ids' => $th_ids, 'blocks' => array() );
+$th_context = array( 'ids' => $th_ids, 'blocks' => array(), 'forms' => array() );
+
+// Contact Form 7 form, created once; later runs keep the merchant's edits.
+if ( function_exists( 'wpcf7_save_contact_form' ) ) {
+	$th_form = get_posts( array( 'post_type' => 'wpcf7_contact_form', 'post_status' => 'any', 'meta_key' => '_th_seed_form', 'meta_value' => 'contact', 'posts_per_page' => 1, 'fields' => 'ids' ) );
+	if ( ! $th_form ) {
+		$th_new = wpcf7_save_contact_form(
+			array(
+				'title' => 'Tonehaus Contact',
+				'form'  => (string) file_get_contents( $th_ux . 'forms/contact.txt' ),
+				'mail'  => array(
+					'subject'            => '[_site_title] [topic]: [first-name] [last-name]',
+					'sender'             => '[_site_title] <wordpress@[_site_domain]>',
+					'recipient'          => '[_site_admin_email]',
+					'body'               => "From: [first-name] [last-name] <[your-email]>\nPhone: [your-phone]\nTopic: [topic]\nOrder: [order-number]\n\n[your-message]\n\n-- \nSent from [_url]",
+					'additional_headers' => 'Reply-To: [your-email]',
+					'attachments'        => '',
+					'use_html'           => false,
+					'exclude_blank'      => true,
+				),
+			)
+		);
+		if ( $th_new ) {
+			update_post_meta( $th_new->id(), '_th_seed_form', 'contact' );
+			$th_form = array( $th_new->id() );
+		}
+	}
+	$th_context['forms']['contact'] = $th_form ? (int) $th_form[0] : 0;
+} else {
+	WP_CLI::warning( 'Contact Form 7 is not active; the Contact Us page has no form.' );
+}
 foreach ( array( 'footer' => 'Footer', 'mega-shop' => 'Mega Menu: Shop By Category' ) as $th_slug => $th_title ) {
 	$th_context['blocks'][ $th_slug ] = th_seed_post( 'blocks', $th_slug, $th_title, th_seed_render( (string) file_get_contents( $th_ux . 'blocks/' . $th_slug . '.txt' ), $th_context ) );
 }
@@ -242,6 +274,8 @@ if ( 'publish' === get_post_status( $th_home ) ) {
 } else {
 	WP_CLI::warning( 'The Home page is not published, so it was not set as the front page.' );
 }
+
+th_seed_post( 'page', 'contact', 'Contact Us', th_seed_render( (string) file_get_contents( $th_ux . 'pages/contact.txt' ), $th_context ) );
 
 // ---------------------------------------------------------------- Menus.
 $th_menu    = wp_get_nav_menu_object( 'Tonehaus Main' );

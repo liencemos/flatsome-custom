@@ -1,0 +1,64 @@
+[section class="th-contact-hero" bg_color="rgb(11, 11, 13)" dark="true" padding="56px" padding__sm="36px"]
+[row]
+[col span="7" span__sm="12"]
+<p class="th-eyebrow">We're here to help</p>
+<h1 class="th-contact-hero__title">Contact Us</h1>
+<p class="th-contact-hero__sub">Real musicians and audio engineers answer every call, chat and email. Ask about gear, an order, a repair or your next studio build.</p>
+[button text="Call (800) 555-0142" color="white" radius="99" link="tel:+18005550142" class="th-btn-mint"]
+[button text="Send a Message" style="outline" color="white" radius="99" link="#th-contact-form"]
+[/col]
+[col span="5" span__sm="12" class="th-contact-hero__media"]
+[ux_image id="{{img:engineer.webp}}" image_size="large" class="th-contact-hero__img"]
+[/col]
+[/row]
+[/section]
+[section class="th-contact-ways" bg_color="rgb(242, 241, 239)" padding="40px"]
+[row class="th-contact-cards"]
+[col span="3" span__md="6" span__sm="12"]
+<div class="th-contact-card"><span class="th-contact-card__icon" aria-hidden="true"><i class="icon-phone"></i></span><h3>Call a Sales Engineer</h3><p class="th-contact-card__big">[th_phone]</p><p>Mon–Fri 8 AM–9 PM, Sat 9 AM–7 PM ET. Free expert advice, no pressure.</p></div>
+[/col]
+[col span="3" span__md="6" span__sm="12"]
+<div class="th-contact-card"><span class="th-contact-card__icon" aria-hidden="true"><i class="icon-chat"></i></span><h3>Text Us</h3><p class="th-contact-card__big">(800) 555-0143</p><p>Send a photo of your setup and get a reply by text.</p></div>
+[/col]
+[col span="3" span__md="6" span__sm="12"]
+<div class="th-contact-card"><span class="th-contact-card__icon" aria-hidden="true"><i class="icon-envelop"></i></span><h3>Email</h3><p class="th-contact-card__big"><a href="mailto:sales@example.com">sales@example.com</a></p><p>Order and warranty questions are answered within one business day.</p></div>
+[/col]
+[col span="3" span__md="6" span__sm="12"]
+<div class="th-contact-card"><span class="th-contact-card__icon" aria-hidden="true"><i class="icon-map-pin-fill"></i></span><h3>Visit the Showroom</h3><p class="th-contact-card__big">1200 Harmony Way</p><p>Springfield, IL 62701. Try guitars, synths and monitors in person.</p></div>
+[/col]
+[/row]
+[/section]
+[section class="th-contact-main" padding="56px" padding__sm="32px"]
+[row]
+[col span="7" span__sm="12"]
+<div id="th-contact-form" class="th-contact-form">
+<h2>Send Us a Message</h2>
+<p>Fill out the form and the right specialist will get back to you.</p>
+[contact-form-7 id="{{form:contact}}" title="Tonehaus Contact" html_class="th-cf7-form"]
+</div>
+[/col]
+[col span="5" span__sm="12"]
+<div class="th-contact-hours">
+<h3>Hours (Eastern Time)</h3>
+<table>
+<tbody>
+<tr><th>Sales</th><td>Mon–Fri 8 AM–9 PM<br>Sat 9 AM–7 PM</td></tr>
+<tr><th>Customer Service</th><td>Mon–Fri 9 AM–6 PM</td></tr>
+<tr><th>Tech Support</th><td>Mon–Fri 9 AM–6 PM</td></tr>
+<tr><th>Showroom</th><td>Mon–Sat 10 AM–7 PM<br>Sun 12–5 PM</td></tr>
+</tbody>
+</table>
+</div>
+<div class="th-contact-help">
+<h3>Quick Help</h3>
+<ul>
+<li><a href="{{url:/my-account/orders/}}">Track an order</a></li>
+<li><a href="{{url:/returns/}}">Start a return</a></li>
+<li><a href="{{url:/warranty/}}">Warranty &amp; repairs</a></li>
+<li><a href="{{url:/financing/}}">Tonehaus Card &amp; financing</a></li>
+<li><a href="{{url:/help/}}">Help Center</a></li>
+</ul>
+</div>
+[/col]
+[/row]
+[/section]

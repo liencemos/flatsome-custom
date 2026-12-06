@@ -36,6 +36,7 @@ fi
 
 wp theme is-installed flatsome || { echo "Flatsome parent theme is missing (wp-content/themes/flatsome)." >&2; exit 1; }
 wp plugin is-active woocommerce || wp plugin install woocommerce --activate
+wp plugin is-active contact-form-7 || wp plugin install contact-form-7 --activate
 
 copy "$ROOT/child-theme/tonehaus-child" wp-content/themes/tonehaus-child
 merge "$ROOT/demo-images" wp-content/uploads/tonehaus-demo
@@ -43,6 +44,6 @@ copy "$ROOT/ux-builder" wp-content/uploads/tonehaus-demo/ux-builder
 copy "$HERE" wp-content/uploads/tonehaus-demo/setup
 
 wp theme activate tonehaus-child
-wp rewrite structure '/%postname%/' --hard
+wp option update permalink_structure '/%postname%/'
 wp eval-file "${WP_PATH:+$WP_PATH/}wp-content/uploads/tonehaus-demo/setup/seed.php"
 wp media regenerate --only-missing --yes

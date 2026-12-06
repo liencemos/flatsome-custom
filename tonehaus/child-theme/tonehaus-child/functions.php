@@ -9,6 +9,6 @@ define( 'TH_VERSION', '1.0.0' );
 define( 'TH_DIR', get_stylesheet_directory() );
 define( 'TH_URL', get_stylesheet_directory_uri() );
 
-foreach ( array( 'setup', 'loop', 'newsletter', 'shortcodes' ) as $th_file ) {
+foreach ( array( 'setup', 'loop', 'newsletter', 'shortcodes', 'contact' ) as $th_file ) {
 	require_once TH_DIR . '/inc/' . $th_file . '.php';
 }
