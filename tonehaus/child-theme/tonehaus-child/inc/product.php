@@ -88,6 +88,9 @@ function th_pdp_promises() {
 	$items = array();
 	if ( 'instock' === $product->get_stock_status() ) {
 		$items[] = array( 'in-stock', __( 'In Stock', 'tonehaus' ), __( 'Order today and it ships the same business day.', 'tonehaus' ) );
+	} elseif ( $product->is_on_backorder() && ! $product->backorders_require_notification() && $product->managing_stock() ) {
+		// The merchant chose not to tell shoppers this item is on backorder.
+		$items[] = array( 'in-stock', __( 'Available to Order', 'tonehaus' ), __( 'Order today and we will confirm your ship date.', 'tonehaus' ) );
 	} elseif ( $product->is_on_backorder() ) {
 		$items[] = array( 'backorder', __( 'Available on Backorder', 'tonehaus' ), __( 'Order now and it ships as soon as it arrives.', 'tonehaus' ) );
 	} else {
