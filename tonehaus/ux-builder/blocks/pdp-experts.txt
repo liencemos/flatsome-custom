@@ -1,0 +1,21 @@
+<div class="th-experts">
+<div class="th-experts__media">[ux_image id="{{img:engineer.webp}}" image_size="medium" class="th-experts__img"]</div>
+<div class="th-experts__body">
+<h2>What Makes Our Sales Engineers Great?</h2>
+[tabgroup style="line" align="left" class="th-experts__tabs"]
+[tab title="Mission"]
+<p><strong>Tonehaus Sales Engineers</strong> are working musicians and engineers whose only job is to get you the right gear for your setup, goals and budget, not the most expensive gear.</p>
+[/tab]
+[tab title="Knowledge"]
+<p>Every Sales Engineer trains on the gear we sell and keeps playing, recording and mixing with it, so you get answers from someone who has actually used it.</p>
+[/tab]
+[tab title="Passion"]
+<p>We are players first. Tell us what you want to sound like and we will help you build the rig, from the first pedal to a full studio.</p>
+[/tab]
+[tab title="Dedication"]
+<p>Your Sales Engineer stays with you after the sale, for setup questions, upgrades and the next piece of gear on your list.</p>
+[/tab]
+[/tabgroup]
+<p class="th-experts__cta">[th_phone] <a class="button th-btn-mint" href="{{url:/contact/}}">Contact Your Sales Engineer</a></p>
+</div>
+</div>

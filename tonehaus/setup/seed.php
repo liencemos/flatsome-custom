@@ -249,7 +249,11 @@ foreach ( $th_catalog['products'] as $th_index => $th_item ) {
 	$th_product->set_regular_price( (string) $th_item['regular'] );
 	$th_product->set_sale_price( $th_item['sale'] ? (string) $th_item['sale'] : '' );
 	$th_product->set_short_description( $th_item['short'] );
-	$th_product->set_description( '<p>' . esc_html( $th_item['short'] ) . '</p><ul><li>Free shipping and a free 2-year warranty</li><li>Inspected and tested by our gear experts before it ships</li><li>30-day hassle-free returns</li></ul>' );
+	$th_features = '';
+	foreach ( isset( $th_item['specs'] ) ? $th_item['specs'] : array() as $th_label => $th_spec ) {
+		$th_features .= '<li>' . esc_html( $th_label . ': ' . $th_spec ) . '</li>';
+	}
+	$th_product->set_description( '<p>' . esc_html( $th_item['short'] ) . '</p><p>Every ' . esc_html( $th_item['brand'] ) . ' we sell is unboxed, inspected and set up by the Tonehaus gear team before it ships, so it is ready to play the day it arrives. Not sure it fits your rig? Call your Sales Engineer and we will talk it through.</p><h3>' . esc_html( $th_item['name'] ) . ' Features:</h3><ul>' . $th_features . '<li>Free shipping and a free 2-year warranty</li><li>Inspected and tested by our gear experts before it ships</li><li>30-day hassle-free returns</li></ul>' );
 	$th_product->set_category_ids( array_values( array_unique( $th_cat_ids ) ) );
 	$th_product->set_image_id( th_seed_asset( $th_item['slug'] . '.webp' ) );
 	$th_product->set_manage_stock( false );
@@ -271,6 +275,11 @@ foreach ( $th_catalog['products'] as $th_index => $th_item ) {
 		$th_product->set_attributes( $th_specs );
 	}
 	$th_product->update_meta_data( '_th_badge', $th_item['badge'] );
+	// The product page shows a "Limited-time Offer" card while both fields are filled in (Custom Fields panel).
+	if ( array_intersect( $th_item['cats'], array( 'electric-guitars', 'acoustic-guitars', 'bass-guitars' ) ) && ! $th_product->get_meta( 'th_offer_title' ) ) {
+		$th_product->update_meta_data( 'th_offer_title', 'Free Tonehaus Gig Bag with this guitar' );
+		$th_product->update_meta_data( 'th_offer_text', 'Order this guitar and we add a padded Tonehaus gig bag to your shipment at no extra cost.' );
+	}
 	$th_product->update_meta_data( '_th_seed', 1 );
 	$th_id = $th_product->save();
 	if ( $th_has_brands ) {
@@ -279,6 +288,31 @@ foreach ( $th_catalog['products'] as $th_index => $th_item ) {
 	th_seed_reviews( $th_id, $th_index );
 	$th_ids['all'][]                 = $th_id;
 	$th_by_slug[ $th_item['slug'] ] = $th_id;
+}
+// "Complete Your Order" on the product page pairs each item with two accessories (its cross-sells).
+$th_accessories = array(
+	'guitars'                => array( 'cable', 'overdrive' ),
+	'bass'                   => array( 'cable', 'overdrive' ),
+	'drums-percussion'       => array( 'drumsticks', 'drumhead' ),
+	'live-sound-lighting'    => array( 'cable', 'led-par' ),
+	'studio-recording'       => array( 'cable', 'interface-4' ),
+	'microphones-wireless'   => array( 'cable', 'interface-4' ),
+	'keyboards-synthesizers' => array( 'cable', 'interface-4' ),
+);
+foreach ( $th_catalog['products'] as $th_item ) {
+	if ( in_array( $th_item['slug'], array( 'cable', 'drumsticks', 'drumhead' ), true ) ) {
+		continue;
+	}
+	$th_root = 'studio-recording';
+	foreach ( $th_item['cats'] as $th_cat_slug ) {
+		$th_term = get_term( $th_cats[ $th_cat_slug ], 'product_cat' );
+		$th_root = $th_term && $th_term->parent ? get_term( $th_term->parent, 'product_cat' )->slug : $th_cat_slug;
+	}
+	$th_acc = isset( $th_accessories[ $th_root ] ) ? $th_accessories[ $th_root ] : array( 'cable', 'bt-speaker' );
+	$th_acc = array_diff( $th_acc, array( $th_item['slug'] ) );
+	$th_product = wc_get_product( $th_by_slug[ $th_item['slug'] ] );
+	$th_product->set_cross_sell_ids( array_values( array_intersect_key( $th_by_slug, array_flip( $th_acc ) ) ) );
+	$th_product->save();
 }
 foreach ( $th_catalog['groups'] as $th_group => $th_slugs ) {
 	$th_ids[ $th_group ] = array_map( function ( $slug ) use ( $th_by_slug ) { return $th_by_slug[ $slug ]; }, $th_slugs );
@@ -333,7 +367,7 @@ if ( function_exists( 'wpcf7_save_contact_form' ) ) {
 } else {
 	WP_CLI::warning( 'Contact Form 7 is not active; the Contact Us page and cart have no forms.' );
 }
-foreach ( array( 'footer' => 'Footer', 'mega-shop' => 'Mega Menu: Shop By Category', 'cart-help' => 'Cart: FAQ and Help' ) as $th_slug => $th_title ) {
+foreach ( array( 'footer' => 'Footer', 'mega-shop' => 'Mega Menu: Shop By Category', 'cart-help' => 'Cart: FAQ and Help', 'pdp-experts' => 'Product: Sales Engineers' ) as $th_slug => $th_title ) {
 	$th_context['blocks'][ $th_slug ] = th_seed_post( 'blocks', $th_slug, $th_title, th_seed_render( (string) file_get_contents( $th_ux . 'blocks/' . $th_slug . '.txt' ), $th_context ) );
 }
 $th_home = th_seed_post( 'page', 'home', 'Home', th_seed_render( (string) file_get_contents( $th_ux . 'home.txt' ), $th_context ) );
