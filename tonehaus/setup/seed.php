@@ -399,8 +399,8 @@ $th_policies = array(
 );
 foreach ( $th_policies as $th_slug => $th_title ) {
 	$th_found = get_posts( array( 'post_type' => 'page', 'name' => $th_slug, 'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future' ), 'posts_per_page' => 1 ) );
-	// WordPress installs an unpublished Privacy Policy draft with its own suggested text; only that untouched draft is replaced and published.
-	$th_wp_draft = 'privacy-policy' === $th_slug && $th_found && 'draft' === $th_found[0]->post_status && ! get_post_meta( $th_found[0]->ID, '_th_seed_hash', true ) && false !== strpos( $th_found[0]->post_content, 'Suggested text:' );
+	// WordPress installs an unpublished Privacy Policy draft with its own suggested text; only that draft, never saved since, is replaced and published.
+	$th_wp_draft = 'privacy-policy' === $th_slug && $th_found && 'draft' === $th_found[0]->post_status && ! get_post_meta( $th_found[0]->ID, '_th_seed_hash', true ) && $th_found[0]->post_modified_gmt === $th_found[0]->post_date_gmt && false !== strpos( $th_found[0]->post_content, 'Suggested text:' );
 	$th_page     = th_seed_post( 'page', $th_slug, $th_title, th_seed_render( (string) file_get_contents( $th_ux . "pages/$th_slug.txt" ), $th_context ), array( 'force' => $th_wp_draft ) );
 	if ( $th_wp_draft ) {
 		wp_update_post( array( 'ID' => $th_page, 'post_status' => 'publish' ) );
