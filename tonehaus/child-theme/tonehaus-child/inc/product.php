@@ -309,11 +309,11 @@ function th_pdp_sections() {
 
 	echo '<div class="th-pdp-sections">';
 	echo '<div class="th-pdp-sticky">';
-	echo '<div class="th-pdp-bar" aria-hidden="true"><div class="th-pdp-bar__info"><p class="th-pdp-bar__title">' . esc_html( $product->get_name() ) . '</p>';
+	echo '<div class="th-pdp-bar"><div class="th-pdp-bar__info"><p class="th-pdp-bar__title">' . esc_html( $product->get_name() ) . '</p>';
 	echo '<p class="th-pdp-stock th-pdp-stock--' . esc_attr( $state[0] ) . '"><strong>' . esc_html( $state[1] ) . '</strong> ' . esc_html( $state[2] ) . '</p></div>';
 	echo '<div class="th-pdp-bar__price">' . ( $product->is_type( 'variable' ) || '' === $product->get_price() ? $product->get_price_html() : th_pdp_big_price( wc_get_price_to_display( $product ) ) ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	if ( $product->is_purchasable() && $product->is_in_stock() ) {
-		echo '<button type="button" class="button th-pdp-bar__cart" tabindex="-1" data-th-buy>' . esc_html( $product->single_add_to_cart_text() ) . '</button>';
+		echo '<button type="button" class="button th-pdp-bar__cart" data-th-buy>' . esc_html( $product->single_add_to_cart_text() ) . '</button>';
 	}
 	echo '</div>';
 	echo '<nav class="th-pdp-nav" aria-label="' . esc_attr__( 'Product sections', 'tonehaus' ) . '"><ul>';
