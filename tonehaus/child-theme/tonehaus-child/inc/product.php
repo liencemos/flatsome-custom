@@ -247,7 +247,9 @@ function th_pdp_bundle() {
 	echo '<p class="th-bundle__count" data-label="' . esc_attr( $label ) . '">' . esc_html( sprintf( $label, $count ) ) . '</p>';
 	echo '<p class="th-bundle__total">' . wc_price( $total ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	echo '<button type="submit" class="button th-bundle__submit" data-label="' . esc_attr( $button ) . '">' . esc_html( sprintf( $button, $count ) ) . '</button>';
-	echo '<p class="th-bundle__or">' . esc_html__( 'OR', 'tonehaus' ) . '</p><a class="button th-bundle__more" href="#th-accessories">' . esc_html__( 'Shop More Accessories', 'tonehaus' ) . '</a>';
+	if ( wc_get_related_products( $product->get_id(), 1 ) ) {
+		echo '<p class="th-bundle__or">' . esc_html__( 'OR', 'tonehaus' ) . '</p><a class="button th-bundle__more" href="#th-accessories">' . esc_html__( 'Shop More Accessories', 'tonehaus' ) . '</a>';
+	}
 	echo '</div></form></section>';
 }
 
