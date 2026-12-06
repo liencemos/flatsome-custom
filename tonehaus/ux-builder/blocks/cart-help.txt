@@ -49,10 +49,10 @@
 <h2>Why Choose Tonehaus?</h2>
 <p class="th-cart-why__lead">Our only goal is to make you a happy musician.</p>
 <p>We want you to love the gear you buy and the help you get. Every order comes with extras you will not find anywhere else, all designed to keep you playing.</p>
-<ul class="th-cart-why__list">
-<li><strong>Free Shipping</strong>On almost everything, fast.</li>
-<li><strong>Free 2-year Warranty</strong>Covered by Tonehaus on top of the maker's.</li>
-<li><strong>Free Tech Support</strong>Real musicians, for as long as you own it.</li>
-<li><strong>Your Sales Engineer</strong>One expert who knows your rig.</li>
+<ul class="th-trust">
+<li class="th-trust__item th-trust__item--ship"><span><strong>Free</strong> Shipping</span></li>
+<li class="th-trust__item th-trust__item--price"><span><strong>Price</strong> Protection</span></li>
+<li class="th-trust__item th-trust__item--warranty"><span><strong>Free</strong> 2-year Warranty</span></li>
+<li class="th-trust__item th-trust__item--support"><span><strong>Free</strong> Tonehaus Support</span></li>
 </ul>
 </div>

@@ -636,17 +636,12 @@
 .th-cart-why h2 { margin-bottom: 6px; color: #fff; font-size: 32px; font-weight: 800; }
 .th-cart-why p { max-width: 880px; font-size: 16px; }
 .th-cart-why__lead { margin-bottom: 8px; font-weight: 800; }
-.th-cart-why__list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 20px 0 0; list-style: none; }
-.th-cart-why__list li { margin: 0; padding-left: 28px; position: relative; font-size: 14px; line-height: 1.4; }
-.th-cart-why__list li::before { content: "\2713"; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--th-mint); color: var(--th-black); font-size: 12px; font-weight: 900; line-height: 20px; text-align: center; }
-.th-cart-why__list strong { display: block; }
 @media (max-width: 849px) {
 	.woocommerce-cart table.cart tr.cart_item { grid-template-columns: 84px minmax(0, 1fr) auto; grid-template-areas: "thumb name remove" "thumb qty subtotal"; row-gap: 10px; column-gap: 14px; padding: 12px; }
 	.woocommerce-cart table.cart td.product-thumbnail img { width: 84px; }
 	.woocommerce-cart table.cart td.product-quantity { justify-self: start; text-align: left; }
 	.woocommerce-cart table.cart td.product-subtotal { white-space: nowrap; }
 	.woocommerce-cart table.cart td.product-remove { justify-self: end; }
-	.th-cart-why__list { grid-template-columns: 1fr 1fr; }
 	.th-cart-why h2 { font-size: 26px; }
 }
 @media (max-width: 549px) {
@@ -654,7 +649,6 @@
 	.th-cart-ask__body { padding-right: 16px; }
 	.th-cf7__ask-row { flex-direction: column; align-items: stretch; }
 	.th-cart-why { padding: 26px 20px; }
-	.th-cart-why__list { grid-template-columns: 1fr; }
 }
 
 /* Accordions, site-wide: one card, grey plus toggles on the left, bold questions, hairline rows.
@@ -675,3 +669,22 @@
 .accordion .active .toggle::after { transform: rotate(0); }
 .accordion .accordion-inner { padding: 4px 20px 16px 44px; background: var(--th-paper); color: var(--th-ink); font-size: 14px; }
 .accordion .accordion-inner p:last-child { margin-bottom: 0; }
+
+/* Trust badges: line icon, bold FREE/PRICE, hairlines above and below. */
+.th-trust { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 0; padding: 12px 0; border-top: 1px solid var(--th-line-soft); border-bottom: 1px solid var(--th-line-soft); background: #fff; color: var(--th-ink); list-style: none; }
+.th-trust__item { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0; font-size: 13px; line-height: 1.25; }
+.th-trust__item span { max-width: 100px; }
+.th-trust__item::before { content: ""; flex: 0 0 32px; height: 32px; background: currentColor; -webkit-mask: var(--th-trust-icon) center / contain no-repeat; mask: var(--th-trust-icon) center / contain no-repeat; }
+.th-trust__item strong { font-weight: 800; text-transform: uppercase; }
+.th-trust__item--ship { --th-trust-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6h12v10H2zM14 9.5h4.2L21 12.6V16h-7'/%3E%3Ccircle cx='6' cy='17.5' r='1.9'/%3E%3Ccircle cx='17' cy='17.5' r='1.9'/%3E%3C/svg%3E"); }
+.th-trust__item--price { --th-trust-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11.6V4h7.6L21 14.4 13.4 22z'/%3E%3Ccircle cx='7.4' cy='8.4' r='1.4'/%3E%3Cpath d='M14.6 12.3c-.6-.8-1.9-1.1-2.7-.5-.8.6-.6 1.6.3 2l1.4.6c.9.4 1.1 1.4.3 2-.8.6-2.1.3-2.7-.5M13.3 10.6v7.2'/%3E%3C/svg%3E"); }
+.th-trust__item--warranty { --th-trust-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.8l8 3v6.1c0 4.6-3.4 8.4-8 9.3-4.6-.9-8-4.7-8-9.3V5.8z'/%3E%3Cpath d='M8.4 12.1l2.6 2.6 4.7-5'/%3E%3C/svg%3E"); }
+.th-trust__item--support { --th-trust-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 14v-2a8 8 0 0 1 16 0v2'/%3E%3Crect x='3' y='13' width='4' height='6' rx='1.5'/%3E%3Crect x='17' y='13' width='4' height='6' rx='1.5'/%3E%3Cpath d='M19 19c0 1.6-1.6 2.6-4.2 2.6H13'/%3E%3C/svg%3E"); }
+.th-cart-why .th-trust { margin: 24px -30px -32px; padding: 14px 20px; border-bottom: 0; }
+@media (max-width: 849px) {
+	.th-trust { grid-template-columns: 1fr 1fr; row-gap: 14px; }
+	.th-trust__item { justify-content: flex-start; }
+}
+@media (max-width: 549px) {
+	.th-cart-why .th-trust { margin: 20px -20px -26px; }
+}
