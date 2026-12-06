@@ -46,4 +46,6 @@ copy "$HERE" wp-content/uploads/tonehaus-demo/setup
 wp theme activate tonehaus-child
 wp option update permalink_structure '/%postname%/'
 wp eval-file "${WP_PATH:+$WP_PATH/}wp-content/uploads/tonehaus-demo/setup/seed.php"
+# Writes the server rewrite rules (.htaccess on Apache) for the pretty permalinks set above.
+wp rewrite flush --hard
 wp media regenerate --only-missing --yes
