@@ -121,7 +121,14 @@ function th_pdp_sections() {
 			return $attribute->get_visible();
 		}
 	);
-	if ( $specs ) {
+	$shipping = array();
+	if ( $product->has_weight() ) {
+		$shipping[ __( 'Weight', 'tonehaus' ) ] = wc_format_weight( $product->get_weight() );
+	}
+	if ( $product->has_dimensions() ) {
+		$shipping[ __( 'Dimensions', 'tonehaus' ) ] = wc_format_dimensions( $product->get_dimensions( false ) );
+	}
+	if ( $specs || $shipping ) {
 		$sections['specs'] = __( 'Tech Specs', 'tonehaus' );
 	}
 	if ( comments_open() ) {
@@ -137,12 +144,15 @@ function th_pdp_sections() {
 	echo '<section id="th-overview" class="th-pdp-section th-pdp-overview"><h2>' . esc_html__( 'Overview', 'tonehaus' ) . '</h2>';
 	echo '<div class="th-pdp-overview__body">' . apply_filters( 'the_content', $product->get_description() ) . '</div></section>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 
-	if ( $specs ) {
+	if ( isset( $sections['specs'] ) ) {
 		echo '<section id="th-specs" class="th-pdp-section th-pdp-specs"><h2>' . esc_html__( 'Tech Specs', 'tonehaus' ) . '</h2><table><tbody>';
 		echo '<tr><th>' . esc_html__( 'Manufacturer Part Number', 'tonehaus' ) . '</th><td>' . esc_html( $product->get_sku() ) . '</td></tr>';
 		foreach ( $specs as $attribute ) {
 			$values = $attribute->is_taxonomy() ? wc_get_product_terms( $product->get_id(), $attribute->get_name(), array( 'fields' => 'names' ) ) : $attribute->get_options();
 			echo '<tr><th>' . esc_html( wc_attribute_label( $attribute->get_name(), $product ) ) . '</th><td>' . esc_html( implode( ', ', $values ) ) . '</td></tr>';
+		}
+		foreach ( $shipping as $label => $value ) {
+			echo '<tr><th>' . esc_html( $label ) . '</th><td>' . esc_html( $value ) . '</td></tr>';
 		}
 		echo '</tbody></table></section>';
 	}
