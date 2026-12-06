@@ -607,12 +607,14 @@
 
 /* Cart help: FAQ, question form, Why Choose Tonehaus. */
 .th-cart-help { display: grid; gap: 30px; margin: 40px 0 0; }
-.woocommerce-cart .woocommerce.row > .th-cart-help { order: 3; margin: 10px 0 0; border-left: 0; }
 @media (min-width: 850px) {
-	.woocommerce-cart .woocommerce.row { display: grid; grid-template-columns: 7fr 5fr; align-items: start; }
-	.woocommerce-cart .woocommerce.row > .col { max-width: none; width: auto; }
-	.woocommerce-cart .woocommerce.row > .cart-collaterals { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; }
-	.woocommerce-cart .woocommerce.row > .th-cart-help { grid-column: 1; grid-row: 2; }
+	.woocommerce-cart .cart-container > .woocommerce { display: grid; grid-template-columns: 7fr 5fr; align-items: start; margin: 0 -30px; }
+	.woocommerce-cart .cart-container > .woocommerce > * { grid-column: 1 / -1; }
+	.woocommerce-cart .cart-container > .woocommerce > .woocommerce-notices-wrapper { padding: 0 30px; }
+	.woocommerce-cart .cart-container > .woocommerce > .woocommerce.row { display: contents; }
+	.woocommerce-cart .woocommerce.row > .col { grid-column: 1; grid-row: 2; max-width: none; width: auto; }
+	.woocommerce-cart .woocommerce.row > .cart-collaterals { grid-column: 2; grid-row: 2 / span 2; align-self: stretch; }
+	.woocommerce-cart .cart-container > .woocommerce > .th-cart-help { grid-column: 1; grid-row: 3; margin: 10px 0 0; padding: 0 30px 30px; }
 }
 .th-cart-ask { border: 1px solid var(--th-line-soft); border-radius: var(--th-radius); background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, .05); overflow: hidden; }
 .th-cart-panel__title { margin: 0; padding: 18px 20px; font-size: 18px; font-weight: 700; }
