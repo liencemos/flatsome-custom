@@ -639,10 +639,11 @@
 .th-cart-why__list li::before { content: "\2713"; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--th-mint); color: var(--th-black); font-size: 12px; font-weight: 900; line-height: 20px; text-align: center; }
 .th-cart-why__list strong { display: block; }
 @media (max-width: 849px) {
-	.woocommerce-cart table.cart tr.cart_item { grid-template-columns: 84px minmax(0, 1fr) 32px; grid-template-areas: "thumb name remove" "thumb qty subtotal"; row-gap: 10px; column-gap: 14px; padding: 12px; }
+	.woocommerce-cart table.cart tr.cart_item { grid-template-columns: 84px minmax(0, 1fr) auto; grid-template-areas: "thumb name remove" "thumb qty subtotal"; row-gap: 10px; column-gap: 14px; padding: 12px; }
 	.woocommerce-cart table.cart td.product-thumbnail img { width: 84px; }
-	.woocommerce-cart table.cart td.product-subtotal { grid-area: auto; grid-column: 2 / 4; grid-row: 2; justify-self: end; white-space: nowrap; }
-	.woocommerce-cart table.cart td.product-quantity { grid-area: auto; grid-column: 2; grid-row: 2; }
+	.woocommerce-cart table.cart td.product-quantity { justify-self: start; text-align: left; }
+	.woocommerce-cart table.cart td.product-subtotal { white-space: nowrap; }
+	.woocommerce-cart table.cart td.product-remove { justify-self: end; }
 	.th-cart-why__list { grid-template-columns: 1fr 1fr; }
 	.th-cart-why h2 { font-size: 26px; }
 }
