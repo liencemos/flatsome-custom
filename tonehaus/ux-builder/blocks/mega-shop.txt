@@ -1,0 +1,151 @@
+[section class="th-mega" bg_color="rgb(255, 255, 255)" padding="0px"]
+[row style="collapse"]
+[col span="12"]
+[tabgroup type="vertical" style="normal" nav_style="normal" nav_size="small" class="th-mega__tabs"]
+[tab title="Guitars"]
+[row]
+[col span="7" span__sm="12" class="th-mega__links"]
+<h4><a href="{{url:/product-category/guitars/}}">Shop All Guitars</a></h4>
+<ul><li><a href="{{url:/product-category/guitars/electric-guitars/}}">Electric Guitars</a></li><li><a href="{{url:/product-category/guitars/acoustic-guitars/}}">Acoustic Guitars</a></li><li><a href="{{url:/product-category/guitars/guitar-amps/}}">Guitar Amps</a></li><li><a href="{{url:/product-category/guitars/pedals-effects/}}">Pedals &amp; Effects</a></li></ul>
+[/col]
+[col span="5" span__sm="12" class="th-mega__promo"]
+<a href="{{url:/product-category/guitars/}}"><img src="{{src:nova-s7.webp}}" alt="" loading="lazy" width="240" height="240"><span>Up to 35% off guitars</span></a>
+[/col]
+[/row]
+[/tab]
+[tab title="Bass"]
+[row]
+[col span="7" span__sm="12" class="th-mega__links"]
+<h4><a href="{{url:/product-category/bass/}}">Shop All Bass</a></h4>
+<ul><li><a href="{{url:/product-category/bass/bass-guitars/}}">Bass Guitars</a></li><li><a href="{{url:/product-category/bass/}}">Bass Amps</a></li><li><a href="{{url:/product-category/bass/}}">Bass Effects</a></li></ul>
+[/col]
+[col span="5" span__sm="12" class="th-mega__promo"]
+<a href="{{url:/product-category/bass/}}"><img src="{{src:bass-4.webp}}" alt="" loading="lazy" width="240" height="240"><span>New basses just landed</span></a>
+[/col]
+[/row]
+[/tab]
+[tab title="Studio &amp; Recording"]
+[row]
+[col span="7" span__sm="12" class="th-mega__links"]
+<h4><a href="{{url:/product-category/studio-recording/}}">Shop All Studio &amp; Recording</a></h4>
+<ul><li><a href="{{url:/product-category/studio-recording/audio-interfaces/}}">Audio Interfaces</a></li><li><a href="{{url:/product-category/studio-recording/studio-monitors/}}">Studio Monitors</a></li><li><a href="{{url:/product-category/studio-recording/studio-headphones/}}">Studio Headphones</a></li></ul>
+[/col]
+[col span="5" span__sm="12" class="th-mega__promo"]
+<a href="{{url:/product-category/studio-recording/}}"><img src="{{src:interface-x.webp}}" alt="" loading="lazy" width="240" height="240"><span>Build your home studio</span></a>
+[/col]
+[/row]
+[/tab]
+[tab title="Microphones &amp; Wireless"]
+[row]
+[col span="7" span__sm="12" class="th-mega__links"]
+<h4><a href="{{url:/product-category/microphones-wireless/}}">Shop All Microphones &amp; Wireless</a></h4>
+<ul><li><a href="{{url:/product-category/microphones-wireless/microphones/}}">Microphones</a></li><li><a href="{{url:/product-category/microphones-wireless/wireless-systems/}}">Wireless Systems</a></li></ul>
+[/col]
+[col span="5" span__sm="12" class="th-mega__promo"]
+<a href="{{url:/product-category/microphones-wireless/}}"><img src="{{src:condenser.webp}}" alt="" loading="lazy" width="240" height="240"><span>Free stand with studio mics</span></a>
+[/col]
+[/row]
+[/tab]
+[tab title="Software &amp; Plug-ins"]
+[row]
+[col span="7" span__sm="12" class="th-mega__links"]
+<h4><a href="{{url:/product-category/software-plugins/}}">Shop All Software &amp; Plug-ins</a></h4>
+<ul><li><a href="{{url:/product-category/software-plugins/}}">Virtual Instruments</a></li><li><a href="{{url:/product-category/software-plugins/}}">Effects Plug-ins</a></li></ul>
+[/col]
+[col span="5" span__sm="12" class="th-mega__promo"]
+<a href="{{url:/product-category/software-plugins/}}"><img src="{{src:drum-software.webp}}" alt="" loading="lazy" width="240" height="240"><span>Instant downloads</span></a>
+[/col]
+[/row]
+[/tab]
+[tab title="Drums &amp; Percussion"]
+[row]
+[col span="7" span__sm="12" class="th-mega__links"]
+<h4><a href="{{url:/product-category/drums-percussion/}}">Shop All Drums &amp; Percussion</a></h4>
+<ul><li><a href="{{url:/product-category/drums-percussion/acoustic-drums/}}">Acoustic Drums</a></li><li><a href="{{url:/product-category/drums-percussion/electronic-drums/}}">Electronic Drums</a></li><li><a href="{{url:/product-category/drums-percussion/cymbals/}}">Cymbals</a></li><li><a href="{{url:/product-category/drums-percussion/drum-accessories/}}">Sticks &amp; Heads</a></li></ul>
+[/col]
+[col span="5" span__sm="12" class="th-mega__promo"]
+<a href="{{url:/product-category/drums-percussion/}}"><img src="{{src:shell-pack.webp}}" alt="" loading="lazy" width="240" height="240"><span>Kits, cymbals and more</span></a>
+[/col]
+[/row]
+[/tab]
+[tab title="Keyboards &amp; Synthesizers"]
+[row]
+[col span="7" span__sm="12" class="th-mega__links"]
+<h4><a href="{{url:/product-category/keyboards-synthesizers/}}">Shop All Keyboards &amp; Synthesizers</a></h4>
+<ul><li><a href="{{url:/product-category/keyboards-synthesizers/stage-pianos/}}">Stage Pianos</a></li><li><a href="{{url:/product-category/keyboards-synthesizers/synthesizers/}}">Synthesizers</a></li></ul>
+[/col]
+[col span="5" span__sm="12" class="th-mega__promo"]
+<a href="{{url:/product-category/keyboards-synthesizers/}}"><img src="{{src:synth.webp}}" alt="" loading="lazy" width="240" height="240"><span>New analog synths</span></a>
+[/col]
+[/row]
+[/tab]
+[tab title="Live Sound &amp; Lighting"]
+[row]
+[col span="7" span__sm="12" class="th-mega__links"]
+<h4><a href="{{url:/product-category/live-sound-lighting/}}">Shop All Live Sound &amp; Lighting</a></h4>
+<ul><li><a href="{{url:/product-category/live-sound-lighting/pa-speakers/}}">PA Speakers</a></li><li><a href="{{url:/product-category/live-sound-lighting/live-mixers/}}">Live Mixers</a></li><li><a href="{{url:/product-category/live-sound-lighting/stage-lighting/}}">Stage Lighting</a></li></ul>
+[/col]
+[col span="5" span__sm="12" class="th-mega__promo"]
+<a href="{{url:/product-category/live-sound-lighting/}}"><img src="{{src:pa-12.webp}}" alt="" loading="lazy" width="240" height="240"><span>Gig-ready PA systems</span></a>
+[/col]
+[/row]
+[/tab]
+[tab title="DJ Equipment"]
+[row]
+[col span="7" span__sm="12" class="th-mega__links"]
+<h4><a href="{{url:/product-category/dj-equipment/}}">Shop All DJ Equipment</a></h4>
+<ul><li><a href="{{url:/product-category/dj-equipment/}}">DJ Controllers</a></li><li><a href="{{url:/product-category/home-audio/turntables/}}">Turntables</a></li></ul>
+[/col]
+[col span="5" span__sm="12" class="th-mega__promo"]
+<a href="{{url:/product-category/dj-equipment/}}"><img src="{{src:dj-controller.webp}}" alt="" loading="lazy" width="240" height="240"><span>Mix like a pro</span></a>
+[/col]
+[/row]
+[/tab]
+[tab title="Home Audio"]
+[row]
+[col span="7" span__sm="12" class="th-mega__links"]
+<h4><a href="{{url:/product-category/home-audio/}}">Shop All Home Audio</a></h4>
+<ul><li><a href="{{url:/product-category/home-audio/portable-speakers/}}">Portable Speakers</a></li><li><a href="{{url:/product-category/home-audio/home-theater/}}">Home Theater</a></li><li><a href="{{url:/product-category/home-audio/turntables/}}">Turntables</a></li></ul>
+[/col]
+[col span="5" span__sm="12" class="th-mega__promo"]
+<a href="{{url:/product-category/home-audio/}}"><img src="{{src:soundbar.webp}}" alt="" loading="lazy" width="240" height="240"><span>Listen like never before</span></a>
+[/col]
+[/row]
+[/tab]
+[tab title="Cameras &amp; Video"]
+[row]
+[col span="7" span__sm="12" class="th-mega__links"]
+<h4><a href="{{url:/product-category/cameras-video/}}">Shop All Cameras &amp; Video</a></h4>
+<ul><li><a href="{{url:/product-category/cameras-video/}}">Mirrorless Cameras</a></li><li><a href="{{url:/product-category/cameras-video/}}">Lenses &amp; Lighting</a></li></ul>
+[/col]
+[col span="5" span__sm="12" class="th-mega__promo"]
+<a href="{{url:/product-category/cameras-video/}}"><img src="{{src:camera.webp}}" alt="" loading="lazy" width="240" height="240"><span>Best time to buy a camera</span></a>
+[/col]
+[/row]
+[/tab]
+[tab title="Band &amp; Orchestra"]
+[row]
+[col span="7" span__sm="12" class="th-mega__links"]
+<h4><a href="{{url:/product-category/band-orchestra/}}">Shop All Band &amp; Orchestra</a></h4>
+<ul><li><a href="{{url:/product-category/band-orchestra/}}">Brass</a></li><li><a href="{{url:/product-category/band-orchestra/}}">Woodwinds</a></li></ul>
+[/col]
+[col span="5" span__sm="12" class="th-mega__promo"]
+<a href="{{url:/product-category/band-orchestra/}}"><img src="{{src:trumpet.webp}}" alt="" loading="lazy" width="240" height="240"><span>Student instruments</span></a>
+[/col]
+[/row]
+[/tab]
+[tab title="Cables, Cases &amp; Stands"]
+[row]
+[col span="7" span__sm="12" class="th-mega__links"]
+<h4><a href="{{url:/product-category/cables-cases-stands/}}">Shop All Cables, Cases &amp; Stands</a></h4>
+<ul><li><a href="{{url:/product-category/cables-cases-stands/}}">Instrument Cables</a></li><li><a href="{{url:/product-category/cables-cases-stands/}}">Cases &amp; Gig Bags</a></li></ul>
+[/col]
+[col span="5" span__sm="12" class="th-mega__promo"]
+<a href="{{url:/product-category/cables-cases-stands/}}"><img src="{{src:cable.webp}}" alt="" loading="lazy" width="240" height="240"><span>The essentials</span></a>
+[/col]
+[/row]
+[/tab]
+[/tabgroup]
+[/col]
+[/row]
+[/section]

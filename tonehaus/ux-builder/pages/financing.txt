@@ -1,0 +1,42 @@
+[section class="th-doc" bg_color="#f2f1ef" padding="48px" padding__sm="16px"]
+[row style="collapse" class="th-doc__card"]
+[col span="4" span__md="12" span__sm="12" class="th-doc__side"]
+<p class="th-doc__eyebrow">Tonehaus Policies</p>
+<h1>Financing</h1>
+<p class="th-doc__sub">Ways to pay over time with the Tonehaus Card and other options.</p>
+<p class="th-doc__updated">Last updated: December 2026</p>
+<p class="th-doc__label">On this page</p>
+<ul class="th-doc__toc">
+<li><a href="#tonehaus-card">Tonehaus Card</a></li>
+<li><a href="#how-special-financing-works">How Special Financing Works</a></li>
+<li><a href="#other-payment-options">Other Payment Options</a></li>
+<li><a href="#how-to-apply">How to Apply</a></li>
+<li><a href="#important-information">Important Information</a></li>
+</ul>
+<p class="th-doc__label">More policies</p>
+<ul class="th-doc__nav">
+<li><a href="{{url:/privacy-policy/}}">Privacy Policy</a></li>
+<li><a href="{{url:/terms-of-service/}}">Terms of Use</a></li>
+<li><a href="{{url:/shipping/}}">Shipping Policy</a></li>
+<li><a href="{{url:/returns/}}">Returns &amp; Refunds</a></li>
+<li><a href="{{url:/warranty/}}">Warranty &amp; Repairs</a></li>
+<li class="is-current"><a href="{{url:/financing/}}">Financing</a></li>
+<li><a href="{{url:/accessibility/}}">Accessibility</a></li>
+</ul>
+[/col]
+[col span="8" span__md="12" span__sm="12" class="th-doc__body"]
+<p class="th-doc__note">Template text for the demo store. Replace it with your own policy and have it reviewed before launch.</p>
+<h2 id="tonehaus-card">Tonehaus Card</h2>
+<p>The Tonehaus Card lets you pay for qualifying purchases in equal monthly payments, with special financing of up to 48 months on larger orders. The offer and length are shown on each product page and in the cart.</p>
+<h2 id="how-special-financing-works">How Special Financing Works</h2>
+<ul><li><strong>Equal payments:</strong> the purchase is split into equal monthly payments over the promotional period.</li><li><strong>Minimum purchase:</strong> longer terms require a higher order total, shown at checkout.</li><li><strong>Approval:</strong> financing is subject to credit approval by our financing partner.</li></ul>
+<h2 id="other-payment-options">Other Payment Options</h2>
+<ul><li>All major credit and debit cards.</li><li>PayPal and Pay Later options, where available.</li><li>Buy now, pay later providers at checkout, subject to their terms.</li><li>Tonehaus gift cards.</li></ul>
+<h2 id="how-to-apply">How to Apply</h2>
+<p>Choose financing at checkout, or call your Sales Engineer at [th_phone]. Most applications get a decision in under a minute.</p>
+<h2 id="important-information">Important Information</h2>
+<p>Rates, terms and offers can change and are set by our financing partner. Read the full terms during application. Payment examples on product pages are estimates and do not include taxes or shipping.</p>
+<div class="th-doc__help"><div><h3>Still have questions?</h3><p>Our team is here to help, seven days a week.</p></div><p>[th_phone] <a class="button th-btn-mint" href="{{url:/contact/}}">Contact Us</a></p></div>
+[/col]
+[/row]
+[/section]

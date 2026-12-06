@@ -1,0 +1,74 @@
+[section class="th-prefoot" bg_color="rgb(242, 241, 239)" padding="30px" padding__sm="20px"]
+[row v_align="middle" class="th-prefoot__row"]
+[col span="4" span__sm="12" class="th-prefoot__col"]
+<div class="th-prefoot__item"><img src="{{src:financing.webp}}" alt="" loading="lazy" width="96" height="64"><div><h3>Special Financing Available</h3><p>Up to 48 months on qualifying purchases. <a href="{{url:/financing/}}">Learn More</a></p></div></div>
+[/col]
+[col span="4" span__sm="12" class="th-prefoot__col"]
+<h3>Get Deals &amp; New Gear in Your Inbox</h3>
+[th_newsletter]
+[/col]
+[col span="4" span__sm="12" class="th-prefoot__col"]
+<div class="th-prefoot__item"><img src="{{src:app.webp}}" alt="" loading="lazy" width="64" height="64"><div><h3>Shop on the Go</h3><p>Track orders and get app-only deals with the Tonehaus app.</p></div></div>
+[/col]
+[/row]
+[/section]
+[section class="th-footer" bg_color="rgb(221, 219, 215)" padding="44px" padding__sm="30px"]
+[row class="th-footer__row"]
+[col span="3" span__md="12" span__sm="12" class="th-footer__help"]
+<h3 class="th-footer__heading">Need Help?</h3>
+<div class="th-footer__expert"><img src="{{src:engineer.webp}}" alt="" loading="lazy" width="72" height="72"><div><p class="th-footer__phone">[th_phone]</p><p class="th-footer__hours">[th_hours]</p></div></div>
+<p><a class="th-footer__chat" href="{{url:/contact/}}">Contact Us</a></p>
+[follow style="small" facebook="#" instagram="#" twitter="#" youtube="#" tiktok="#" class="th-footer__social"]
+[/col]
+[col span="2" span__md="3" span__sm="6" class="th-footer__links"]
+<h4>Customer Service</h4>
+<ul>
+<li><a href="{{url:/help/}}">Help Center</a></li>
+<li><a href="{{url:/my-account/orders/}}">Order Status</a></li>
+<li><a href="{{url:/shipping/}}">Shipping Information</a></li>
+<li><a href="{{url:/returns/}}">Returns &amp; Exchanges</a></li>
+<li><a href="{{url:/warranty/}}">Warranty &amp; Repairs</a></li>
+<li><a href="{{url:/contact/}}">Contact Us</a></li>
+</ul>
+[/col]
+[col span="2" span__md="3" span__sm="6" class="th-footer__links"]
+<h4>Shop</h4>
+<ul>
+<li><a href="{{url:/shop/}}">Deals</a></li>
+<li><a href="{{url:/product-category/guitars/}}">Guitars</a></li>
+<li><a href="{{url:/product-category/studio-recording/}}">Recording</a></li>
+<li><a href="{{url:/product-category/drums-percussion/}}">Drums</a></li>
+<li><a href="{{url:/product-category/live-sound-lighting/}}">Live Sound</a></li>
+</ul>
+[/col]
+[col span="2" span__md="3" span__sm="6" class="th-footer__links"]
+<h4>Tonehaus</h4>
+<ul>
+<li><a href="{{url:/about/}}">About Us</a></li>
+<li><a href="{{url:/financing/}}">Tonehaus Card</a></li>
+<li><a href="{{url:/new-gear-day/}}">#NewGearDay</a></li>
+<li><a href="{{url:/careers/}}">Careers</a></li>
+<li><a href="{{url:/blog/}}">Articles &amp; Videos</a></li>
+</ul>
+[/col]
+[col span="3" span__md="3" span__sm="6" class="th-footer__links"]
+<h4>Our Promise</h4>
+<ul class="th-footer__promise">
+<li>Free shipping on almost everything</li>
+<li>Free 2-year warranty on most gear</li>
+<li>Free expert advice from real musicians</li>
+<li>30-day hassle-free returns</li>
+</ul>
+[/col]
+[/row]
+[/section]
+[section class="th-legal" bg_color="rgb(11, 11, 13)" dark="true" padding="16px"]
+[row v_align="middle"]
+[col span="6" span__sm="12"]
+<p class="th-legal__copy">© [th_year] Tonehaus. All rights reserved.</p>
+[/col]
+[col span="6" span__sm="12" align="right" align__sm="left"]
+<p class="th-legal__links"><a href="{{url:/privacy-policy/}}">Privacy Policy</a> <a href="{{url:/terms-of-service/}}">Terms of Use</a> <a href="{{url:/accessibility/}}">Accessibility</a></p>
+[/col]
+[/row]
+[/section]

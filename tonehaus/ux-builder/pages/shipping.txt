@@ -1,0 +1,45 @@
+[section class="th-doc" bg_color="#f2f1ef" padding="48px" padding__sm="16px"]
+[row style="collapse" class="th-doc__card"]
+[col span="4" span__md="12" span__sm="12" class="th-doc__side"]
+<p class="th-doc__eyebrow">Tonehaus Policies</p>
+<h1>Shipping Policy</h1>
+<p class="th-doc__sub">How and when your gear ships, and what it costs.</p>
+<p class="th-doc__updated">Last updated: December 2026</p>
+<p class="th-doc__label">On this page</p>
+<ul class="th-doc__toc">
+<li><a href="#free-shipping">Free Shipping</a></li>
+<li><a href="#processing-times">Processing Times</a></li>
+<li><a href="#delivery-options">Delivery Options</a></li>
+<li><a href="#order-tracking">Order Tracking</a></li>
+<li><a href="#shipping-restrictions">Shipping Restrictions</a></li>
+<li><a href="#damaged-or-missing-packages">Damaged or Missing Packages</a></li>
+</ul>
+<p class="th-doc__label">More policies</p>
+<ul class="th-doc__nav">
+<li><a href="{{url:/privacy-policy/}}">Privacy Policy</a></li>
+<li><a href="{{url:/terms-of-service/}}">Terms of Use</a></li>
+<li class="is-current"><a href="{{url:/shipping/}}">Shipping Policy</a></li>
+<li><a href="{{url:/returns/}}">Returns &amp; Refunds</a></li>
+<li><a href="{{url:/warranty/}}">Warranty &amp; Repairs</a></li>
+<li><a href="{{url:/financing/}}">Financing</a></li>
+<li><a href="{{url:/accessibility/}}">Accessibility</a></li>
+</ul>
+[/col]
+[col span="8" span__md="12" span__sm="12" class="th-doc__body"]
+<p class="th-doc__note">Template text for the demo store. Replace it with your own policy and have it reviewed before launch.</p>
+<h2 id="free-shipping">Free Shipping</h2>
+<p>Most orders ship free within the contiguous United States. Oversized items such as some amplifiers, drum kits and speakers may have a shipping charge, shown in the cart before you pay.</p>
+<h2 id="processing-times">Processing Times</h2>
+<ul><li>In-stock orders placed before 3 p.m. on a business day usually ship the same day.</li><li>Guitars and basses go through a setup and inspection before shipping, which can add 1 business day.</li><li>Pre-order and backorder items ship when stock arrives. We email you if the date changes.</li></ul>
+<h2 id="delivery-options">Delivery Options</h2>
+<table><thead><tr><th>Method</th><th>Delivery time</th><th>Cost</th></tr></thead><tbody><tr><td>Standard</td><td>3–5 business days</td><td>Free on most orders</td></tr><tr><td>Expedited</td><td>2 business days</td><td>Shown at checkout</td></tr><tr><td>Overnight</td><td>Next business day</td><td>Shown at checkout</td></tr></tbody></table>
+<h2 id="order-tracking">Order Tracking</h2>
+<p>We email a tracking number when your order ships. You can also see it in <a href="{{url:/my-account/orders/}}">My Account &gt; Orders</a>.</p>
+<h2 id="shipping-restrictions">Shipping Restrictions</h2>
+<p>We currently ship to street addresses and PO boxes in the United States. Some items cannot ship to PO boxes, APO/FPO addresses or outside the contiguous states. Batteries and some cases may have carrier limits.</p>
+<h2 id="damaged-or-missing-packages">Damaged or Missing Packages</h2>
+<p>Check your gear when it arrives. If the box or the product is damaged, or a package is missing, tell us within 7 days and keep the packaging. We will arrange a replacement or repair at no cost to you.</p>
+<div class="th-doc__help"><div><h3>Still have questions?</h3><p>Our team is here to help, seven days a week.</p></div><p>[th_phone] <a class="button th-btn-mint" href="{{url:/contact/}}">Contact Us</a></p></div>
+[/col]
+[/row]
+[/section]

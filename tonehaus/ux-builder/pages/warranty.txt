@@ -1,0 +1,45 @@
+[section class="th-doc" bg_color="#f2f1ef" padding="48px" padding__sm="16px"]
+[row style="collapse" class="th-doc__card"]
+[col span="4" span__md="12" span__sm="12" class="th-doc__side"]
+<p class="th-doc__eyebrow">Tonehaus Policies</p>
+<h1>Warranty &amp; Repairs</h1>
+<p class="th-doc__sub">Coverage for your gear and how to get it fixed.</p>
+<p class="th-doc__updated">Last updated: December 2026</p>
+<p class="th-doc__label">On this page</p>
+<ul class="th-doc__toc">
+<li><a href="#free-2-year-warranty">Free 2-Year Warranty</a></li>
+<li><a href="#what-is-not-covered">What Is Not Covered</a></li>
+<li><a href="#manufacturer-warranties">Manufacturer Warranties</a></li>
+<li><a href="#how-to-request-a-repair">How to Request a Repair</a></li>
+<li><a href="#repair-times">Repair Times</a></li>
+<li><a href="#free-tech-support">Free Tech Support</a></li>
+</ul>
+<p class="th-doc__label">More policies</p>
+<ul class="th-doc__nav">
+<li><a href="{{url:/privacy-policy/}}">Privacy Policy</a></li>
+<li><a href="{{url:/terms-of-service/}}">Terms of Use</a></li>
+<li><a href="{{url:/shipping/}}">Shipping Policy</a></li>
+<li><a href="{{url:/returns/}}">Returns &amp; Refunds</a></li>
+<li class="is-current"><a href="{{url:/warranty/}}">Warranty &amp; Repairs</a></li>
+<li><a href="{{url:/financing/}}">Financing</a></li>
+<li><a href="{{url:/accessibility/}}">Accessibility</a></li>
+</ul>
+[/col]
+[col span="8" span__md="12" span__sm="12" class="th-doc__body"]
+<p class="th-doc__note">Template text for the demo store. Replace it with your own policy and have it reviewed before launch.</p>
+<h2 id="free-2-year-warranty">Free 2-Year Warranty</h2>
+<p>Most new instruments and electronics bought from Tonehaus include a free 2-year warranty. It covers defects in materials and workmanship under normal use, on top of any manufacturer warranty.</p>
+<h2 id="what-is-not-covered">What Is Not Covered</h2>
+<ul><li>Normal wear such as fret wear, worn finish, strings and tubes.</li><li>Damage from accidents, drops, liquid, power surges or modification.</li><li>Cosmetic issues that do not affect how the product works.</li><li>Used, open-box and clearance items, unless the product page says otherwise.</li></ul>
+<h2 id="manufacturer-warranties">Manufacturer Warranties</h2>
+<p>Many brands offer their own warranty, sometimes longer than ours. Keep your order email as proof of purchase and register your product with the brand where required.</p>
+<h2 id="how-to-request-a-repair">How to Request a Repair</h2>
+<ol><li><a href="{{url:/contact/}}">Contact us</a> with your order number, a short description of the problem and photos or a video if possible.</li><li>Our tech team will try to fix the issue over the phone first.</li><li>If the item needs service, we send a prepaid label and repair or replace it.</li></ol>
+<h2 id="repair-times">Repair Times</h2>
+<p>Most warranty repairs take 2–3 weeks, depending on parts. We keep you updated by email and ship the item back free.</p>
+<h2 id="free-tech-support">Free Tech Support</h2>
+<p>Need help setting up your gear? Our support team helps with installs, connections and settings for as long as you own the product.</p>
+<div class="th-doc__help"><div><h3>Still have questions?</h3><p>Our team is here to help, seven days a week.</p></div><p>[th_phone] <a class="button th-btn-mint" href="{{url:/contact/}}">Contact Us</a></p></div>
+[/col]
+[/row]
+[/section]

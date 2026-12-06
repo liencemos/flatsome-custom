@@ -1,0 +1,192 @@
+[section class="th-help-hero" bg_color="rgb(31, 63, 166)" dark="true" padding="48px" padding__sm="32px"]
+[row]
+[col span="12" align="center"]
+<h1 class="th-help-hero__title">How Can We Help?</h1>
+<p class="th-help-hero__sub">Answers to the questions musicians ask us most.</p>
+<div class="th-help-tiles">
+<a class="th-help-tile th-trust__item--ship" href="{{url:/my-account/orders/}}">Check Order Status</a>
+<a class="th-help-tile th-help-tile--return" href="#returns">Returns &amp; Refunds</a>
+<a class="th-help-tile th-trust__item--support" href="{{url:/contact/}}">Product Support</a>
+</div>
+[/col]
+[/row]
+[/section]
+[section class="th-help-topics" padding="48px" padding__sm="28px"]
+[row]
+[col span="4" span__md="6" span__sm="12"]
+<div class="th-help-group"><h2><a href="#benefits">Benefits &amp; Guarantees</a></h2><ul>
+<li><a href="#benefits">Safe Shopping Guarantee</a></li>
+<li><a href="#benefits">Free Shipping on most orders</a></li>
+<li><a href="#benefits">Price Protection</a></li>
+<li><a href="#benefits">Why Choose Tonehaus?</a></li>
+<li><a href="#benefits">Protect Yourself From Online Fraud</a></li>
+</ul></div>
+<div class="th-help-group"><h2><a href="#shipping">Shipping &amp; Delivery</a></h2><ul>
+<li><a href="#shipping">Free Shipping</a></li>
+<li><a href="#shipping">Faster Shipping Options</a></li>
+<li><a href="#shipping">Delivery Times</a></li>
+<li><a href="#shipping">Shipping Restrictions</a></li>
+<li><a href="#shipping">Track Your Order</a></li>
+</ul></div>
+[/col]
+[col span="4" span__md="6" span__sm="12"]
+<div class="th-help-group"><h2><a href="#returns">Returns &amp; Exchanges</a></h2><ul>
+<li><a href="#returns">What if there is a problem with my order?</a></li>
+<li><a href="#returns">What if my gear arrives damaged?</a></li>
+<li><a href="#returns">30-day Return Policy</a></li>
+<li><a href="#returns">How to Make a Return</a></li>
+<li><a href="#returns">Non-returnable Items</a></li>
+</ul></div>
+<div class="th-help-group"><h2><a href="#ordering">Ordering Information</a></h2><ul>
+<li><a href="#ordering">How to Order</a></li>
+<li><a href="#ordering">School, Church and Business Orders</a></li>
+<li><a href="#ordering">How to Cancel or Change an Order</a></li>
+<li><a href="#ordering">Accepted Payment Methods</a></li>
+<li><a href="#ordering">When is my card charged?</a></li>
+<li><a href="#ordering">What about Sales Tax?</a></li>
+</ul></div>
+[/col]
+[col span="4" span__md="6" span__sm="12"]
+<div class="th-help-group"><h2><a href="#product">Product Information</a></h2><ul>
+<li><a href="#product">What is New Gear?</a></li>
+<li><a href="#product">What is Open Box Gear?</a></li>
+<li><a href="#product">What is Used Gear?</a></li>
+<li><a href="#product">Are your products genuine?</a></li>
+</ul></div>
+<div class="th-help-group"><h2><a href="#service">Service &amp; Support</a></h2><ul>
+<li><a href="#service">Free 2-Year Warranty</a></li>
+<li><a href="#service">Free Tech Support</a></li>
+<li><a href="#service">Warranties &amp; Service</a></li>
+<li><a href="#service">Repair Request</a></li>
+</ul></div>
+[/col]
+[/row]
+[/section]
+[section class="th-help-answers" bg_color="rgb(242, 241, 239)" padding="48px" padding__sm="28px"]
+[row]
+[col span="6" span__sm="12"]
+<div id="benefits" class="th-help-anchor">
+[accordion title="Benefits & Guarantees"]
+[accordion-item title="Safe Shopping Guarantee"]
+<p>Every order is placed over an encrypted connection and card details never touch our servers. If you are ever charged for something you did not order, we make it right.</p>
+[/accordion-item]
+[accordion-item title="Free Shipping on most orders"]
+<p>Most gear ships free to addresses in the contiguous United States. Oversized and freight items show any extra cost before you check out.</p>
+[/accordion-item]
+[accordion-item title="Price Protection"]
+<p>If the price of an item you bought from us drops within 30 days, contact your Sales Engineer and we will refund the difference.</p>
+[/accordion-item]
+[accordion-item title="Why Choose Tonehaus?"]
+<p>Free shipping, a free 2-year warranty, free tech support and a Sales Engineer who knows your setup. Every item is inspected before it ships.</p>
+[/accordion-item]
+[accordion-item title="Protect Yourself From Online Fraud"]
+<p>We never ask for your password or full card number by phone, text or email. If a message claiming to be from Tonehaus looks wrong, forward it to us before you click anything.</p>
+[/accordion-item]
+[/accordion]
+</div>
+<div id="shipping" class="th-help-anchor">
+[accordion title="Shipping & Delivery"]
+[accordion-item title="Free Shipping"]
+<p>Standard ground shipping is free on most orders. You will see the shipping cost, if any, in your cart before you pay.</p>
+[/accordion-item]
+[accordion-item title="Faster Shipping Options"]
+<p>Need it sooner? Choose an express option at checkout. In-stock orders placed before the daily cut-off ship the same business day.</p>
+[/accordion-item]
+[accordion-item title="Delivery Times"]
+<p>Most ground orders arrive in 2–5 business days. Large or freight items can take longer; we will contact you to schedule delivery.</p>
+[/accordion-item]
+[accordion-item title="Shipping Restrictions"]
+<p>Some items cannot ship to every country or to P.O. boxes because of carrier or manufacturer rules. Checkout lists the options for your address.</p>
+[/accordion-item]
+[accordion-item title="Track Your Order"]
+<p>We email a tracking link as soon as your order ships. You can also see every order and its status under My Account &gt; Orders.</p>
+[/accordion-item]
+[/accordion]
+</div>
+<div id="product" class="th-help-anchor">
+[accordion title="Product Information"]
+[accordion-item title="What is New Gear?"]
+<p>New gear is factory sealed or inspected by our team, comes with the full manufacturer's warranty and our free 2-year warranty.</p>
+[/accordion-item]
+[accordion-item title="What is Open Box Gear?"]
+<p>Open box items were returned or used for demos. We test them, they look like new and they keep a full warranty at a lower price.</p>
+[/accordion-item]
+[accordion-item title="What is Used Gear?"]
+<p>Used gear has been played before. We describe and photograph its condition so you know exactly what you are getting.</p>
+[/accordion-item]
+[accordion-item title="Are your products genuine?"]
+<p>Yes. We buy directly from manufacturers and their authorized distributors, so every product is genuine and fully covered.</p>
+[/accordion-item]
+[/accordion]
+</div>
+[/col]
+[col span="6" span__sm="12"]
+<div id="returns" class="th-help-anchor">
+[accordion title="Returns & Exchanges"]
+[accordion-item title="What if there is a problem with my order?"]
+<p>Call or email your Sales Engineer with your order number. Most problems, from a missing cable to a wrong color, are solved the same day.</p>
+[/accordion-item]
+[accordion-item title="What if my gear arrives damaged?"]
+<p>Keep the box and packing, take a few photos and contact us within 7 days. We ship a replacement or arrange a repair at no cost to you.</p>
+[/accordion-item]
+[accordion-item title="30-day Return Policy"]
+<p>Most gear can be returned within 30 days of delivery for a refund or exchange, as long as it is complete and in its original condition.</p>
+[/accordion-item]
+[accordion-item title="How to Make a Return"]
+<p>Start a return from My Account or contact us. We email a prepaid label, and your refund is issued as soon as the item is checked in.</p>
+[/accordion-item]
+[accordion-item title="Non-returnable Items"]
+<p>For hygiene and licensing reasons, opened in-ear monitors, harmonicas, strings, software and gift cards cannot be returned.</p>
+[/accordion-item]
+[/accordion]
+</div>
+<div id="ordering" class="th-help-anchor">
+[accordion title="Ordering Information"]
+[accordion-item title="How to Order"]
+<p>Order online any time, or call your Sales Engineer to order by phone and get advice on the right gear for you.</p>
+[/accordion-item]
+[accordion-item title="School, Church and Business Orders"]
+<p>Send a purchase order or tax exemption certificate to your Sales Engineer. We confirm pricing and ship once the PO is approved.</p>
+[/accordion-item]
+[accordion-item title="How to Cancel or Change an Order"]
+<p>Contact us as soon as possible. Orders that have not shipped can usually be changed or cancelled the same day.</p>
+[/accordion-item]
+[accordion-item title="Accepted Payment Methods"]
+<p>We accept major credit and debit cards, the Tonehaus Card for financing and other methods shown at checkout.</p>
+[/accordion-item]
+[accordion-item title="When is my card charged?"]
+<p>Your card is authorized when you order and charged when the order ships. Backordered items are charged when they ship.</p>
+[/accordion-item]
+[accordion-item title="What about Sales Tax?"]
+<p>Sales tax is calculated at checkout based on your shipping address and local law.</p>
+[/accordion-item]
+[/accordion]
+</div>
+<div id="service" class="th-help-anchor">
+[accordion title="Service & Support"]
+[accordion-item title="Free 2-Year Warranty"]
+<p>Most new gear gets our free 2-year warranty on top of the manufacturer's coverage, with parts and labor included.</p>
+[/accordion-item]
+[accordion-item title="Free Tech Support"]
+<p>Our support team helps you set up and troubleshoot your gear by phone, email or chat for as long as you own it.</p>
+[/accordion-item]
+[accordion-item title="Warranties & Service"]
+<p>We handle warranty claims for you, so you do not have to deal with the manufacturer on your own.</p>
+[/accordion-item]
+[accordion-item title="Repair Request"]
+<p>Contact us with your order number and a short description of the problem. We send a prepaid label and keep you updated during the repair.</p>
+[/accordion-item]
+[/accordion]
+</div>
+[/col]
+[/row]
+[/section]
+[section class="th-help-more" padding="44px" padding__sm="28px"]
+[row]
+[col span="12" align="center"]
+<h2>Still need help?</h2>
+<p>Your Sales Engineer is a real musician who knows your gear. Call [th_phone] or send us a message.</p>
+[button text="Contact Us" radius="99" link="{{url:/contact/}}" class="th-btn-mint"]
+[/col]
+[/row]
+[/section]

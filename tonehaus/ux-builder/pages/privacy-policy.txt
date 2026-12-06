@@ -1,0 +1,51 @@
+[section class="th-doc" bg_color="#f2f1ef" padding="48px" padding__sm="16px"]
+[row style="collapse" class="th-doc__card"]
+[col span="4" span__md="12" span__sm="12" class="th-doc__side"]
+<p class="th-doc__eyebrow">Tonehaus Policies</p>
+<h1>Privacy Policy</h1>
+<p class="th-doc__sub">How Tonehaus collects, uses and protects your information.</p>
+<p class="th-doc__updated">Last updated: December 2026</p>
+<p class="th-doc__label">On this page</p>
+<ul class="th-doc__toc">
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#information-we-collect">Information We Collect</a></li>
+<li><a href="#how-we-use-your-information">How We Use Your Information</a></li>
+<li><a href="#sharing-your-information">Sharing Your Information</a></li>
+<li><a href="#cookies">Cookies</a></li>
+<li><a href="#data-security-and-retention">Data Security and Retention</a></li>
+<li><a href="#your-choices">Your Choices</a></li>
+<li><a href="#changes-to-this-policy">Changes to This Policy</a></li>
+</ul>
+<p class="th-doc__label">More policies</p>
+<ul class="th-doc__nav">
+<li class="is-current"><a href="{{url:/privacy-policy/}}">Privacy Policy</a></li>
+<li><a href="{{url:/terms-of-service/}}">Terms of Use</a></li>
+<li><a href="{{url:/shipping/}}">Shipping Policy</a></li>
+<li><a href="{{url:/returns/}}">Returns &amp; Refunds</a></li>
+<li><a href="{{url:/warranty/}}">Warranty &amp; Repairs</a></li>
+<li><a href="{{url:/financing/}}">Financing</a></li>
+<li><a href="{{url:/accessibility/}}">Accessibility</a></li>
+</ul>
+[/col]
+[col span="8" span__md="12" span__sm="12" class="th-doc__body"]
+<p class="th-doc__note">Template text for the demo store. Replace it with your own policy and have it reviewed before launch.</p>
+<h2 id="introduction">Introduction</h2>
+<p>This Privacy Policy explains what personal information Tonehaus ("we", "us") collects when you visit our website, call a Sales Engineer or place an order, and how we use it. By using our site you agree to this policy.</p>
+<h2 id="information-we-collect">Information We Collect</h2>
+<ul><li><strong>Information you give us:</strong> name, email, phone number, billing and shipping address, and the details of your order or question.</li><li><strong>Payment information:</strong> card payments are processed by our payment provider. We do not store full card numbers.</li><li><strong>Automatic information:</strong> device, browser, pages viewed and cookies that keep your cart and account working.</li></ul>
+<h2 id="how-we-use-your-information">How We Use Your Information</h2>
+<ul><li>Process, ship and support your orders, returns and warranty claims.</li><li>Answer questions from you and your Sales Engineer.</li><li>Send order updates and, if you opt in, deals and new gear emails.</li><li>Prevent fraud and keep the site secure.</li><li>Improve our catalog, search and checkout.</li></ul>
+<h2 id="sharing-your-information">Sharing Your Information</h2>
+<p>We share information only with companies that help us run the store, such as payment processors, carriers, financing partners and email providers, and only as needed for that service. We do not sell your personal information. We may disclose information when the law requires it.</p>
+<h2 id="cookies">Cookies</h2>
+<p>We use essential cookies for the cart, checkout and account login, plus analytics cookies to understand how the site is used. You can block cookies in your browser, but the cart and checkout may stop working.</p>
+<h2 id="data-security-and-retention">Data Security and Retention</h2>
+<p>We use encrypted connections (HTTPS) and limit staff access to customer data. We keep order records for as long as needed for accounting, warranty and legal purposes, then delete or anonymize them.</p>
+<h2 id="your-choices">Your Choices</h2>
+<ul><li>Unsubscribe from marketing emails with the link in any email.</li><li>View and update your details in <a href="{{url:/my-account/}}">My Account</a>.</li><li>Ask us to access, correct or delete your personal information by contacting us.</li></ul>
+<h2 id="changes-to-this-policy">Changes to This Policy</h2>
+<p>We may update this policy from time to time. The date at the top of the page shows when it last changed.</p>
+<div class="th-doc__help"><div><h3>Still have questions?</h3><p>Our team is here to help, seven days a week.</p></div><p>[th_phone] <a class="button th-btn-mint" href="{{url:/contact/}}">Contact Us</a></p></div>
+[/col]
+[/row]
+[/section]

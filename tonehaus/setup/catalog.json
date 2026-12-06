@@ -1,0 +1,900 @@
+{
+ "categories": {
+  "guitars": {
+   "name": "Guitars",
+   "image": "nova-s7.webp",
+   "children": {
+    "electric-guitars": "Electric Guitars",
+    "acoustic-guitars": "Acoustic Guitars",
+    "guitar-amps": "Guitar Amps",
+    "pedals-effects": "Pedals & Effects"
+   }
+  },
+  "bass": {
+   "name": "Bass",
+   "image": "bass-4.webp",
+   "children": {
+    "bass-guitars": "Bass Guitars"
+   }
+  },
+  "studio-recording": {
+   "name": "Studio & Recording",
+   "image": "interface-x.webp",
+   "children": {
+    "audio-interfaces": "Audio Interfaces",
+    "studio-monitors": "Studio Monitors",
+    "studio-headphones": "Studio Headphones"
+   }
+  },
+  "microphones-wireless": {
+   "name": "Microphones & Wireless",
+   "image": "condenser.webp",
+   "children": {
+    "microphones": "Microphones",
+    "wireless-systems": "Wireless Systems"
+   }
+  },
+  "software-plugins": {
+   "name": "Software & Plug-ins",
+   "image": "drum-software.webp",
+   "children": {}
+  },
+  "drums-percussion": {
+   "name": "Drums & Percussion",
+   "image": "shell-pack.webp",
+   "children": {
+    "acoustic-drums": "Acoustic Drums",
+    "electronic-drums": "Electronic Drums",
+    "cymbals": "Cymbals",
+    "drum-accessories": "Sticks & Heads"
+   }
+  },
+  "keyboards-synthesizers": {
+   "name": "Keyboards & Synthesizers",
+   "image": "stage-piano.webp",
+   "children": {
+    "stage-pianos": "Stage Pianos",
+    "synthesizers": "Synthesizers"
+   }
+  },
+  "live-sound-lighting": {
+   "name": "Live Sound & Lighting",
+   "image": "pa-12.webp",
+   "children": {
+    "pa-speakers": "PA Speakers",
+    "live-mixers": "Live Mixers",
+    "stage-lighting": "Stage Lighting"
+   }
+  },
+  "dj-equipment": {
+   "name": "DJ Equipment",
+   "image": "dj-controller.webp",
+   "children": {}
+  },
+  "home-audio": {
+   "name": "Home Audio",
+   "image": "soundbar.webp",
+   "children": {
+    "portable-speakers": "Portable Speakers",
+    "home-theater": "Home Theater",
+    "turntables": "Turntables"
+   }
+  },
+  "cameras-video": {
+   "name": "Cameras & Video",
+   "image": "camera.webp",
+   "children": {}
+  },
+  "band-orchestra": {
+   "name": "Band & Orchestra",
+   "image": "trumpet.webp",
+   "children": {}
+  },
+  "cables-cases-stands": {
+   "name": "Cables, Cases & Stands",
+   "image": "cable.webp",
+   "children": {}
+  }
+ },
+ "products": [
+  {
+   "slug": "nova-s7",
+   "name": "Nova S7 Electric Guitar - Arctic Marble",
+   "brand": "Arcline",
+   "cats": [
+    "electric-guitars"
+   ],
+   "regular": 3949,
+   "sale": 2549,
+   "badge": "",
+   "short": "Roasted maple neck, stainless frets and a pair of hand-wound humbuckers.",
+   "specs": {
+    "Body": "Alder, carved top",
+    "Neck": "Roasted maple, bolt-on",
+    "Fingerboard": "Maple, 24 stainless frets",
+    "Scale length": "25.5\"",
+    "Pickups": "2 x hand-wound humbuckers",
+    "Bridge": "Fixed hardtail, 6-saddle",
+    "Finish": "Arctic Marble gloss"
+   }
+  },
+  {
+   "slug": "lc-1000",
+   "name": "SC-900 Singlecut Electric Guitar - Vintage Black",
+   "brand": "Halden",
+   "cats": [
+    "electric-guitars"
+   ],
+   "regular": 1099,
+   "sale": 849,
+   "badge": "",
+   "short": "Mahogany body, set neck and coil-split humbuckers.",
+   "specs": {
+    "Body": "Mahogany with maple cap",
+    "Neck": "Mahogany, set neck",
+    "Fingerboard": "Rosewood, 22 frets",
+    "Scale length": "24.75\"",
+    "Pickups": "2 x alnico V humbuckers",
+    "Bridge": "Tune-o-matic with stopbar",
+    "Finish": "Vintage Black"
+   }
+  },
+  {
+   "slug": "offset-jazz",
+   "name": "Offset Jazz Electric Guitar - Sonic Blue",
+   "brand": "Vantor",
+   "cats": [
+    "electric-guitars"
+   ],
+   "regular": 1299,
+   "sale": 1099,
+   "badge": "",
+   "short": "Alder offset body with single-coil pickups and a floating vibrato.",
+   "specs": {
+    "Body": "Alder offset",
+    "Neck": "Maple, C profile",
+    "Fingerboard": "Rosewood, 21 frets",
+    "Scale length": "25.5\"",
+    "Pickups": "2 x single-coil",
+    "Bridge": "Floating vibrato",
+    "Finish": "Sonic Blue nitro"
+   }
+  },
+  {
+   "slug": "dreadnought",
+   "name": "D-20 Dreadnought Acoustic Guitar - Natural",
+   "brand": "Bellwood",
+   "cats": [
+    "acoustic-guitars"
+   ],
+   "regular": 1899,
+   "sale": 1599,
+   "badge": "",
+   "short": "Solid spruce top and rosewood back for big, warm projection.",
+   "specs": {
+    "Body shape": "Dreadnought",
+    "Top": "Solid Sitka spruce",
+    "Back & sides": "Mahogany",
+    "Neck": "Mahogany",
+    "Fingerboard": "Ebony, 20 frets",
+    "Electronics": "None",
+    "Finish": "Natural satin"
+   }
+  },
+  {
+   "slug": "auditorium",
+   "name": "GA-12ce Grand Auditorium Acoustic-electric",
+   "brand": "Bellwood",
+   "cats": [
+    "acoustic-guitars"
+   ],
+   "regular": 1199,
+   "sale": 1099,
+   "badge": "Limited Edition",
+   "short": "Cutaway body with onboard preamp and tuner.",
+   "specs": {
+    "Body shape": "Grand auditorium, cutaway",
+    "Top": "Solid spruce",
+    "Back & sides": "Layered walnut",
+    "Fingerboard": "Ebony, 20 frets",
+    "Electronics": "Onboard preamp with tuner",
+    "Case": "Gig bag included"
+   }
+  },
+  {
+   "slug": "bass-4",
+   "name": "Active 4-string Electric Bass - Satin Black",
+   "brand": "Kestrel",
+   "cats": [
+    "bass-guitars"
+   ],
+   "regular": 999,
+   "sale": 799,
+   "badge": "",
+   "short": "Active 3-band EQ and a fast, satin-finished neck.",
+   "specs": {
+    "Strings": "4",
+    "Body": "Ash",
+    "Neck": "Maple, 5-piece",
+    "Scale length": "34\"",
+    "Pickups": "2 x humbucking",
+    "Electronics": "Active 3-band EQ",
+    "Finish": "Satin Black"
+   }
+  },
+  {
+   "slug": "combo-amp",
+   "name": "Club 30 1x12-inch 30-watt Tube Combo Amp",
+   "brand": "Ridgeway",
+   "cats": [
+    "guitar-amps"
+   ],
+   "regular": 1149,
+   "sale": 949,
+   "badge": "",
+   "short": "Two channels, spring reverb and a 12-inch speaker.",
+   "specs": {
+    "Type": "All-tube combo",
+    "Power": "30 watts",
+    "Speaker": "1 x 12\"",
+    "Tubes": "3 x 12AX7, 2 x EL84",
+    "Channels": "2",
+    "Effects": "Spring reverb",
+    "Weight": "42 lb"
+   }
+  },
+  {
+   "slug": "overdrive",
+   "name": "Ember Drive Overdrive Pedal",
+   "brand": "Ridgeway",
+   "cats": [
+    "pedals-effects"
+   ],
+   "regular": 69.99,
+   "sale": 54.99,
+   "badge": "",
+   "short": "Transparent overdrive with tone and level controls.",
+   "specs": {
+    "Effect type": "Overdrive",
+    "Controls": "Drive, Tone, Level",
+    "Bypass": "True bypass",
+    "Power": "9V DC or battery",
+    "Enclosure": "Die-cast aluminum"
+   }
+  },
+  {
+   "slug": "interface-x",
+   "name": "Duo X Desktop Audio Interface",
+   "brand": "Solace Audio",
+   "cats": [
+    "audio-interfaces"
+   ],
+   "regular": 1299,
+   "sale": 999,
+   "badge": "",
+   "short": "Two premium preamps, real-time DSP and studio-grade conversion.",
+   "specs": {
+    "Form factor": "Desktop",
+    "Inputs": "2 x mic/instrument combo",
+    "Outputs": "2 x line, 1 x headphone",
+    "Resolution": "24-bit / 192 kHz",
+    "Connection": "USB-C",
+    "Software": "DAW and plug-in bundle"
+   }
+  },
+  {
+   "slug": "interface-4",
+   "name": "Scout 2x2 USB-C Audio Interface",
+   "brand": "Solace Audio",
+   "cats": [
+    "audio-interfaces"
+   ],
+   "regular": 199.99,
+   "sale": 169.99,
+   "badge": "",
+   "short": "Two mic preamps and direct monitoring for home recording.",
+   "specs": {
+    "Form factor": "Desktop",
+    "Inputs": "2 x combo XLR/TRS",
+    "Outputs": "2 x TRS, 1 x headphone",
+    "Resolution": "24-bit / 192 kHz",
+    "Connection": "USB-C, bus powered"
+   }
+  },
+  {
+   "slug": "monitor-5",
+   "name": "M5 5-inch Powered Studio Monitor Pair",
+   "brand": "Monolith",
+   "cats": [
+    "studio-monitors"
+   ],
+   "regular": 449,
+   "sale": 349,
+   "badge": "",
+   "short": "Bi-amped monitors with room-tuning controls.",
+   "specs": {
+    "Woofer": "5\"",
+    "Tweeter": "1\" silk dome",
+    "Power": "2 x 50 watts",
+    "Frequency response": "45 Hz - 22 kHz",
+    "Inputs": "XLR, TRS, RCA",
+    "Quantity": "Pair"
+   }
+  },
+  {
+   "slug": "condenser",
+   "name": "C87 Large-diaphragm Condenser Microphone",
+   "brand": "Kinetic",
+   "cats": [
+    "microphones"
+   ],
+   "regular": 439,
+   "sale": 369,
+   "badge": "",
+   "short": "Switchable polar patterns for vocals and instruments.",
+   "specs": {
+    "Type": "Condenser",
+    "Diaphragm": "1\" large",
+    "Polar patterns": "Cardioid, omni, figure-8",
+    "Frequency response": "20 Hz - 20 kHz",
+    "Max SPL": "137 dB",
+    "Connector": "XLR"
+   }
+  },
+  {
+   "slug": "broadcast-mic",
+   "name": "BX7 Broadcast Dynamic Microphone",
+   "brand": "Kinetic",
+   "cats": [
+    "microphones"
+   ],
+   "regular": 399,
+   "sale": 329,
+   "badge": "",
+   "short": "Smooth, focused sound for vocals, podcasts and streaming.",
+   "specs": {
+    "Type": "Dynamic",
+    "Polar pattern": "Cardioid",
+    "Frequency response": "50 Hz - 15 kHz",
+    "Connector": "XLR",
+    "Mount": "Internal shock mount"
+   }
+  },
+  {
+   "slug": "headphones",
+   "name": "Reference 820 Closed-back Studio Headphones",
+   "brand": "Oakhill",
+   "cats": [
+    "studio-headphones"
+   ],
+   "regular": 2199.95,
+   "sale": 1699.95,
+   "badge": "",
+   "short": "Closed-back reference headphones for critical listening.",
+   "specs": {
+    "Type": "Closed-back, over-ear",
+    "Drivers": "45 mm",
+    "Frequency response": "5 Hz - 35 kHz",
+    "Impedance": "32 ohms",
+    "Cable": "Detachable, 3 m"
+   }
+  },
+  {
+   "slug": "drum-software",
+   "name": "Studio Drums 3 Virtual Drum Software",
+   "brand": "Pulsebeat",
+   "cats": [
+    "software-plugins"
+   ],
+   "regular": 399,
+   "sale": 299,
+   "badge": "",
+   "short": "Multi-sampled kits with a built-in mixer and groove library.",
+   "specs": {
+    "Type": "Virtual instrument",
+    "Formats": "VST3, AU, AAX",
+    "Kits": "12 multi-mic kits",
+    "Download size": "28 GB",
+    "Platform": "Mac, PC"
+   }
+  },
+  {
+   "slug": "pa-12",
+   "name": "F12 2000-watt 12-inch Powered Speaker",
+   "brand": "Fieldline",
+   "cats": [
+    "pa-speakers"
+   ],
+   "regular": 999.99,
+   "sale": 899.99,
+   "badge": "",
+   "short": "Lightweight powered speaker with a 3-channel mixer.",
+   "specs": {
+    "Type": "Powered speaker",
+    "Woofer": "12\"",
+    "Power": "2000 watts peak",
+    "Max SPL": "131 dB",
+    "Inputs": "2 x combo, Bluetooth",
+    "Weight": "34 lb"
+   }
+  },
+  {
+   "slug": "column-pa",
+   "name": "FC12 Column PA System",
+   "brand": "Fieldline",
+   "cats": [
+    "pa-speakers"
+   ],
+   "regular": 1999.99,
+   "sale": 0,
+   "badge": "Special Offer",
+   "short": "Column array with a 12-inch subwoofer and Bluetooth streaming.",
+   "specs": {
+    "Type": "Column array",
+    "Subwoofer": "12\"",
+    "Power": "1300 watts peak",
+    "Channels": "3-channel mixer",
+    "Bluetooth": "Yes"
+   }
+  },
+  {
+   "slug": "mixer-10",
+   "name": "MX10 10-channel Mixer with USB and FX",
+   "brand": "Mixwell",
+   "cats": [
+    "live-mixers"
+   ],
+   "regular": 324.99,
+   "sale": 243.74,
+   "badge": "",
+   "short": "Ten channels, onboard effects and USB recording.",
+   "specs": {
+    "Channels": "10",
+    "Mic preamps": "4",
+    "Effects": "100 built-in FX",
+    "USB": "2 x 2 audio interface",
+    "Phantom power": "48V"
+   }
+  },
+  {
+   "slug": "stage-box",
+   "name": "SB16 16-input Networked Stage Box",
+   "brand": "Mixwell",
+   "cats": [
+    "live-mixers"
+   ],
+   "regular": 949.99,
+   "sale": 799.99,
+   "badge": "",
+   "short": "Sixteen remote preamps over a single network cable.",
+   "specs": {
+    "Inputs": "16 mic/line",
+    "Outputs": "8 XLR",
+    "Network": "Dante, 2 x etherCON",
+    "Rack": "Stage box enclosure"
+   }
+  },
+  {
+   "slug": "led-par",
+   "name": "Par 18 RGBW LED Wash Light",
+   "brand": "Lumen",
+   "cats": [
+    "stage-lighting"
+   ],
+   "regular": 199,
+   "sale": 149,
+   "badge": "",
+   "short": "Bright RGBW wash with DMX and sound-active modes.",
+   "specs": {
+    "Light source": "18 x 10W RGBW LEDs",
+    "Beam angle": "25 degrees",
+    "Control": "DMX, auto, sound active",
+    "Power": "180 watts"
+   }
+  },
+  {
+   "slug": "wireless-mic",
+   "name": "Duo Digital Wireless Handheld System",
+   "brand": "Fieldline",
+   "cats": [
+    "wireless-systems"
+   ],
+   "regular": 1649,
+   "sale": 1485,
+   "badge": "",
+   "short": "Digital wireless with automatic frequency scanning.",
+   "specs": {
+    "Type": "Handheld system",
+    "Channels": "2",
+    "Range": "300 ft",
+    "Frequency": "2.4 GHz digital",
+    "Battery life": "10 hours"
+   }
+  },
+  {
+   "slug": "shell-pack",
+   "name": "Heritage Maple 5-piece Shell Pack - Walnut",
+   "brand": "Monarch",
+   "cats": [
+    "acoustic-drums"
+   ],
+   "regular": 7999,
+   "sale": 7499,
+   "badge": "",
+   "short": "Thin maple shells for a warm, resonant tone.",
+   "specs": {
+    "Configuration": "5-piece",
+    "Shell material": "Maple",
+    "Sizes": "22\" kick, 10\"/12\"/16\" toms, 14\" snare",
+    "Hardware": "Not included",
+    "Finish": "Walnut lacquer"
+   }
+  },
+  {
+   "slug": "e-drums",
+   "name": "E-10 Mesh Electronic Drum Kit",
+   "brand": "Monarch",
+   "cats": [
+    "electronic-drums"
+   ],
+   "regular": 899,
+   "sale": 749,
+   "badge": "",
+   "short": "Mesh heads, 300 sounds and Bluetooth audio.",
+   "specs": {
+    "Configuration": "5-piece mesh",
+    "Kits": "40 preset",
+    "Sounds": "400",
+    "Connectivity": "USB MIDI, Bluetooth audio",
+    "Includes": "Rack, kick pedal"
+   }
+  },
+  {
+   "slug": "cymbals",
+   "name": "Dark Series 4-piece Cymbal Pack",
+   "brand": "Zephyr",
+   "cats": [
+    "cymbals"
+   ],
+   "regular": 1764.95,
+   "sale": 0,
+   "badge": "Special Offer",
+   "short": "Hand-hammered B20 bronze cymbals with a dark, complex sound.",
+   "specs": {
+    "Includes": "14\" hats, 16\" crash, 20\" ride",
+    "Alloy": "B20 bronze",
+    "Finish": "Dark, unlathed"
+   }
+  },
+  {
+   "slug": "drumsticks",
+   "name": "Hickory 5A Drumsticks - Wood Tip",
+   "brand": "Monarch",
+   "cats": [
+    "drum-accessories"
+   ],
+   "regular": 16.99,
+   "sale": 14.99,
+   "badge": "",
+   "short": "Balanced hickory sticks for every style.",
+   "specs": {
+    "Size": "5A",
+    "Wood": "American hickory",
+    "Tip": "Wood, teardrop",
+    "Quantity": "1 pair"
+   }
+  },
+  {
+   "slug": "drumhead",
+   "name": "Coated Drumhead - 14 inch",
+   "brand": "Monarch",
+   "cats": [
+    "drum-accessories"
+   ],
+   "regular": 24.99,
+   "sale": 19.99,
+   "badge": "",
+   "short": "Two-ply coated head with a warm attack.",
+   "specs": {
+    "Size": "14\"",
+    "Ply": "Single, 10 mil",
+    "Finish": "Coated",
+    "Use": "Snare or tom batter"
+   }
+  },
+  {
+   "slug": "stage-piano",
+   "name": "SP-88 Stage Piano",
+   "brand": "Octave",
+   "cats": [
+    "stage-pianos"
+   ],
+   "regular": 1499,
+   "sale": 1299,
+   "badge": "",
+   "short": "Weighted 88-key action with concert grand samples.",
+   "specs": {
+    "Keys": "88 weighted, hammer action",
+    "Polyphony": "256 notes",
+    "Sounds": "Pianos, EPs, organs, strings",
+    "Outputs": "Stereo 1/4\", headphone",
+    "Connectivity": "USB MIDI"
+   }
+  },
+  {
+   "slug": "synth",
+   "name": "Sixty Analog Synthesizer",
+   "brand": "Octave",
+   "cats": [
+    "synthesizers"
+   ],
+   "regular": 1699,
+   "sale": 0,
+   "badge": "New",
+   "short": "Six-voice analog poly with a step sequencer.",
+   "specs": {
+    "Type": "Analog polyphonic",
+    "Voices": "6",
+    "Keys": "49 semi-weighted",
+    "Oscillators": "2 per voice",
+    "Effects": "Digital delay, reverb"
+   }
+  },
+  {
+   "slug": "bt-speaker",
+   "name": "Roam Plus Portable Bluetooth Speaker",
+   "brand": "Wavecrest",
+   "cats": [
+    "portable-speakers"
+   ],
+   "regular": 269,
+   "sale": 179,
+   "badge": "",
+   "short": "Rugged, waterproof speaker with 20-hour battery.",
+   "specs": {
+    "Driver": "2 x 45 mm",
+    "Battery life": "20 hours",
+    "Water resistance": "IP67",
+    "Connectivity": "Bluetooth 5.3"
+   }
+  },
+  {
+   "slug": "smart-speaker",
+   "name": "Home Ultra Wireless Smart Speaker",
+   "brand": "Wavecrest",
+   "cats": [
+    "portable-speakers"
+   ],
+   "regular": 349,
+   "sale": 299,
+   "badge": "",
+   "short": "Room-filling sound with voice control and multi-room.",
+   "specs": {
+    "Drivers": "3 x full-range, 1 x woofer",
+    "Voice assistant": "Built in",
+    "Connectivity": "Wi-Fi, Bluetooth"
+   }
+  },
+  {
+   "slug": "soundbar",
+   "name": "Cinema 5.1 Soundbar with Wireless Subwoofer",
+   "brand": "Wavecrest",
+   "cats": [
+    "home-theater"
+   ],
+   "regular": 899,
+   "sale": 699,
+   "badge": "",
+   "short": "Dolby-ready soundbar with a wireless subwoofer.",
+   "specs": {
+    "Channels": "5.1",
+    "Subwoofer": "Wireless, 8\"",
+    "Inputs": "HDMI eARC, optical",
+    "Power": "400 watts"
+   }
+  },
+  {
+   "slug": "dj-controller",
+   "name": "Deck 4 Two-deck DJ Controller",
+   "brand": "Spinline",
+   "cats": [
+    "dj-equipment"
+   ],
+   "regular": 449,
+   "sale": 379,
+   "badge": "",
+   "short": "Full-size jog wheels, performance pads and built-in sound card.",
+   "specs": {
+    "Decks": "2",
+    "Jog wheels": "6\" with display",
+    "Pads": "16 RGB performance pads",
+    "Audio": "Built-in 24-bit interface",
+    "Software": "DJ software included"
+   }
+  },
+  {
+   "slug": "turntable",
+   "name": "Belt-drive Turntable with Phono Preamp",
+   "brand": "Spinline",
+   "cats": [
+    "turntables",
+    "dj-equipment"
+   ],
+   "regular": 349,
+   "sale": 299,
+   "badge": "",
+   "short": "Switchable phono preamp and USB output.",
+   "specs": {
+    "Drive": "Belt",
+    "Speeds": "33 1/3, 45 RPM",
+    "Preamp": "Built-in, switchable",
+    "Cartridge": "Moving magnet, pre-mounted",
+    "Outputs": "RCA, USB"
+   }
+  },
+  {
+   "slug": "camera",
+   "name": "Z5 Full-frame Mirrorless Camera Kit",
+   "brand": "Apex",
+   "cats": [
+    "cameras-video"
+   ],
+   "regular": 2698,
+   "sale": 2198,
+   "badge": "",
+   "short": "4K video, in-body stabilisation and a 24-70mm lens.",
+   "specs": {
+    "Sensor": "Full-frame 24 MP",
+    "Video": "4K 60p, 10-bit",
+    "Stabilization": "5-axis in-body",
+    "Lens": "24-70 mm kit lens",
+    "Storage": "Dual SD"
+   }
+  },
+  {
+   "slug": "trumpet",
+   "name": "Student Bb Trumpet - Lacquer",
+   "brand": "Brassworks",
+   "cats": [
+    "band-orchestra"
+   ],
+   "regular": 649,
+   "sale": 549,
+   "badge": "New",
+   "short": "Free-blowing student trumpet with case.",
+   "specs": {
+    "Key": "Bb",
+    "Bore": ".460\" medium-large",
+    "Bell": "5\" yellow brass",
+    "Finish": "Clear lacquer",
+    "Includes": "Case, mouthpiece"
+   }
+  },
+  {
+   "slug": "cable",
+   "name": "Braided Instrument Cable - 20 ft",
+   "brand": "Linkcraft",
+   "cats": [
+    "cables-cases-stands"
+   ],
+   "regular": 39.99,
+   "sale": 29.99,
+   "badge": "",
+   "short": "Low-noise braided cable with gold connectors.",
+   "specs": {
+    "Length": "20 ft",
+    "Connectors": "1/4\" straight to 1/4\" right-angle",
+    "Jacket": "Braided",
+    "Warranty": "Lifetime"
+   }
+  }
+ ],
+ "groups": {
+  "top": [
+   "headphones",
+   "interface-x",
+   "nova-s7",
+   "camera"
+  ],
+  "hottest": [
+   "nova-s7",
+   "interface-x",
+   "headphones",
+   "pa-12",
+   "wireless-mic",
+   "condenser",
+   "soundbar",
+   "e-drums",
+   "stage-piano",
+   "dj-controller"
+  ],
+  "guitars": [
+   "nova-s7",
+   "lc-1000",
+   "offset-jazz",
+   "dreadnought",
+   "auditorium",
+   "bass-4",
+   "combo-amp",
+   "overdrive"
+  ],
+  "electric": [
+   "nova-s7",
+   "lc-1000",
+   "offset-jazz",
+   "bass-4"
+  ],
+  "acoustic": [
+   "dreadnought",
+   "auditorium"
+  ],
+  "amps": [
+   "combo-amp",
+   "overdrive"
+  ],
+  "studio": [
+   "interface-x",
+   "interface-4",
+   "monitor-5",
+   "condenser",
+   "broadcast-mic",
+   "headphones",
+   "drum-software"
+  ],
+  "interfaces": [
+   "interface-x",
+   "interface-4"
+  ],
+  "mics": [
+   "condenser",
+   "broadcast-mic",
+   "wireless-mic"
+  ],
+  "monitors": [
+   "monitor-5",
+   "headphones"
+  ],
+  "live": [
+   "pa-12",
+   "column-pa",
+   "mixer-10",
+   "stage-box",
+   "led-par",
+   "wireless-mic",
+   "shell-pack",
+   "e-drums",
+   "cymbals"
+  ],
+  "pa": [
+   "pa-12",
+   "column-pa",
+   "mixer-10",
+   "stage-box",
+   "led-par"
+  ],
+  "drums": [
+   "shell-pack",
+   "e-drums",
+   "cymbals",
+   "drumsticks",
+   "drumhead"
+  ],
+  "home": [
+   "bt-speaker",
+   "smart-speaker",
+   "soundbar",
+   "turntable",
+   "dj-controller",
+   "headphones"
+  ],
+  "speakers": [
+   "bt-speaker",
+   "smart-speaker",
+   "soundbar"
+  ],
+  "dj": [
+   "dj-controller",
+   "turntable"
+  ]
+ }
+}

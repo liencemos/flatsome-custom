@@ -1,0 +1,17 @@
+<div class="th-cf7">
+<div class="th-cf7__row">
+<label class="th-cf7__field">First name <abbr title="required">*</abbr>[text* first-name autocomplete:given-name]</label>
+<label class="th-cf7__field">Last name <abbr title="required">*</abbr>[text* last-name autocomplete:family-name]</label>
+</div>
+<div class="th-cf7__row">
+<label class="th-cf7__field">Email <abbr title="required">*</abbr>[email* your-email autocomplete:email]</label>
+<label class="th-cf7__field">Phone[tel your-phone autocomplete:tel]</label>
+</div>
+<div class="th-cf7__row">
+<label class="th-cf7__field">How can we help?[select topic "Product advice" "Order status" "Returns & exchanges" "Warranty & repairs" "Tech support" "Tonehaus Card" "Something else"]</label>
+<label class="th-cf7__field">Order number[text order-number placeholder "Optional"]</label>
+</div>
+<label class="th-cf7__field">Message <abbr title="required">*</abbr>[textarea* your-message x6 placeholder "Tell us about your rig, your project or your order."]</label>
+<div class="th-cf7__consent">[acceptance privacy-consent]I agree to the <a href="{{url:/privacy-policy/}}">Privacy Policy</a>.[/acceptance]</div>
+<div class="th-cf7__submit">[submit "Send Message"]<span class="th-cf7__note">We reply within one business day.</span></div>
+</div>
