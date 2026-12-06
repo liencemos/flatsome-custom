@@ -276,7 +276,8 @@ foreach ( $th_catalog['products'] as $th_index => $th_item ) {
 	}
 	$th_product->update_meta_data( '_th_badge', $th_item['badge'] );
 	// The product page shows a "Limited-time Offer" card while both fields are filled in (Custom Fields panel).
-	if ( array_intersect( $th_item['cats'], array( 'electric-guitars', 'acoustic-guitars', 'bass-guitars' ) ) && ! $th_product->get_meta( 'th_offer_title' ) ) {
+	if ( array_intersect( $th_item['cats'], array( 'electric-guitars', 'acoustic-guitars', 'bass-guitars' ) ) && ! $th_product->meta_exists( '_th_offer_seeded' ) ) {
+		$th_product->update_meta_data( '_th_offer_seeded', 1 );
 		$th_product->update_meta_data( 'th_offer_title', 'Free Tonehaus Gig Bag with this guitar' );
 		$th_product->update_meta_data( 'th_offer_text', 'Order this guitar and we add a padded Tonehaus gig bag to your shipment at no extra cost.' );
 	}
