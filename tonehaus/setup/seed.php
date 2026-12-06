@@ -350,14 +350,20 @@ th_seed_post( 'page', 'contact', 'Contact Us', th_seed_render( (string) file_get
 // Flatsome lays out and hooks into the classic cart; the default Cart block bypasses both.
 $th_cart_page = wc_get_page_id( 'cart' );
 if ( $th_cart_page > 0 && has_block( 'woocommerce/cart', $th_cart_page ) ) {
-	// Only the Cart block is swapped; anything else the merchant put on the page stays.
-	$th_blocks = parse_blocks( (string) get_post_field( 'post_content', $th_cart_page ) );
-	foreach ( $th_blocks as $th_i => $th_block ) {
-		if ( 'woocommerce/cart' === $th_block['blockName'] ) {
-			$th_blocks[ $th_i ] = array( 'blockName' => 'core/shortcode', 'attrs' => array(), 'innerBlocks' => array(), 'innerHTML' => '[woocommerce_cart]', 'innerContent' => array( '[woocommerce_cart]' ) );
+	// Only the Cart block is swapped, wherever it is nested; anything else the merchant put on the page stays.
+	$th_swap_cart = function ( $blocks ) use ( &$th_swap_cart ) {
+		foreach ( $blocks as $i => $block ) {
+			if ( 'woocommerce/cart' === $block['blockName'] ) {
+				$blocks[ $i ] = array( 'blockName' => 'core/shortcode', 'attrs' => array(), 'innerBlocks' => array(), 'innerHTML' => '[woocommerce_cart]', 'innerContent' => array( '[woocommerce_cart]' ) );
+			} elseif ( $block['innerBlocks'] ) {
+				$blocks[ $i ]['innerBlocks'] = $th_swap_cart( $block['innerBlocks'] );
+			}
 		}
-	}
-	wp_update_post( array( 'ID' => $th_cart_page, 'post_content' => serialize_blocks( $th_blocks ) ) );
+		return $blocks;
+	};
+	$th_cart_blocks = $th_swap_cart( parse_blocks( (string) get_post_field( 'post_content', $th_cart_page ) ) );
+	// wp_update_post() unslashes its input, so escaped block attributes need slashing first.
+	wp_update_post( wp_slash( array( 'ID' => $th_cart_page, 'post_content' => serialize_blocks( $th_cart_blocks ) ) ) );
 }
 
 // ---------------------------------------------------------------- Menus.
