@@ -288,36 +288,52 @@ foreach ( $th_catalog['groups'] as $th_group => $th_slugs ) {
 $th_ux      = TH_SEED_DIR . 'ux-builder/';
 $th_context = array( 'ids' => $th_ids, 'blocks' => array(), 'forms' => array() );
 
-// Contact Form 7 form, created once; later runs keep the merchant's edits.
+// Contact Form 7 forms, created once; later runs keep the merchant's edits.
+$th_forms = array(
+	'contact'       => array(
+		'title' => 'Tonehaus Contact',
+		'mail'  => array(
+			'subject'            => '[_site_title] [topic]: [first-name] [last-name]',
+			'body'               => "From: [first-name] [last-name] <[your-email]>\nPhone: [your-phone]\nTopic: [topic]\nOrder: [order-number]\n\n[your-message]\n\n-- \nSent from [_url]",
+		),
+	),
+	'cart-question' => array(
+		'title' => 'Tonehaus Cart Question',
+		'mail'  => array(
+			'subject'            => '[_site_title] Cart question from [your-email]',
+			'body'               => "From: <[your-email]>\n\n[your-question]\n\n-- \nSent from [_url]",
+		),
+	),
+);
 if ( function_exists( 'wpcf7_save_contact_form' ) ) {
-	$th_form = get_posts( array( 'post_type' => 'wpcf7_contact_form', 'post_status' => 'any', 'meta_key' => '_th_seed_form', 'meta_value' => 'contact', 'posts_per_page' => 1, 'fields' => 'ids' ) );
-	if ( ! $th_form ) {
-		$th_new = wpcf7_save_contact_form(
-			array(
-				'title' => 'Tonehaus Contact',
-				'form'  => th_seed_render( (string) file_get_contents( $th_ux . 'forms/contact.txt' ), $th_context ),
-				'mail'  => array(
-					'subject'            => '[_site_title] [topic]: [first-name] [last-name]',
-					'sender'             => '[_site_title] <wordpress@[_site_domain]>',
-					'recipient'          => '[_site_admin_email]',
-					'body'               => "From: [first-name] [last-name] <[your-email]>\nPhone: [your-phone]\nTopic: [topic]\nOrder: [order-number]\n\n[your-message]\n\n-- \nSent from [_url]",
-					'additional_headers' => 'Reply-To: [your-email]',
-					'attachments'        => '',
-					'use_html'           => false,
-					'exclude_blank'      => true,
-				),
-			)
-		);
-		if ( $th_new ) {
-			update_post_meta( $th_new->id(), '_th_seed_form', 'contact' );
-			$th_form = array( $th_new->id() );
+	foreach ( $th_forms as $th_slug => $th_spec ) {
+		$th_form = get_posts( array( 'post_type' => 'wpcf7_contact_form', 'post_status' => 'any', 'meta_key' => '_th_seed_form', 'meta_value' => $th_slug, 'posts_per_page' => 1, 'fields' => 'ids' ) );
+		if ( ! $th_form ) {
+			$th_new = wpcf7_save_contact_form(
+				array(
+					'title' => $th_spec['title'],
+					'form'  => th_seed_render( (string) file_get_contents( $th_ux . 'forms/' . $th_slug . '.txt' ), $th_context ),
+					'mail'  => $th_spec['mail'] + array(
+						'sender'             => '[_site_title] <wordpress@[_site_domain]>',
+						'recipient'          => '[_site_admin_email]',
+						'additional_headers' => 'Reply-To: [your-email]',
+						'attachments'        => '',
+						'use_html'           => false,
+						'exclude_blank'      => true,
+					),
+				)
+			);
+			if ( $th_new ) {
+				update_post_meta( $th_new->id(), '_th_seed_form', $th_slug );
+				$th_form = array( $th_new->id() );
+			}
 		}
+		$th_context['forms'][ $th_slug ] = $th_form ? (int) $th_form[0] : 0;
 	}
-	$th_context['forms']['contact'] = $th_form ? (int) $th_form[0] : 0;
 } else {
-	WP_CLI::warning( 'Contact Form 7 is not active; the Contact Us page has no form.' );
+	WP_CLI::warning( 'Contact Form 7 is not active; the Contact Us page and cart have no forms.' );
 }
-foreach ( array( 'footer' => 'Footer', 'mega-shop' => 'Mega Menu: Shop By Category' ) as $th_slug => $th_title ) {
+foreach ( array( 'footer' => 'Footer', 'mega-shop' => 'Mega Menu: Shop By Category', 'cart-help' => 'Cart: FAQ and Help' ) as $th_slug => $th_title ) {
 	$th_context['blocks'][ $th_slug ] = th_seed_post( 'blocks', $th_slug, $th_title, th_seed_render( (string) file_get_contents( $th_ux . 'blocks/' . $th_slug . '.txt' ), $th_context ) );
 }
 $th_home = th_seed_post( 'page', 'home', 'Home', th_seed_render( (string) file_get_contents( $th_ux . 'home.txt' ), $th_context ) );
@@ -330,6 +346,12 @@ if ( 'publish' === get_post_status( $th_home ) ) {
 }
 
 th_seed_post( 'page', 'contact', 'Contact Us', th_seed_render( (string) file_get_contents( $th_ux . 'pages/contact.txt' ), $th_context ) );
+
+// Flatsome lays out and hooks into the classic cart; the default Cart block bypasses both.
+$th_cart_page = wc_get_page_id( 'cart' );
+if ( $th_cart_page > 0 && has_block( 'woocommerce/cart', $th_cart_page ) ) {
+	wp_update_post( array( 'ID' => $th_cart_page, 'post_content' => '<!-- wp:shortcode -->[woocommerce_cart]<!-- /wp:shortcode -->' ) );
+}
 
 // ---------------------------------------------------------------- Menus.
 $th_menu    = wp_get_nav_menu_object( 'Tonehaus Main' );
@@ -480,6 +502,8 @@ $th_mods = array(
 	'product_layout'               => 'no-sidebar',
 	'product_image_width'          => 7,
 	'product_sticky_cart'          => 1,
+	'cart_auto_refresh'            => 1,
+	'cart_steps_numbers'           => 1,
 	'product_info_meta'            => 0,
 	'product_info_share'           => 0,
 	'related_products'             => 'slider',

@@ -1,0 +1,59 @@
+<div class="th-cart-faq">
+<h2 class="th-cart-panel__title">Frequently Asked Questions</h2>
+[accordion]
+[accordion-item title="What is your return policy?"]
+<p>Most gear can be returned within 30 days of delivery for a full refund or exchange. Start a return from your account or call your Sales Engineer and we will send a prepaid label.</p>
+[/accordion-item]
+[accordion-item title="When will I get my gear?"]
+<p>In-stock orders placed before 8 PM ET on a business day ship the same day. Most customers receive their gear in 2–4 business days; your tracking number arrives by email as soon as it ships.</p>
+[/accordion-item]
+[accordion-item title="How much is shipping?"]
+<p>Shipping is free on almost everything we sell. Expedited options and the cost of freight items such as large speakers are shown at checkout before you pay.</p>
+[/accordion-item]
+[accordion-item title="What if I'm not there to receive my delivery?"]
+<p>Most packages can be left at your door. Orders over $1,000 need a signature; the carrier will leave a notice and try again the next business day, or you can pick the package up at a local depot.</p>
+[/accordion-item]
+[accordion-item title="What if I'm tax exempt?"]
+<p>Email your exemption certificate to your Sales Engineer before you order. Once it is on file, tax is removed from every order placed under your account.</p>
+[/accordion-item]
+[accordion-item title="How do I submit a Purchase Order for my organization?"]
+<p>Schools, churches and businesses can send a purchase order to your Sales Engineer or to our email address. We confirm pricing and availability, then ship as soon as the PO is approved.</p>
+[/accordion-item]
+[accordion-item title="When will my card be charged?"]
+<p>Your card is authorized when you place the order and charged when the order ships. Backordered items are charged only when they ship.</p>
+[/accordion-item]
+[accordion-item title="What are my financing options?"]
+<p>The Tonehaus Card offers promotional financing for up to 24 months on qualifying purchases. You can apply at checkout and get a decision in seconds.</p>
+[/accordion-item]
+[accordion-item title="What happens if I'm not approved for financing?"]
+<p>You can still complete your order with a credit card, debit card or PayPal. Your cart is saved, so nothing is lost while you choose another payment method.</p>
+[/accordion-item]
+[accordion-item title="Are there fees or penalties for paying my Tonehaus Card balance early?"]
+<p>No. You can pay off your balance at any time without a prepayment fee.</p>
+[/accordion-item]
+[accordion-item title="How do I cancel or change my order?"]
+<p>Call your Sales Engineer as soon as possible. Orders that have not shipped can usually be changed or cancelled the same day.</p>
+[/accordion-item]
+[/accordion]
+</div>
+<div class="th-cart-ask">
+<h2 class="th-cart-panel__title">Can we help?</h2>
+<div class="th-cart-ask__body">
+<div class="th-cart-ask__form">
+[contact-form-7 id="{{form:cart-question}}" title="Tonehaus Cart Question" html_class="th-cf7-form"]
+<p class="th-cart-ask__call">Or call us at [th_phone]</p>
+</div>
+<div class="th-cart-ask__media">[ux_image id="{{img:engineer.webp}}" image_size="thumbnail" class="th-cart-ask__img"]</div>
+</div>
+</div>
+<div class="th-cart-why">
+<h2>Why Choose Tonehaus?</h2>
+<p class="th-cart-why__lead">Our only goal is to make you a happy musician.</p>
+<p>We want you to love the gear you buy and the help you get. Every order comes with extras you will not find anywhere else, all designed to keep you playing.</p>
+<ul class="th-cart-why__list">
+<li><strong>Free Shipping</strong>On almost everything, fast.</li>
+<li><strong>Free 2-year Warranty</strong>Covered by Tonehaus on top of the maker's.</li>
+<li><strong>Free Tech Support</strong>Real musicians, for as long as you own it.</li>
+<li><strong>Your Sales Engineer</strong>One expert who knows your rig.</li>
+</ul>
+</div>
