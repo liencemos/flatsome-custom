@@ -10,7 +10,7 @@ function th_filter_list( $key ) {
 	if ( empty( $_GET[ $key ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		return array();
 	}
-	return array_values( array_filter( array_map( 'sanitize_title', explode( ',', sanitize_text_field( wp_unslash( $_GET[ $key ] ) ) ) ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	return array_values( array_filter( array_map( 'sanitize_title', explode( ',', (string) wp_unslash( $_GET[ $key ] ) ) ) ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitize_title keeps percent-encoded slugs that sanitize_text_field would strip. // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 }
 
 // The custom price form submits both bounds; WooCommerce reads an empty max_price as 0 and matches nothing.
@@ -53,7 +53,7 @@ function th_filter_current() {
 	$out = array();
 	foreach ( array( 'th_brand', 'th_avail', 'min_price', 'max_price', 'rating_filter', 'orderby' ) as $key ) {
 		if ( isset( $_GET[ $key ] ) && '' !== $_GET[ $key ] ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-			$out[ $key ] = sanitize_text_field( wp_unslash( $_GET[ $key ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$out[ $key ] = in_array( $key, array( 'th_brand', 'th_avail', 'rating_filter' ), true ) ? implode( ',', th_filter_list( $key ) ) : sanitize_text_field( wp_unslash( $_GET[ $key ] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		}
 	}
 	return $out;
