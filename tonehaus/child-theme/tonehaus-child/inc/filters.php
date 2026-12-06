@@ -94,7 +94,11 @@ function th_filter_toggle_url( $key, $value ) {
 function th_filter_base_ids() {
 	static $ids = null;
 	if ( null === $ids ) {
-		$tax = array( array( 'taxonomy' => 'product_visibility', 'field' => 'name', 'terms' => array( 'exclude-from-catalog' ), 'operator' => 'NOT IN' ) );
+		$hidden = array( 'exclude-from-catalog' );
+		if ( 'yes' === get_option( 'woocommerce_hide_out_of_stock_items' ) ) {
+			$hidden[] = 'outofstock';
+		}
+		$tax = array( array( 'taxonomy' => 'product_visibility', 'field' => 'name', 'terms' => $hidden, 'operator' => 'NOT IN' ) );
 		if ( is_product_taxonomy() ) {
 			$term  = get_queried_object();
 			$tax[] = array( 'taxonomy' => $term->taxonomy, 'field' => 'term_id', 'terms' => $term->term_id );
