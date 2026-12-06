@@ -553,7 +553,7 @@
 .th-pdp-specs th { width: 40%; color: var(--th-ink); font-weight: 700; }
 .th-pdp-reviews .commentlist .comment-text { border-radius: var(--th-radius); background: var(--th-paper); }
 .th-pdp-reviews .star-rating { color: #f5a623; }
-.th-pdp-reviews #respond input#submit { border-radius: 99px; background: var(--th-mint); color: var(--th-black); }
+.th-pdp-reviews #respond input#submit { padding: 0 28px; border-radius: 99px; text-transform: none; background: var(--th-mint); color: var(--th-black); }
 .single-product .related { margin-top: 20px; }
 .single-product .related .product-section-title { font-size: 24px; font-weight: 800; text-transform: none; letter-spacing: 0; }
 @media (max-width: 849px) {
@@ -688,3 +688,12 @@
 @media (max-width: 549px) {
 	.th-cart-why .th-trust { margin: 20px -20px -26px; }
 }
+
+/* Typography: Lora headings and Red Hat Text body/menu come from the Flatsome theme mods; buttons use Red Hat Display. */
+.button, html button, input[type=submit], input[type=button], input[type=reset] { font-family: "Red Hat Display", sans-serif; letter-spacing: 0; }
+.woocommerce-cart .wc-proceed-to-checkout .checkout-button, .th-newsletter__button.button { display: flex; align-items: center; justify-content: center; text-align: center; }
+.th-newsletter__button.button { display: inline-flex; }
+.button, input[type=submit], input[type=button] { font-weight: 700; text-transform: none; }
+.woocommerce-cart .ux-cart-coupon input.input-text { height: 44px; padding: 0 18px; border-radius: 99px; }
+.woocommerce-cart .ux-cart-coupon .button { min-height: 44px; border: 2px solid var(--th-ink); border-radius: 99px; background: #fff; color: var(--th-ink); }
+.woocommerce-cart .ux-cart-coupon .button:hover { background: var(--th-ink); color: #fff; }
