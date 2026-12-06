@@ -76,7 +76,7 @@ function th_pdp_head() {
 		$tag = comments_open() ? 'a href="#th-reviews"' : 'span';
 		echo '<' . $tag . ' class="th-pdp-id__rating">' . wc_get_rating_html( $product->get_average_rating(), $count ) . '<span>' . esc_html( sprintf( /* translators: %d: review count. */ _n( '%d review', '%d reviews', $count, 'tonehaus' ), $count ) ) . '</span></' . strtok( $tag, ' ' ) . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
-	if ( comments_open() ) {
+	if ( comments_open() && ( 'yes' !== get_option( 'woocommerce_review_rating_verification_required' ) || wc_customer_bought_product( '', get_current_user_id(), $product->get_id() ) ) ) {
 		echo '<a class="th-pdp-id__link" href="#review_form_wrapper">' . esc_html__( 'Write your review', 'tonehaus' ) . '</a>';
 	}
 	echo '<button type="button" class="th-pdp-id__share" data-th-share data-copied="' . esc_attr__( 'Link copied', 'tonehaus' ) . '">' . esc_html__( 'Share', 'tonehaus' ) . '</button>';
