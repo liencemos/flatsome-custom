@@ -44,6 +44,8 @@ function th_setting( $key ) {
 		'phone_href' => 'tel:+18005550142',
 		'email'      => 'sales@example.com',
 		'hours'      => 'Mon–Fri 8 AM–9 PM, Sat 9 AM–7 PM ET',
+		// Tonehaus Card financing shown on the product page; 0 hides the line.
+		'finance_months' => 24,
 	);
 	$settings = apply_filters( 'th_settings', $defaults );
 	return isset( $settings[ $key ] ) ? $settings[ $key ] : null;

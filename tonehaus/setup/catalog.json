@@ -107,7 +107,16 @@
    "regular": 3949,
    "sale": 2549,
    "badge": "",
-   "short": "Roasted maple neck, stainless frets and a pair of hand-wound humbuckers."
+   "short": "Roasted maple neck, stainless frets and a pair of hand-wound humbuckers.",
+   "specs": {
+    "Body": "Alder, carved top",
+    "Neck": "Roasted maple, bolt-on",
+    "Fingerboard": "Maple, 24 stainless frets",
+    "Scale length": "25.5\"",
+    "Pickups": "2 x hand-wound humbuckers",
+    "Bridge": "Fixed hardtail, 6-saddle",
+    "Finish": "Arctic Marble gloss"
+   }
   },
   {
    "slug": "lc-1000",
@@ -119,7 +128,16 @@
    "regular": 1099,
    "sale": 849,
    "badge": "",
-   "short": "Mahogany body, set neck and coil-split humbuckers."
+   "short": "Mahogany body, set neck and coil-split humbuckers.",
+   "specs": {
+    "Body": "Mahogany with maple cap",
+    "Neck": "Mahogany, set neck",
+    "Fingerboard": "Rosewood, 22 frets",
+    "Scale length": "24.75\"",
+    "Pickups": "2 x alnico V humbuckers",
+    "Bridge": "Tune-o-matic with stopbar",
+    "Finish": "Vintage Black"
+   }
   },
   {
    "slug": "offset-jazz",
@@ -131,7 +149,16 @@
    "regular": 1299,
    "sale": 1099,
    "badge": "",
-   "short": "Alder offset body with single-coil pickups and a floating vibrato."
+   "short": "Alder offset body with single-coil pickups and a floating vibrato.",
+   "specs": {
+    "Body": "Alder offset",
+    "Neck": "Maple, C profile",
+    "Fingerboard": "Rosewood, 21 frets",
+    "Scale length": "25.5\"",
+    "Pickups": "2 x single-coil",
+    "Bridge": "Floating vibrato",
+    "Finish": "Sonic Blue nitro"
+   }
   },
   {
    "slug": "dreadnought",
@@ -143,7 +170,16 @@
    "regular": 1899,
    "sale": 1599,
    "badge": "",
-   "short": "Solid spruce top and rosewood back for big, warm projection."
+   "short": "Solid spruce top and rosewood back for big, warm projection.",
+   "specs": {
+    "Body shape": "Dreadnought",
+    "Top": "Solid Sitka spruce",
+    "Back & sides": "Mahogany",
+    "Neck": "Mahogany",
+    "Fingerboard": "Ebony, 20 frets",
+    "Electronics": "None",
+    "Finish": "Natural satin"
+   }
   },
   {
    "slug": "auditorium",
@@ -155,7 +191,15 @@
    "regular": 1199,
    "sale": 1099,
    "badge": "Limited Edition",
-   "short": "Cutaway body with onboard preamp and tuner."
+   "short": "Cutaway body with onboard preamp and tuner.",
+   "specs": {
+    "Body shape": "Grand auditorium, cutaway",
+    "Top": "Solid spruce",
+    "Back & sides": "Layered walnut",
+    "Fingerboard": "Ebony, 20 frets",
+    "Electronics": "Onboard preamp with tuner",
+    "Case": "Gig bag included"
+   }
   },
   {
    "slug": "bass-4",
@@ -167,7 +211,16 @@
    "regular": 999,
    "sale": 799,
    "badge": "",
-   "short": "Active 3-band EQ and a fast, satin-finished neck."
+   "short": "Active 3-band EQ and a fast, satin-finished neck.",
+   "specs": {
+    "Strings": "4",
+    "Body": "Ash",
+    "Neck": "Maple, 5-piece",
+    "Scale length": "34\"",
+    "Pickups": "2 x humbucking",
+    "Electronics": "Active 3-band EQ",
+    "Finish": "Satin Black"
+   }
   },
   {
    "slug": "combo-amp",
@@ -179,7 +232,16 @@
    "regular": 1149,
    "sale": 949,
    "badge": "",
-   "short": "Two channels, spring reverb and a 12-inch speaker."
+   "short": "Two channels, spring reverb and a 12-inch speaker.",
+   "specs": {
+    "Type": "All-tube combo",
+    "Power": "30 watts",
+    "Speaker": "1 x 12\"",
+    "Tubes": "3 x 12AX7, 2 x EL84",
+    "Channels": "2",
+    "Effects": "Spring reverb",
+    "Weight": "42 lb"
+   }
   },
   {
    "slug": "overdrive",
@@ -191,7 +253,14 @@
    "regular": 69.99,
    "sale": 54.99,
    "badge": "",
-   "short": "Transparent overdrive with tone and level controls."
+   "short": "Transparent overdrive with tone and level controls.",
+   "specs": {
+    "Effect type": "Overdrive",
+    "Controls": "Drive, Tone, Level",
+    "Bypass": "True bypass",
+    "Power": "9V DC or battery",
+    "Enclosure": "Die-cast aluminum"
+   }
   },
   {
    "slug": "interface-x",
@@ -203,7 +272,15 @@
    "regular": 1299,
    "sale": 999,
    "badge": "",
-   "short": "Two premium preamps, real-time DSP and studio-grade conversion."
+   "short": "Two premium preamps, real-time DSP and studio-grade conversion.",
+   "specs": {
+    "Form factor": "Desktop",
+    "Inputs": "2 x mic/instrument combo",
+    "Outputs": "2 x line, 1 x headphone",
+    "Resolution": "24-bit / 192 kHz",
+    "Connection": "USB-C",
+    "Software": "DAW and plug-in bundle"
+   }
   },
   {
    "slug": "interface-4",
@@ -215,7 +292,14 @@
    "regular": 199.99,
    "sale": 169.99,
    "badge": "",
-   "short": "Two mic preamps and direct monitoring for home recording."
+   "short": "Two mic preamps and direct monitoring for home recording.",
+   "specs": {
+    "Form factor": "Desktop",
+    "Inputs": "2 x combo XLR/TRS",
+    "Outputs": "2 x TRS, 1 x headphone",
+    "Resolution": "24-bit / 192 kHz",
+    "Connection": "USB-C, bus powered"
+   }
   },
   {
    "slug": "monitor-5",
@@ -227,7 +311,15 @@
    "regular": 449,
    "sale": 349,
    "badge": "",
-   "short": "Bi-amped monitors with room-tuning controls."
+   "short": "Bi-amped monitors with room-tuning controls.",
+   "specs": {
+    "Woofer": "5\"",
+    "Tweeter": "1\" silk dome",
+    "Power": "2 x 50 watts",
+    "Frequency response": "45 Hz - 22 kHz",
+    "Inputs": "XLR, TRS, RCA",
+    "Quantity": "Pair"
+   }
   },
   {
    "slug": "condenser",
@@ -239,7 +331,15 @@
    "regular": 439,
    "sale": 369,
    "badge": "",
-   "short": "Switchable polar patterns for vocals and instruments."
+   "short": "Switchable polar patterns for vocals and instruments.",
+   "specs": {
+    "Type": "Condenser",
+    "Diaphragm": "1\" large",
+    "Polar patterns": "Cardioid, omni, figure-8",
+    "Frequency response": "20 Hz - 20 kHz",
+    "Max SPL": "137 dB",
+    "Connector": "XLR"
+   }
   },
   {
    "slug": "broadcast-mic",
@@ -251,7 +351,14 @@
    "regular": 399,
    "sale": 329,
    "badge": "",
-   "short": "Smooth, focused sound for vocals, podcasts and streaming."
+   "short": "Smooth, focused sound for vocals, podcasts and streaming.",
+   "specs": {
+    "Type": "Dynamic",
+    "Polar pattern": "Cardioid",
+    "Frequency response": "50 Hz - 15 kHz",
+    "Connector": "XLR",
+    "Mount": "Internal shock mount"
+   }
   },
   {
    "slug": "headphones",
@@ -263,7 +370,14 @@
    "regular": 2199.95,
    "sale": 1699.95,
    "badge": "",
-   "short": "Closed-back reference headphones for critical listening."
+   "short": "Closed-back reference headphones for critical listening.",
+   "specs": {
+    "Type": "Closed-back, over-ear",
+    "Drivers": "45 mm",
+    "Frequency response": "5 Hz - 35 kHz",
+    "Impedance": "32 ohms",
+    "Cable": "Detachable, 3 m"
+   }
   },
   {
    "slug": "drum-software",
@@ -275,7 +389,14 @@
    "regular": 399,
    "sale": 299,
    "badge": "",
-   "short": "Multi-sampled kits with a built-in mixer and groove library."
+   "short": "Multi-sampled kits with a built-in mixer and groove library.",
+   "specs": {
+    "Type": "Virtual instrument",
+    "Formats": "VST3, AU, AAX",
+    "Kits": "12 multi-mic kits",
+    "Download size": "28 GB",
+    "Platform": "Mac, PC"
+   }
   },
   {
    "slug": "pa-12",
@@ -287,7 +408,15 @@
    "regular": 999.99,
    "sale": 899.99,
    "badge": "",
-   "short": "Lightweight powered speaker with a 3-channel mixer."
+   "short": "Lightweight powered speaker with a 3-channel mixer.",
+   "specs": {
+    "Type": "Powered speaker",
+    "Woofer": "12\"",
+    "Power": "2000 watts peak",
+    "Max SPL": "131 dB",
+    "Inputs": "2 x combo, Bluetooth",
+    "Weight": "34 lb"
+   }
   },
   {
    "slug": "column-pa",
@@ -299,7 +428,14 @@
    "regular": 1999.99,
    "sale": 0,
    "badge": "Special Offer",
-   "short": "Column array with a 12-inch subwoofer and Bluetooth streaming."
+   "short": "Column array with a 12-inch subwoofer and Bluetooth streaming.",
+   "specs": {
+    "Type": "Column array",
+    "Subwoofer": "12\"",
+    "Power": "1300 watts peak",
+    "Channels": "3-channel mixer",
+    "Bluetooth": "Yes"
+   }
   },
   {
    "slug": "mixer-10",
@@ -311,7 +447,14 @@
    "regular": 324.99,
    "sale": 243.74,
    "badge": "",
-   "short": "Ten channels, onboard effects and USB recording."
+   "short": "Ten channels, onboard effects and USB recording.",
+   "specs": {
+    "Channels": "10",
+    "Mic preamps": "4",
+    "Effects": "100 built-in FX",
+    "USB": "2 x 2 audio interface",
+    "Phantom power": "48V"
+   }
   },
   {
    "slug": "stage-box",
@@ -323,7 +466,13 @@
    "regular": 949.99,
    "sale": 799.99,
    "badge": "",
-   "short": "Sixteen remote preamps over a single network cable."
+   "short": "Sixteen remote preamps over a single network cable.",
+   "specs": {
+    "Inputs": "16 mic/line",
+    "Outputs": "8 XLR",
+    "Network": "Dante, 2 x etherCON",
+    "Rack": "Stage box enclosure"
+   }
   },
   {
    "slug": "led-par",
@@ -335,7 +484,13 @@
    "regular": 199,
    "sale": 149,
    "badge": "",
-   "short": "Bright RGBW wash with DMX and sound-active modes."
+   "short": "Bright RGBW wash with DMX and sound-active modes.",
+   "specs": {
+    "Light source": "18 x 10W RGBW LEDs",
+    "Beam angle": "25 degrees",
+    "Control": "DMX, auto, sound active",
+    "Power": "180 watts"
+   }
   },
   {
    "slug": "wireless-mic",
@@ -347,7 +502,14 @@
    "regular": 1649,
    "sale": 1485,
    "badge": "",
-   "short": "Digital wireless with automatic frequency scanning."
+   "short": "Digital wireless with automatic frequency scanning.",
+   "specs": {
+    "Type": "Handheld system",
+    "Channels": "2",
+    "Range": "300 ft",
+    "Frequency": "2.4 GHz digital",
+    "Battery life": "10 hours"
+   }
   },
   {
    "slug": "shell-pack",
@@ -359,7 +521,14 @@
    "regular": 7999,
    "sale": 7499,
    "badge": "",
-   "short": "Thin maple shells for a warm, resonant tone."
+   "short": "Thin maple shells for a warm, resonant tone.",
+   "specs": {
+    "Configuration": "5-piece",
+    "Shell material": "Maple",
+    "Sizes": "22\" kick, 10\"/12\"/16\" toms, 14\" snare",
+    "Hardware": "Not included",
+    "Finish": "Walnut lacquer"
+   }
   },
   {
    "slug": "e-drums",
@@ -371,7 +540,14 @@
    "regular": 899,
    "sale": 749,
    "badge": "",
-   "short": "Mesh heads, 300 sounds and Bluetooth audio."
+   "short": "Mesh heads, 300 sounds and Bluetooth audio.",
+   "specs": {
+    "Configuration": "5-piece mesh",
+    "Kits": "40 preset",
+    "Sounds": "400",
+    "Connectivity": "USB MIDI, Bluetooth audio",
+    "Includes": "Rack, kick pedal"
+   }
   },
   {
    "slug": "cymbals",
@@ -383,7 +559,12 @@
    "regular": 1764.95,
    "sale": 0,
    "badge": "Special Offer",
-   "short": "Hand-hammered B20 bronze cymbals with a dark, complex sound."
+   "short": "Hand-hammered B20 bronze cymbals with a dark, complex sound.",
+   "specs": {
+    "Includes": "14\" hats, 16\" crash, 20\" ride",
+    "Alloy": "B20 bronze",
+    "Finish": "Dark, unlathed"
+   }
   },
   {
    "slug": "drumsticks",
@@ -395,7 +576,13 @@
    "regular": 16.99,
    "sale": 14.99,
    "badge": "",
-   "short": "Balanced hickory sticks for every style."
+   "short": "Balanced hickory sticks for every style.",
+   "specs": {
+    "Size": "5A",
+    "Wood": "American hickory",
+    "Tip": "Wood, teardrop",
+    "Quantity": "1 pair"
+   }
   },
   {
    "slug": "drumhead",
@@ -407,7 +594,13 @@
    "regular": 24.99,
    "sale": 19.99,
    "badge": "",
-   "short": "Two-ply coated head with a warm attack."
+   "short": "Two-ply coated head with a warm attack.",
+   "specs": {
+    "Size": "14\"",
+    "Ply": "Single, 10 mil",
+    "Finish": "Coated",
+    "Use": "Snare or tom batter"
+   }
   },
   {
    "slug": "stage-piano",
@@ -419,7 +612,14 @@
    "regular": 1499,
    "sale": 1299,
    "badge": "",
-   "short": "Weighted 88-key action with concert grand samples."
+   "short": "Weighted 88-key action with concert grand samples.",
+   "specs": {
+    "Keys": "88 weighted, hammer action",
+    "Polyphony": "256 notes",
+    "Sounds": "Pianos, EPs, organs, strings",
+    "Outputs": "Stereo 1/4\", headphone",
+    "Connectivity": "USB MIDI"
+   }
   },
   {
    "slug": "synth",
@@ -431,7 +631,14 @@
    "regular": 1699,
    "sale": 0,
    "badge": "New",
-   "short": "Six-voice analog poly with a step sequencer."
+   "short": "Six-voice analog poly with a step sequencer.",
+   "specs": {
+    "Type": "Analog polyphonic",
+    "Voices": "6",
+    "Keys": "49 semi-weighted",
+    "Oscillators": "2 per voice",
+    "Effects": "Digital delay, reverb"
+   }
   },
   {
    "slug": "bt-speaker",
@@ -443,7 +650,13 @@
    "regular": 269,
    "sale": 179,
    "badge": "",
-   "short": "Rugged, waterproof speaker with 20-hour battery."
+   "short": "Rugged, waterproof speaker with 20-hour battery.",
+   "specs": {
+    "Driver": "2 x 45 mm",
+    "Battery life": "20 hours",
+    "Water resistance": "IP67",
+    "Connectivity": "Bluetooth 5.3"
+   }
   },
   {
    "slug": "smart-speaker",
@@ -455,7 +668,12 @@
    "regular": 349,
    "sale": 299,
    "badge": "",
-   "short": "Room-filling sound with voice control and multi-room."
+   "short": "Room-filling sound with voice control and multi-room.",
+   "specs": {
+    "Drivers": "3 x full-range, 1 x woofer",
+    "Voice assistant": "Built in",
+    "Connectivity": "Wi-Fi, Bluetooth"
+   }
   },
   {
    "slug": "soundbar",
@@ -467,7 +685,13 @@
    "regular": 899,
    "sale": 699,
    "badge": "",
-   "short": "Dolby-ready soundbar with a wireless subwoofer."
+   "short": "Dolby-ready soundbar with a wireless subwoofer.",
+   "specs": {
+    "Channels": "5.1",
+    "Subwoofer": "Wireless, 8\"",
+    "Inputs": "HDMI eARC, optical",
+    "Power": "400 watts"
+   }
   },
   {
    "slug": "dj-controller",
@@ -479,7 +703,14 @@
    "regular": 449,
    "sale": 379,
    "badge": "",
-   "short": "Full-size jog wheels, performance pads and built-in sound card."
+   "short": "Full-size jog wheels, performance pads and built-in sound card.",
+   "specs": {
+    "Decks": "2",
+    "Jog wheels": "6\" with display",
+    "Pads": "16 RGB performance pads",
+    "Audio": "Built-in 24-bit interface",
+    "Software": "DJ software included"
+   }
   },
   {
    "slug": "turntable",
@@ -492,7 +723,14 @@
    "regular": 349,
    "sale": 299,
    "badge": "",
-   "short": "Switchable phono preamp and USB output."
+   "short": "Switchable phono preamp and USB output.",
+   "specs": {
+    "Drive": "Belt",
+    "Speeds": "33 1/3, 45 RPM",
+    "Preamp": "Built-in, switchable",
+    "Cartridge": "Moving magnet, pre-mounted",
+    "Outputs": "RCA, USB"
+   }
   },
   {
    "slug": "camera",
@@ -504,7 +742,14 @@
    "regular": 2698,
    "sale": 2198,
    "badge": "",
-   "short": "4K video, in-body stabilisation and a 24-70mm lens."
+   "short": "4K video, in-body stabilisation and a 24-70mm lens.",
+   "specs": {
+    "Sensor": "Full-frame 24 MP",
+    "Video": "4K 60p, 10-bit",
+    "Stabilization": "5-axis in-body",
+    "Lens": "24-70 mm kit lens",
+    "Storage": "Dual SD"
+   }
   },
   {
    "slug": "trumpet",
@@ -516,7 +761,14 @@
    "regular": 649,
    "sale": 549,
    "badge": "New",
-   "short": "Free-blowing student trumpet with case."
+   "short": "Free-blowing student trumpet with case.",
+   "specs": {
+    "Key": "Bb",
+    "Bore": ".460\" medium-large",
+    "Bell": "5\" yellow brass",
+    "Finish": "Clear lacquer",
+    "Includes": "Case, mouthpiece"
+   }
   },
   {
    "slug": "cable",
@@ -528,7 +780,13 @@
    "regular": 39.99,
    "sale": 29.99,
    "badge": "",
-   "short": "Low-noise braided cable with gold connectors."
+   "short": "Low-noise braided cable with gold connectors.",
+   "specs": {
+    "Length": "20 ft",
+    "Connectors": "1/4\" straight to 1/4\" right-angle",
+    "Jacket": "Braided",
+    "Warranty": "Lifetime"
+   }
   }
  ],
  "groups": {

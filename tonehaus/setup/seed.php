@@ -110,6 +110,41 @@ function th_seed_post( $type, $slug, $title, $content, $extra = array() ) {
 	return (int) $id;
 }
 
+/**
+ * Gives a product a few demo reviews the first time it is seeded.
+ */
+function th_seed_reviews( $product_id, $index ) {
+	if ( get_comments( array( 'post_id' => $product_id, 'count' => true, 'status' => 'all' ) ) ) {
+		return;
+	}
+	$reviews = array(
+		array( 'Marcus T.', 5, 'Arrived perfectly set up and sounds even better than I hoped. My sales engineer checked in a week later to make sure I was happy.' ),
+		array( 'Priya S.', 5, 'Great build quality for the price. Shipping was fast and the packaging was bulletproof.' ),
+		array( 'Dan R.', 4, 'Does everything I need on stage and in the studio. Took a little time to dial in, but support walked me through it.' ),
+		array( 'Elena V.', 5, 'Second purchase from Tonehaus and the experience was just as good. Highly recommend.' ),
+	);
+	$count = 2 + $index % 3;
+	for ( $i = 0; $i < $count; $i++ ) {
+		$review = $reviews[ ( $index + $i ) % count( $reviews ) ];
+		$id     = wp_insert_comment(
+			array(
+				'comment_post_ID'      => $product_id,
+				'comment_author'       => $review[0],
+				'comment_author_email' => sanitize_title( $review[0] ) . '@example.com',
+				'comment_content'      => $review[2],
+				'comment_type'         => 'review',
+				'comment_approved'     => 1,
+				'comment_date'         => gmdate( 'Y-m-d H:i:s', strtotime( '-' . ( 3 + $index + $i * 9 ) . ' days' ) ),
+			)
+		);
+		if ( $id ) {
+			update_comment_meta( $id, 'rating', $review[1] );
+			update_comment_meta( $id, 'verified', 1 );
+		}
+	}
+	WC_Comments::clear_transients( $product_id );
+}
+
 function th_seed_render( $text, $context ) {
 	return preg_replace_callback(
 		'/\{\{(img|src|url|block|ids|form):([^}]+)\}\}/',
@@ -221,12 +256,27 @@ foreach ( $th_catalog['products'] as $th_index => $th_item ) {
 	$th_product->set_stock_status( 'instock' );
 	$th_product->set_menu_order( $th_index );
 	$th_product->set_reviews_allowed( true );
+	// Tech Specs come from visible custom attributes, so merchants edit them under Product data > Attributes.
+	$th_specs = array();
+	foreach ( isset( $th_item['specs'] ) ? $th_item['specs'] : array() as $th_label => $th_spec ) {
+		$th_attr = new WC_Product_Attribute();
+		$th_attr->set_name( $th_label );
+		$th_attr->set_options( array( $th_spec ) );
+		$th_attr->set_position( count( $th_specs ) );
+		$th_attr->set_visible( true );
+		$th_attr->set_variation( false );
+		$th_specs[ sanitize_title( $th_label ) ] = $th_attr;
+	}
+	if ( $th_specs ) {
+		$th_product->set_attributes( $th_specs );
+	}
 	$th_product->update_meta_data( '_th_badge', $th_item['badge'] );
 	$th_product->update_meta_data( '_th_seed', 1 );
 	$th_id = $th_product->save();
 	if ( $th_has_brands ) {
 		wp_set_object_terms( $th_id, array( th_seed_term( 'product_brand', $th_item['brand'] ) ), 'product_brand' );
 	}
+	th_seed_reviews( $th_id, $th_index );
 	$th_ids['all'][]                 = $th_id;
 	$th_by_slug[ $th_item['slug'] ] = $th_id;
 }
@@ -427,7 +477,16 @@ $th_mods = array(
 	'products_pr_page'             => 24,
 	'flatsome_lightbox'            => 1,
 	'lazy_load_images'             => 0,
+	'product_layout'               => 'no-sidebar',
+	'product_image_width'          => 7,
+	'product_sticky_cart'          => 1,
+	'product_info_meta'            => 0,
+	'product_info_share'           => 0,
+	'related_products'             => 'slider',
+	'related_products_pr_row'      => 5,
 );
+// The product page's "Talk to an expert" card.
+update_option( 'th_expert_image', th_seed_asset( 'engineer.webp' ) );
 foreach ( $th_mods as $th_key => $th_value ) {
 	set_theme_mod( $th_key, $th_value );
 }
