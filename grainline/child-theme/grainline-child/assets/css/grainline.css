@@ -20,11 +20,15 @@
 	--gl-red: #892100;
 	--gl-focus: #2945B8;
 	--gl-radius: 10px;
-	--gl-display: "Red Hat Display", sans-serif;
-	--gl-serif: "Lora", Georgia, serif;
+	--gl-display: "Red Hat Display", "Grainline Display Fallback", sans-serif;
+	--gl-serif: "Lora", "Grainline Serif Fallback", Georgia, serif;
+	--gl-text: "Red Hat Text", "Grainline Text Fallback", sans-serif;
 }
 
 .gl-store { font-size: 14px; line-height: 1.4; }
+body.gl-font-texts, .gl-font-nav .nav > li > a, .gl-font-nav .mobile-sidebar-levels-2 .nav > li > ul > li > a { font-family: var(--gl-text); }
+.gl-font-headings :is(h1, h2, h3, h4, h5, h6, .heading-font),
+.gl-font-headings .off-canvas-center .nav-sidebar.nav-vertical > li > a, .gl-font-alt .alt-font { font-family: var(--gl-serif); }
 .gl-store :is(.button, button[type="submit"], input[type="submit"]):not(.plus, .minus) { font-family: var(--gl-display); }
 .gl-store .gl-footer, .gl-store .gl-ticker { --gl-focus: var(--gl-accent); }
 .gl-store :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--gl-focus); outline-offset: 3px; }
@@ -407,6 +411,7 @@
 
 /* ---------- Product page ---------- */
 /* Opt-in Product Layout */
+.section.gl-pdp-layout { padding-block: 0; }
 .gl-pdp-layout .gl-pdp-main { width: calc(100% - 60px); padding-top: 20px; }
 .gl-pdp-layout .gl-pdp-main > .col { padding-inline: 15px; }
 .gl-pdp-layout .gl-pdp-media > .col-inner { position: sticky; top: 105px; }

@@ -30,6 +30,9 @@ add_action(
 add_filter(
 	'wp_preload_resources',
 	function ( $resources ) {
+		if ( 'Red Hat Text' !== ( get_theme_mod( 'type_texts' )['font-family'] ?? '' ) ) {
+			return $resources;
+		}
 		$resources[] = array(
 			'href'        => GL_URL . '/assets/fonts/red-hat-text-latin.woff2',
 			'as'          => 'font',
@@ -76,6 +79,16 @@ add_filter(
 	'body_class',
 	function ( $classes ) {
 		$classes[] = 'gl-store';
+		foreach ( array(
+			'texts'    => 'Red Hat Text',
+			'nav'      => 'Red Hat Text',
+			'headings' => 'Lora',
+			'alt'      => 'Lora',
+		) as $role => $family ) {
+			if ( $family === ( get_theme_mod( 'type_' . $role )['font-family'] ?? '' ) ) {
+				$classes[] = 'gl-font-' . $role;
+			}
+		}
 		return $classes;
 	}
 );
