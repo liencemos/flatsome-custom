@@ -84,8 +84,10 @@ function th_pdp_price() {
 function th_pdp_promises() {
 	global $product;
 	$items = array();
-	if ( $product->is_in_stock() ) {
+	if ( 'instock' === $product->get_stock_status() ) {
 		$items[] = array( 'in-stock', __( 'In Stock', 'tonehaus' ), __( 'Order today and it ships the same business day.', 'tonehaus' ) );
+	} elseif ( $product->is_on_backorder() ) {
+		$items[] = array( 'backorder', __( 'Available on Backorder', 'tonehaus' ), __( 'Order now and it ships as soon as it arrives.', 'tonehaus' ) );
 	} else {
 		$items[] = array( 'backorder', __( 'Out of Stock', 'tonehaus' ), __( 'Call us for the next available date.', 'tonehaus' ) );
 	}
