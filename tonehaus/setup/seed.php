@@ -129,6 +129,10 @@ function th_seed_render( $text, $context ) {
 							return esc_url( home_url( '/' . $shop_uri . '/' ) );
 						}
 					}
+					// Policy links follow the page chosen under Settings > Privacy once it is published.
+					if ( '/privacy-policy/' === $value && get_privacy_policy_url() ) {
+						return esc_url( get_privacy_policy_url() );
+					}
 					return esc_url( home_url( $value ) );
 				case 'block':
 					return isset( $context['blocks'][ $value ] ) ? (string) $context['blocks'][ $value ] : '0';
@@ -241,7 +245,7 @@ if ( function_exists( 'wpcf7_save_contact_form' ) ) {
 		$th_new = wpcf7_save_contact_form(
 			array(
 				'title' => 'Tonehaus Contact',
-				'form'  => (string) file_get_contents( $th_ux . 'forms/contact.txt' ),
+				'form'  => th_seed_render( (string) file_get_contents( $th_ux . 'forms/contact.txt' ), $th_context ),
 				'mail'  => array(
 					'subject'            => '[_site_title] [topic]: [first-name] [last-name]',
 					'sender'             => '[_site_title] <wordpress@[_site_domain]>',
