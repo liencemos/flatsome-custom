@@ -311,6 +311,9 @@ foreach ( $th_catalog['products'] as $th_item ) {
 	$th_acc = isset( $th_accessories[ $th_root ] ) ? $th_accessories[ $th_root ] : array( 'cable', 'bt-speaker' );
 	$th_acc = array_diff( $th_acc, array( $th_item['slug'] ) );
 	$th_product = wc_get_product( $th_by_slug[ $th_item['slug'] ] );
+	if ( $th_product->get_cross_sell_ids() ) {
+		continue;
+	}
 	$th_product->set_cross_sell_ids( array_values( array_intersect_key( $th_by_slug, array_flip( $th_acc ) ) ) );
 	$th_product->save();
 }
