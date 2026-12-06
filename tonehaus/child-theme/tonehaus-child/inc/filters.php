@@ -165,7 +165,7 @@ function th_filter_render() {
 	if ( $parent >= 0 ) {
 		$items = array();
 		foreach ( get_terms( array( 'taxonomy' => 'product_cat', 'parent' => $parent, 'hide_empty' => true, 'exclude' => array( (int) get_option( 'default_product_cat' ) ) ) ) as $term ) {
-			$items[] = th_filter_option( get_term_link( $term ), esc_html( $term->name ), $term->count, false );
+			$items[] = th_filter_option( add_query_arg( array_map( 'rawurlencode', $current ), get_term_link( $term ) ), esc_html( $term->name ), $term->count, false );
 		}
 		$html .= th_filter_group( __( 'Category', 'tonehaus' ), $items );
 	}
