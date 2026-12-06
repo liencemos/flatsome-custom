@@ -350,7 +350,14 @@ th_seed_post( 'page', 'contact', 'Contact Us', th_seed_render( (string) file_get
 // Flatsome lays out and hooks into the classic cart; the default Cart block bypasses both.
 $th_cart_page = wc_get_page_id( 'cart' );
 if ( $th_cart_page > 0 && has_block( 'woocommerce/cart', $th_cart_page ) ) {
-	wp_update_post( array( 'ID' => $th_cart_page, 'post_content' => '<!-- wp:shortcode -->[woocommerce_cart]<!-- /wp:shortcode -->' ) );
+	// Only the Cart block is swapped; anything else the merchant put on the page stays.
+	$th_blocks = parse_blocks( (string) get_post_field( 'post_content', $th_cart_page ) );
+	foreach ( $th_blocks as $th_i => $th_block ) {
+		if ( 'woocommerce/cart' === $th_block['blockName'] ) {
+			$th_blocks[ $th_i ] = array( 'blockName' => 'core/shortcode', 'attrs' => array(), 'innerBlocks' => array(), 'innerHTML' => '[woocommerce_cart]', 'innerContent' => array( '[woocommerce_cart]' ) );
+		}
+	}
+	wp_update_post( array( 'ID' => $th_cart_page, 'post_content' => serialize_blocks( $th_blocks ) ) );
 }
 
 // ---------------------------------------------------------------- Menus.
