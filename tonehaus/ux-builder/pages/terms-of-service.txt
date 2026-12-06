@@ -1,0 +1,54 @@
+[section class="th-doc" bg_color="#f2f1ef" padding="48px" padding__sm="16px"]
+[row style="collapse" class="th-doc__card"]
+[col span="4" span__md="12" span__sm="12" class="th-doc__side"]
+<p class="th-doc__eyebrow">Tonehaus Policies</p>
+<h1>Terms of Use</h1>
+<p class="th-doc__sub">The rules for using the Tonehaus website and placing orders.</p>
+<p class="th-doc__updated">Last updated: December 2026</p>
+<p class="th-doc__label">On this page</p>
+<ul class="th-doc__toc">
+<li><a href="#acceptance-of-terms">Acceptance of Terms</a></li>
+<li><a href="#accounts">Accounts</a></li>
+<li><a href="#products-pricing-and-availability">Products, Pricing and Availability</a></li>
+<li><a href="#orders-and-payment">Orders and Payment</a></li>
+<li><a href="#shipping-returns-and-warranty">Shipping, Returns and Warranty</a></li>
+<li><a href="#reviews-and-content-you-submit">Reviews and Content You Submit</a></li>
+<li><a href="#intellectual-property">Intellectual Property</a></li>
+<li><a href="#limitation-of-liability">Limitation of Liability</a></li>
+<li><a href="#changes-and-contact">Changes and Contact</a></li>
+</ul>
+<p class="th-doc__label">More policies</p>
+<ul class="th-doc__nav">
+<li><a href="{{url:/privacy-policy/}}">Privacy Policy</a></li>
+<li class="is-current"><a href="{{url:/terms-of-service/}}">Terms of Use</a></li>
+<li><a href="{{url:/shipping/}}">Shipping Policy</a></li>
+<li><a href="{{url:/returns/}}">Returns &amp; Refunds</a></li>
+<li><a href="{{url:/warranty/}}">Warranty &amp; Repairs</a></li>
+<li><a href="{{url:/financing/}}">Financing</a></li>
+<li><a href="{{url:/accessibility/}}">Accessibility</a></li>
+</ul>
+[/col]
+[col span="8" span__md="12" span__sm="12" class="th-doc__body"]
+<p class="th-doc__note">Template text for the demo store. Replace it with your own policy and have it reviewed before launch.</p>
+<h2 id="acceptance-of-terms">Acceptance of Terms</h2>
+<p>By using the Tonehaus website or placing an order, you agree to these Terms of Use and to our <a href="{{url:/privacy-policy/}}">Privacy Policy</a>. If you do not agree, please do not use the site.</p>
+<h2 id="accounts">Accounts</h2>
+<p>You are responsible for keeping your account password safe and for activity under your account. Tell us right away if you think your account has been used without permission.</p>
+<h2 id="products-pricing-and-availability">Products, Pricing and Availability</h2>
+<ul><li>We try to show products, colors and specs accurately, but finishes and wood grain vary from the photos.</li><li>Prices and availability can change without notice. If a product is listed at a wrong price, we may cancel the order and refund you.</li><li>We may limit quantities per customer.</li></ul>
+<h2 id="orders-and-payment">Orders and Payment</h2>
+<p>Your order is an offer to buy. We accept it when we ship the item. Payment is charged when the order is placed or shipped, depending on the payment method. Financing is subject to approval by our financing partner.</p>
+<h2 id="shipping-returns-and-warranty">Shipping, Returns and Warranty</h2>
+<p>Delivery, returns and warranty coverage are described in our <a href="{{url:/shipping/}}">Shipping Policy</a>, <a href="{{url:/returns/}}">Returns &amp; Refunds</a> and <a href="{{url:/warranty/}}">Warranty &amp; Repairs</a> pages, which form part of these terms.</p>
+<h2 id="reviews-and-content-you-submit">Reviews and Content You Submit</h2>
+<p>When you post a review or question, you give Tonehaus permission to show it on the site. Do not post content that is false, offensive, or that you do not have the right to share. We may remove content that breaks these rules.</p>
+<h2 id="intellectual-property">Intellectual Property</h2>
+<p>The Tonehaus name, logo, photos, text and design belong to Tonehaus or its suppliers. Brand names and product names belong to their owners.</p>
+<h2 id="limitation-of-liability">Limitation of Liability</h2>
+<p>To the extent allowed by law, Tonehaus is not liable for indirect or consequential losses arising from use of the site or products. Nothing in these terms limits rights you have under consumer law.</p>
+<h2 id="changes-and-contact">Changes and Contact</h2>
+<p>We may update these terms. Changes apply from the date shown at the top of this page. Questions? <a href="{{url:/contact/}}">Contact us</a>.</p>
+<div class="th-doc__help"><div><h3>Still have questions?</h3><p>Our team is here to help, seven days a week.</p></div><p>[th_phone] <a class="button th-btn-mint" href="{{url:/contact/}}">Contact Us</a></p></div>
+[/col]
+[/row]
+[/section]

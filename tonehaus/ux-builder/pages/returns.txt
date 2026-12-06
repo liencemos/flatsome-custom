@@ -1,0 +1,45 @@
+[section class="th-doc" bg_color="#f2f1ef" padding="48px" padding__sm="16px"]
+[row style="collapse" class="th-doc__card"]
+[col span="4" span__md="12" span__sm="12" class="th-doc__side"]
+<p class="th-doc__eyebrow">Tonehaus Policies</p>
+<h1>Returns &amp; Refunds</h1>
+<p class="th-doc__sub">How to return or exchange gear, and when you get your money back.</p>
+<p class="th-doc__updated">Last updated: December 2026</p>
+<p class="th-doc__label">On this page</p>
+<ul class="th-doc__toc">
+<li><a href="#30-day-return-policy">30-Day Return Policy</a></li>
+<li><a href="#how-to-start-a-return">How to Start a Return</a></li>
+<li><a href="#refunds">Refunds</a></li>
+<li><a href="#exchanges">Exchanges</a></li>
+<li><a href="#non-returnable-items">Non-returnable Items</a></li>
+<li><a href="#restocking-fees">Restocking Fees</a></li>
+</ul>
+<p class="th-doc__label">More policies</p>
+<ul class="th-doc__nav">
+<li><a href="{{url:/privacy-policy/}}">Privacy Policy</a></li>
+<li><a href="{{url:/terms-of-service/}}">Terms of Use</a></li>
+<li><a href="{{url:/shipping/}}">Shipping Policy</a></li>
+<li class="is-current"><a href="{{url:/returns/}}">Returns &amp; Refunds</a></li>
+<li><a href="{{url:/warranty/}}">Warranty &amp; Repairs</a></li>
+<li><a href="{{url:/financing/}}">Financing</a></li>
+<li><a href="{{url:/accessibility/}}">Accessibility</a></li>
+</ul>
+[/col]
+[col span="8" span__md="12" span__sm="12" class="th-doc__body"]
+<p class="th-doc__note">Template text for the demo store. Replace it with your own policy and have it reviewed before launch.</p>
+<h2 id="30-day-return-policy">30-Day Return Policy</h2>
+<p>If you are not happy with your purchase, you can return most items within 30 days of delivery for a refund or exchange. Items must be in like-new condition, with all accessories, manuals and original packaging.</p>
+<h2 id="how-to-start-a-return">How to Start a Return</h2>
+<ol><li>Go to <a href="{{url:/my-account/orders/}}">My Account &gt; Orders</a> or <a href="{{url:/contact/}}">contact us</a> with your order number.</li><li>We email a return authorization and shipping label.</li><li>Pack the item in its original box and drop it off with the carrier.</li></ol><p>Returns without an authorization may be delayed.</p>
+<h2 id="refunds">Refunds</h2>
+<p>We inspect returned items within 3 business days of arrival and refund the original payment method. Your bank may take 5–10 business days to show the refund. Original shipping charges are not refunded unless the return is due to our error.</p>
+<h2 id="exchanges">Exchanges</h2>
+<p>Want a different color or model? Start a return and tell us what you would like instead. We ship the replacement once the original is on its way back.</p>
+<h2 id="non-returnable-items">Non-returnable Items</h2>
+<ul><li>Opened strings, drumheads, reeds, earbuds and in-ear monitors, for hygiene reasons.</li><li>Software, downloadable content and registered software licenses.</li><li>Gift cards.</li><li>Custom-ordered or personalized items.</li><li>Items damaged by misuse or missing parts.</li></ul>
+<h2 id="restocking-fees">Restocking Fees</h2>
+<p>Items returned used, scratched or without the original packaging may have a restocking fee of up to 15%. We will tell you before the refund is issued.</p>
+<div class="th-doc__help"><div><h3>Still have questions?</h3><p>Our team is here to help, seven days a week.</p></div><p>[th_phone] <a class="button th-btn-mint" href="{{url:/contact/}}">Contact Us</a></p></div>
+[/col]
+[/row]
+[/section]

@@ -77,8 +77,8 @@ function th_seed_term( $taxonomy, $name, $slug = '', $args = array() ) {
  * Create or refresh a page / UX Block unless the merchant has edited it.
  */
 function th_seed_post( $type, $slug, $title, $content, $extra = array() ) {
-	// get_page_by_path() also matches attachments, so look the slug up for this post type only.
-	$found    = get_posts( array( 'post_type' => $type, 'name' => $slug, 'post_status' => 'any', 'posts_per_page' => 1 ) );
+	// get_page_by_path() also matches attachments, so look the slug up for this post type only. 'any' skips drafts when no user is logged in, so list the statuses.
+	$found    = get_posts( array( 'post_type' => $type, 'name' => $slug, 'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future' ), 'posts_per_page' => 1 ) );
 	$existing = $found ? $found[0] : null;
 	if ( $existing ) {
 		$seeded = get_post_meta( $existing->ID, '_th_seed_hash', true );
@@ -347,7 +347,7 @@ $th_forms = array(
 );
 if ( function_exists( 'wpcf7_save_contact_form' ) ) {
 	foreach ( $th_forms as $th_slug => $th_spec ) {
-		$th_form = get_posts( array( 'post_type' => 'wpcf7_contact_form', 'post_status' => 'any', 'meta_key' => '_th_seed_form', 'meta_value' => $th_slug, 'posts_per_page' => 1, 'fields' => 'ids' ) );
+		$th_form = get_posts( array( 'post_type' => 'wpcf7_contact_form', 'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future' ), 'meta_key' => '_th_seed_form', 'meta_value' => $th_slug, 'posts_per_page' => 1, 'fields' => 'ids' ) );
 		if ( ! $th_form ) {
 			$th_new = wpcf7_save_contact_form(
 				array(
@@ -387,6 +387,28 @@ if ( 'publish' === get_post_status( $th_home ) ) {
 
 th_seed_post( 'page', 'contact', 'Contact Us', th_seed_render( (string) file_get_contents( $th_ux . 'pages/contact.txt' ), $th_context ) );
 th_seed_post( 'page', 'help', 'Help Center', th_seed_render( (string) file_get_contents( $th_ux . 'pages/help.txt' ), $th_context ) );
+
+$th_policies = array(
+	'privacy-policy'   => 'Privacy Policy',
+	'terms-of-service' => 'Terms of Use',
+	'shipping'         => 'Shipping Policy',
+	'returns'          => 'Returns & Refunds',
+	'warranty'         => 'Warranty & Repairs',
+	'financing'        => 'Financing',
+	'accessibility'    => 'Accessibility',
+);
+foreach ( $th_policies as $th_slug => $th_title ) {
+	$th_found = get_posts( array( 'post_type' => 'page', 'name' => $th_slug, 'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future' ), 'posts_per_page' => 1 ) );
+	// WordPress installs an unpublished Privacy Policy draft with its own suggested text; only that untouched draft is replaced and published.
+	$th_wp_draft = 'privacy-policy' === $th_slug && $th_found && 'draft' === $th_found[0]->post_status && ! get_post_meta( $th_found[0]->ID, '_th_seed_hash', true ) && false !== strpos( $th_found[0]->post_content, 'Suggested text:' );
+	$th_page     = th_seed_post( 'page', $th_slug, $th_title, th_seed_render( (string) file_get_contents( $th_ux . "pages/$th_slug.txt" ), $th_context ), array( 'force' => $th_wp_draft ) );
+	if ( $th_wp_draft ) {
+		wp_update_post( array( 'ID' => $th_page, 'post_status' => 'publish' ) );
+	}
+	if ( 'privacy-policy' === $th_slug && 'publish' === get_post_status( $th_page ) && 'publish' !== get_post_status( (int) get_option( 'wp_page_for_privacy_policy' ) ) ) {
+		update_option( 'wp_page_for_privacy_policy', $th_page );
+	}
+}
 
 // Flatsome lays out and hooks into the classic cart; the default Cart block bypasses both.
 $th_cart_page = wc_get_page_id( 'cart' );
@@ -589,4 +611,16 @@ $th_cod = get_option( 'woocommerce_cod_settings', array() );
 update_option( 'woocommerce_cod_settings', array_merge( is_array( $th_cod ) ? $th_cod : array(), array( 'enabled' => 'yes', 'title' => 'Cash on delivery (demo)' ) ) );
 
 flush_rewrite_rules();
+// Shop sidebar: add the "Refine Your Search" filters only when the merchant has not set up the sidebar.
+$th_sidebars = wp_get_sidebars_widgets();
+if ( empty( $th_sidebars['shop-sidebar'] ) ) {
+	$th_widgets                = (array) get_option( 'widget_th_refine', array() );
+	$th_widget_id              = max( array_merge( array( 1 ), array_filter( array_keys( $th_widgets ), 'is_int' ) ) ) + 1;
+	$th_widgets[ $th_widget_id ] = array();
+	$th_widgets['_multiwidget']  = 1;
+	update_option( 'widget_th_refine', $th_widgets );
+	$th_sidebars['shop-sidebar'] = array( 'th_refine-' . $th_widget_id );
+	wp_set_sidebars_widgets( $th_sidebars );
+}
+
 WP_CLI::success( sprintf( 'Tonehaus demo seeded: %d products, %d UX Blocks.', count( $th_ids['all'] ), count( $th_context['blocks'] ) ) );

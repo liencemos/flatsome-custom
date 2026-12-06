@@ -53,8 +53,8 @@
 <h3>Quick Help</h3>
 <ul>
 <li><a href="{{url:/my-account/orders/}}">Track an order</a></li>
-<li><a href="{{url:/help/}}#returns">Start a return</a></li>
-<li><a href="{{url:/help/}}#service">Warranty &amp; repairs</a></li>
+<li><a href="{{url:/returns/}}">Start a return</a></li>
+<li><a href="{{url:/warranty/}}">Warranty &amp; repairs</a></li>
 <li><a href="{{url:/financing/}}">Tonehaus Card &amp; financing</a></li>
 <li><a href="{{url:/help/}}">Help Center</a></li>
 </ul>

@@ -25,9 +25,9 @@
 <ul>
 <li><a href="{{url:/help/}}">Help Center</a></li>
 <li><a href="{{url:/my-account/orders/}}">Order Status</a></li>
-<li><a href="{{url:/help/}}#shipping">Shipping Information</a></li>
-<li><a href="{{url:/help/}}#returns">Returns &amp; Exchanges</a></li>
-<li><a href="{{url:/help/}}#service">Warranty &amp; Repairs</a></li>
+<li><a href="{{url:/shipping/}}">Shipping Information</a></li>
+<li><a href="{{url:/returns/}}">Returns &amp; Exchanges</a></li>
+<li><a href="{{url:/warranty/}}">Warranty &amp; Repairs</a></li>
 <li><a href="{{url:/contact/}}">Contact Us</a></li>
 </ul>
 [/col]
