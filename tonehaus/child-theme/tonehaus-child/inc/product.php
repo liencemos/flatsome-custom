@@ -62,7 +62,7 @@ function th_pdp_price() {
 	global $product;
 	echo '<div class="th-pdp-price">';
 	if ( $product->is_type( 'simple' ) && $product->is_on_sale() ) {
-		echo '<p class="th-pdp-price__now">' . wc_price( wc_get_price_to_display( $product ) ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<p class="th-pdp-price__now">' . wc_price( wc_get_price_to_display( $product ) ) . $product->get_price_suffix() . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo '<p class="th-pdp-price__was">' . esc_html__( 'List Price:', 'tonehaus' ) . ' <del>' . wc_price( wc_get_price_to_display( $product, array( 'price' => $product->get_regular_price() ) ) ) . '</del>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		echo ' <span class="th-pdp-price__save">' . esc_html( sprintf( /* translators: %s: amount saved. */ __( 'You save %s', 'tonehaus' ), wp_strip_all_tags( wc_price( th_product_saving( $product ) ) ) ) ) . '</span></p>';
 	} else {
