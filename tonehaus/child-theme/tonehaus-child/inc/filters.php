@@ -110,7 +110,7 @@ function th_filter_lookup() {
 	if ( ! $ids ) {
 		return array();
 	}
-	return $wpdb->get_results( "SELECT product_id, min_price, stock_status, average_rating FROM {$wpdb->wc_product_meta_lookup} WHERE product_id IN (" . implode( ',', $ids ) . ')' ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
+	return $wpdb->get_results( "SELECT product_id, min_price, max_price, stock_status, average_rating FROM {$wpdb->wc_product_meta_lookup} WHERE product_id IN (" . implode( ',', $ids ) . ')' ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery
 }
 
 function th_filter_option( $url, $label, $count, $on, $radio = false ) {
@@ -199,7 +199,8 @@ function th_filter_render() {
 	foreach ( th_filter_ranges() as $range ) {
 		$count = 0;
 		foreach ( $rows as $row ) {
-			$count += (float) $row->min_price >= $range[0] && ( '' === $range[1] || (float) $row->min_price < $range[1] ) ? 1 : 0;
+			// Same overlap test as WooCommerce's price filter, so a variable product counts in every range it reaches.
+			$count += (float) $row->max_price >= $range[0] && ( '' === $range[1] || (float) $row->min_price <= $range[1] ) ? 1 : 0;
 		}
 		if ( ! $count ) {
 			continue;
