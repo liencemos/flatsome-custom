@@ -130,6 +130,8 @@
 		}
 		if ( main.classList.contains( 'disabled' ) || main.form.classList.contains( 'variations_form' ) ) {
 			main.form.scrollIntoView( { behavior: 'smooth', block: 'center' } );
+			var field = main.form.querySelector( 'select, input:not([type=hidden])' ) || main;
+			field.focus( { preventScroll: true } );
 		} else {
 			main.click();
 		}
