@@ -70,7 +70,8 @@ function th_pdp_price() {
 	}
 	$months = (int) th_setting( 'finance_months' );
 	$price  = (float) wc_get_price_to_display( $product );
-	if ( $months > 0 && $price >= 199 ) {
+	// Variable products change price per variation, so a single monthly quote would be wrong.
+	if ( $months > 0 && $price >= 199 && ! $product->is_type( 'variable' ) ) {
 		echo '<p class="th-pdp-price__finance">' . sprintf(
 			/* translators: 1: monthly payment, 2: number of months. */
 			esc_html__( 'or %1$s/mo for %2$d months with the Tonehaus Card', 'tonehaus' ),
