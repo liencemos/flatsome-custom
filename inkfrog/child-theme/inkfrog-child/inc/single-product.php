@@ -8,7 +8,7 @@ defined( 'ABSPATH' ) || exit;
 add_action(
 	'wp',
 	function () {
-		if ( ! is_product() ) {
+		if ( ! function_exists( 'is_product' ) || ! is_product() ) {
 			return;
 		}
 		remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_rating', 10 );
@@ -36,7 +36,7 @@ add_action(
 		}
 		if ( $product->get_review_count() ) {
 			printf(
-				'<a class="if-byline__rating" href="#reviews">%s <span>%s (%s Reviews)</span></a>',
+				'<a class="if-byline__rating woocommerce-review-link" href="#reviews">%s <span>%s (%s Reviews)</span></a>',
 				wc_get_rating_html( $product->get_average_rating(), $product->get_review_count() ), // phpcs:ignore WordPress.Security.EscapeOutput
 				esc_html( number_format( (float) $product->get_average_rating(), 1 ) ),
 				esc_html( number_format_i18n( $product->get_review_count() ) )
@@ -214,7 +214,7 @@ add_filter(
 				),
 			)
 		);
-		return array_values( array_unique( array_merge( $same_artist, $related ) ) );
+		return $same_artist ? $same_artist : $related;
 	},
 	10,
 	3
@@ -223,7 +223,9 @@ add_filter(
 add_filter(
 	'woocommerce_product_related_products_heading',
 	function ( $heading ) {
-		$artist = is_product() ? if_product_artist( get_queried_object_id() ) : null;
-		return $artist ? sprintf( __( 'More from %s', 'inkfrog' ), $artist->name ) : $heading;
+		$product_id = get_queried_object_id();
+		$artist     = is_product() ? if_product_artist( $product_id ) : null;
+		$has_more   = $artist && count( get_objects_in_term( $artist->term_id, IF_ARTIST_TAX ) ) > 1;
+		return $has_more ? sprintf( __( 'More from %s', 'inkfrog' ), $artist->name ) : $heading;
 	}
 );
