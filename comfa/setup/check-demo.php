@@ -155,6 +155,10 @@ if ( $cf_home_demo && 1 === preg_match_all( '~\[section\s+class="cf-hero"(?:\s[^
 	$cf_expect( $cf_demo_collections && $cf_demo_closing && sprintf( "%s\n\n[block id=\"%d\"]\n\n%s\n\n[block id=\"%d\"]", $cf_demo_hero_shortcode, $cf_demo_collections->ID, ltrim( $cf_home_content ), $cf_demo_closing->ID ) === $cf_home_demo->post_content, 'Home Demo must keep the full homepage body when it cannot identify the original hero.' );
 }
 $cf_expect( $cf_demo_footer && has_shortcode( $cf_demo_footer->post_content, 'cf_newsletter' ) && has_shortcode( $cf_demo_footer->post_content, 'ux_payment_icons' ), 'Home Demo footer must retain the newsletter and payment icons.' );
+ob_start();
+cf_home_demo_promises();
+$cf_demo_promises = ob_get_clean();
+$cf_expect( false !== strpos( $cf_demo_promises, esc_url( home_url( '/return-refund-policy/' ) ) . '">' . esc_html__( '60-day returns', 'comfa' ) . '</a>' ), 'Home Demo must advertise the 60-day returns policy.' );
 $cf_previous_product = $GLOBALS['product'] ?? null;
 $GLOBALS['product'] = new WC_Product_Simple();
 $GLOBALS['product']->set_price( '80' );

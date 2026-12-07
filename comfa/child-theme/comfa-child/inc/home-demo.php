@@ -50,7 +50,7 @@ function cf_home_demo_promises() {
 			: esc_html__( 'Free US shipping', 'comfa' );
 		echo '</a></li>';
 	}
-	echo '<li><a href="' . esc_url( home_url( '/return-refund-policy/' ) ) . '" aria-label="' . esc_attr__( '30-day return promise; see the full 60-day policy', 'comfa' ) . '">' . esc_html__( '30-day returns', 'comfa' ) . '</a></li>';
+	echo '<li><a href="' . esc_url( home_url( '/return-refund-policy/' ) ) . '">' . esc_html__( '60-day returns', 'comfa' ) . '</a></li>';
 	echo '<li>' . esc_html__( 'Printed in the US', 'comfa' ) . '</li></ul></aside>';
 }
 
