@@ -1,0 +1,16 @@
+[section padding="48px"]
+[row]
+[col span="8" span__sm="12"]
+<h1>Sell your art on Inkfrog</h1>
+<p style="font-size:18px">Upload a design once and sell it on tees, long sleeves and hoodies. Products are printed on demand, so there is no inventory and no upfront cost.</p>
+<h3>How it works</h3>
+<ol>
+<li><strong>Upload your artwork</strong> — a transparent PNG at 4500×5400 px works on every product.</li>
+<li><strong>Pick products and colors</strong> — we generate the mockups automatically.</li>
+<li><strong>Earn on every sale</strong> — we print, ship and handle returns. You get paid monthly.</li>
+</ol>
+<p><em>This is a demo store. In production, fulfillment is handled by a print-on-demand partner (Printful or Printify) connected to WooCommerce.</em></p>
+[button text="Browse artist shops" link="/artists/" color="primary" radius="6"]
+[/col]
+[/row]
+[/section]

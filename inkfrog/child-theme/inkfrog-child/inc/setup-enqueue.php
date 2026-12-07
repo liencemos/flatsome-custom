@@ -1,0 +1,16 @@
+<?php
+/**
+ * Theme support and front-end assets.
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		wp_enqueue_style( 'inkfrog-fonts', 'https://fonts.googleapis.com/css2?family=Archivo+Black&family=Nunito+Sans:wght@400;600;700;800&display=swap', array(), null );
+		wp_enqueue_style( 'inkfrog-child', IF_CHILD_URL . '/assets/css/inkfrog.css', array(), (string) filemtime( IF_CHILD_DIR . '/assets/css/inkfrog.css' ) );
+		wp_enqueue_script( 'inkfrog-child', IF_CHILD_URL . '/assets/js/inkfrog.js', array( 'jquery' ), (string) filemtime( IF_CHILD_DIR . '/assets/js/inkfrog.js' ), true );
+	},
+	120
+);

@@ -1,0 +1,20 @@
+[section bg_color="#141414" dark="true" padding="48px" padding__sm="32px" class="if-footer"]
+[row]
+[col span="4" span__sm="12"]
+<h3 style="font-size:28px;margin-bottom:6px">inkfrog</h3>
+<p>Original art on apparel, printed on demand. Every purchase supports an independent artist.</p>
+[/col]
+[col span="2" span__sm="6"]
+<h4>Shop</h4>
+<p><a href="/shop/">All designs</a><br><a href="/product-category/t-shirts/">T-Shirts</a><br><a href="/product-category/long-sleeve/">Long Sleeves</a><br><a href="/product-category/hoodies/">Hoodies</a></p>
+[/col]
+[col span="2" span__sm="6"]
+<h4>Artists</h4>
+<p><a href="/artists/">Artist shops</a><br><a href="/sell-your-art/">Sell your art</a></p>
+[/col]
+[col span="4" span__sm="12"]
+<h4>100% Happiness Guarantee</h4>
+<p>Free exchanges and returns. Standard shipping $5.99, free over $75.</p>
+[/col]
+[/row]
+[/section]

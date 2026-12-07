@@ -1,0 +1,39 @@
+# Inkfrog — print-on-demand demo (WooCommerce + Flatsome)
+
+A Threadless-style artist apparel store built on Flatsome + WooCommerce, with generated demo artwork. It is structured so a Printful or Printify account can take over fulfillment later.
+
+## What's included
+
+- **Catalog**: 12 designs by 6 artists (`setup/catalog.json`) as variable products: **Fit** (Classic / Extra Soft / Premium), **Color**, **Size** (S–5XL). Each fit has its own regular/sale price. Variations are fit × color with "any size".
+- **Mockups**: `setup/make-mockups.py` (Pillow) renders tee, long-sleeve and hoodie mockups for every color, plus artwork sheets, artist avatars, logo and hero banner into `build/images/` (gitignored).
+- **Child theme** `child-theme/inkfrog-child`:
+  - Product page: artist byline + Follow, star rating, fit price with % OFF badge and "You save", fit price inside each fit swatch, color swatch swaps the mockup without choosing a size, size buttons, guarantee box, *Fit & Fabric* / *Size Guide* tabs, "More from {artist}" related products, `?color=Yellow+Haze&fit=premium` deep links.
+  - Product cards: artist name, color swatches (Flatsome swatches), "from" price with strike-through.
+  - Artists: `pa_artist` attribute with archives (`/artist/<slug>/`), artist shop header, `[if_artists]` directory and `[if_values]` shortcodes.
+  - Header: search-first layout, "Sell Your Art" link, promo strip (`if_promo_text` theme mod).
+- **Content**: homepage (`ux-builder/homepage.txt`, UX Builder shortcodes), Artists, Sell Your Art, footer block, menus, US flat-rate/free-over-$75 shipping, classic cart/checkout, demo "cash on delivery" payment.
+
+## Local setup
+
+Requires the `~/wp-local` Docker stack (`docker compose up -d`, site at http://localhost:8080, `~/wp-local/wp.sh` WP-CLI wrapper), Python 3 with Pillow, and the Flatsome ZIP (paid theme, never committed).
+
+```bash
+./inkfrog/setup/setup.sh /path/to/flatsome.zip
+```
+
+The script is idempotent: rerun it after editing the catalog, theme or content.
+
+## Connecting a real POD provider
+
+Mockups and products here are placeholders. To fulfill real orders the site must be public over HTTPS with "Post name" permalinks.
+
+**Printful**
+1. Install *Printful Integration for WooCommerce* and click **Connect** (WooCommerce → Printful).
+2. In Printful, create products from your artwork and **Push to store**, or sync existing WooCommerce products by mapping each variation to a Printful variant.
+3. Optional: enable Printful live shipping rates and size guides in the plugin settings.
+
+**Printify**
+1. Printify → *My stores* → *Add store* → **WooCommerce**, enter the store URL and approve REST API access.
+2. Create products in Printify and **Publish**; Printify creates the WooCommerce products and receives paid orders automatically.
+
+**Keeping the Inkfrog UX for synced products**: providers create products with their own attribute names. To keep the fit pricing, color mockup swap and artist pages, map them to the global `pa_fit`, `pa_color`, `pa_size` attributes, assign a `pa_artist` term, and set the `_if_apparel_type` (`tee`, `long-sleeve`, `hoodie`) and `_if_color_images` (color slug → attachment ID) product meta. A multi-artist marketplace (artist uploads and payouts) additionally needs Dokan/WCFM plus custom code pushing each artist's design through the provider API.

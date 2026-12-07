@@ -1,0 +1,85 @@
+[ux_banner height="520px" height__sm="420px" bg="{{hero}}" bg_size="original" bg_pos="62% 50%" bg_overlay="rgba(0,0,0,0.12)" class="if-hero"]
+[text_box width="46" width__sm="90" position_x="5" position_x__sm="50" position_y="50" text_align="left" text_align__sm="center"]
+<h1>Wear art.<br>Support artists.</h1>
+<p>Thousands of original designs on tees and hoodies — printed on demand, just for you.</p>
+[button text="Shop Cyber Deals" link="/shop/" color="primary" size="larger" radius="6"]
+[button text="Meet the Artists" link="/artists/" color="white" style="outline" size="larger" radius="6"]
+[/text_box]
+[/ux_banner]
+
+[section padding="44px" padding__sm="28px"]
+[row]
+[col span="12"]
+<h2 class="if-section-title">Shop by product</h2>
+[/col]
+[/row]
+[ux_product_categories type="row" style="normal" columns="3" columns__sm="3" image_height="100%" text_align="left" text_size="large" number="3" hide_empty="1" class="if-cats"]
+[/section]
+
+[section padding="10px" padding__sm="10px"]
+[row]
+[col span="9" span__sm="12"]
+<h2 class="if-section-title">Featured designs</h2>
+[/col]
+[col span="3" span__sm="12" align="right"]
+<a class="if-more" href="/shop/">Shop all designs &rarr;</a>
+[/col]
+[/row]
+[ux_products show="featured" columns="4" columns__md="3" columns__sm="2" products="8" orderby="sales" type="row" image_height="100%" class="if-products"]
+[/section]
+
+[section bg_color="#ffd23f" padding="52px" padding__sm="32px" class="if-band"]
+[row v_align="middle"]
+[col span="7" span__sm="12"]
+<h2 class="if-section-title">Up to 50% off everything</h2>
+<p style="font-size:18px;font-weight:700;margin:8px 0 0">Classic tees from $13 · Hoodies from $36 · Ends soon</p>
+[/col]
+[col span="5" span__sm="12" align="right"]
+[button text="Shop the sale" link="/shop/" color="secondary" size="larger" radius="6"]
+[/col]
+[/row]
+[/section]
+
+[section padding="44px" padding__sm="28px"]
+[row]
+[col span="12"]
+<h2 class="if-section-title">Trending now</h2>
+[/col]
+[/row]
+[ux_products columns="4" columns__md="3" columns__sm="2" products="8" orderby="sales" type="slider" image_height="100%" class="if-products"]
+[/section]
+
+[section padding="10px" padding__sm="10px"]
+[row]
+[col span="9" span__sm="12"]
+<h2 class="if-section-title">Shop by artist</h2>
+[/col]
+[col span="3" span__sm="12" align="right"]
+<a class="if-more" href="/artists/">All artists &rarr;</a>
+[/col]
+[col span="12"]
+[if_artists limit="6"]
+[/col]
+[/row]
+[/section]
+
+[section bg_color="#f5f5f3" padding="56px" padding__sm="32px"]
+[row]
+[col span="12"]
+<h2 class="if-section-title" style="margin-bottom:24px">Why shop Inkfrog?</h2>
+[if_values]
+[/col]
+[/row]
+[/section]
+
+[section padding="56px" padding__sm="32px"]
+[row v_align="middle"]
+[col span="8" span__sm="12"]
+<h2 class="if-section-title">Are you an artist?</h2>
+<p style="font-size:17px;margin-top:8px">Upload your designs, set your margin, and we handle printing, shipping and customer service.</p>
+[/col]
+[col span="4" span__sm="12" align="right"]
+[button text="Sell your art" link="/sell-your-art/" color="primary" size="larger" radius="6"]
+[/col]
+[/row]
+[/section]
