@@ -184,7 +184,7 @@ function cf_seed_home_demo( $home_id, $ux_dir ) {
 	}
 	$body = preg_replace( '~\[section\s+class="cf-colors"(?:\s[^\]]*)?\].*?\[/section\]\s*~s', '', $body );
 	$exports = array();
-	foreach ( array( 'hero-v2' => 'Home Demo: Hero', 'footer-v2' => 'Home Demo: Footer', 'home-demo-collections' => 'Home Demo: Collections', 'home-demo-closing' => 'Home Demo: Reviews and CTA', 'home-demo-mega' => 'Home Demo: Shop Menu' ) as $slug => $title ) {
+	foreach ( array( 'hero-v2' => 'Home Demo: Hero', 'footer-v2' => 'Home Demo: Footer', 'home-demo-collections' => 'Home Demo: Collections', 'home-demo-discover' => 'Home Demo: Discover Prints', 'home-demo-closing' => 'Home Demo: Reviews and CTA', 'home-demo-mega' => 'Home Demo: Shop Menu' ) as $slug => $title ) {
 		$file = $ux_dir . 'blocks/' . $slug . '.txt';
 		if ( ! is_readable( $file ) ) {
 			WP_CLI::error( 'Missing Home Demo export: ' . $file );
@@ -206,7 +206,7 @@ function cf_seed_home_demo( $home_id, $ux_dir ) {
 		remove_action( 'transition_post_status', '_wp_auto_add_pages_to_menu', $menu_hook );
 	}
 	try {
-		$content = sprintf( "[block id=\"%d\"]\n\n[block id=\"%d\"]\n\n%s\n\n[block id=\"%d\"]", $blocks['hero-v2'], $blocks['home-demo-collections'], ltrim( $body ), $blocks['home-demo-closing'] );
+		$content = sprintf( "[block id=\"%d\"]\n\n[block id=\"%d\"]\n\n%s\n\n[block id=\"%d\"]\n\n[block id=\"%d\"]", $blocks['hero-v2'], $blocks['home-demo-collections'], ltrim( $body ), $blocks['home-demo-discover'], $blocks['home-demo-closing'] );
 		$id = cf_seed_post( 'page', 'home-demo', 'Comfa Home Demo', $content, array( 'default_password' => $home->post_password ) );
 	} finally {
 		if ( false !== $menu_hook ) {

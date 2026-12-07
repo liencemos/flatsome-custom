@@ -97,7 +97,7 @@ foreach ( $cf_catalog['styles'] as $cf_slug => $cf_style ) {
 		$cf_expect( $cf_term && '' !== (string) get_term_meta( $cf_term->term_id, 'ux_color', true ), 'Colour term missing or has no swatch: ' . $cf_color );
 	}
 }
-foreach ( array( 'footer', 'mega-tees', 'mega-caps', 'pdp-story', 'page-404', 'bag-empty', 'pdp-studio', 'hero-v2', 'footer-v2', 'studio-size-guide', 'home-demo-collections', 'home-demo-closing', 'home-demo-mega' ) as $cf_slug ) {
+foreach ( array( 'footer', 'mega-tees', 'mega-caps', 'pdp-story', 'page-404', 'bag-empty', 'pdp-studio', 'hero-v2', 'footer-v2', 'studio-size-guide', 'home-demo-collections', 'home-demo-discover', 'home-demo-closing', 'home-demo-mega' ) as $cf_slug ) {
 	$cf_block = get_page_by_path( $cf_slug, OBJECT, 'blocks' );
 	$cf_expect( $cf_block && 'publish' === $cf_block->post_status && false === strpos( $cf_block->post_content, '{{' ), 'UX Block missing or has unresolved placeholders: ' . $cf_slug );
 }
@@ -143,6 +143,9 @@ $cf_expect( $cf_home_demo && 'publish' === $cf_home_demo->post_status && 'disabl
 $cf_demo_hero_shortcode = $cf_demo_hero ? '[block id="' . $cf_demo_hero->ID . '"]' : '';
 $cf_demo_collections = get_page_by_path( 'home-demo-collections', OBJECT, 'blocks' );
 $cf_demo_closing = get_page_by_path( 'home-demo-closing', OBJECT, 'blocks' );
+$cf_demo_discover = get_page_by_path( 'home-demo-discover', OBJECT, 'blocks' );
+$cf_demo_discover_shortcode = $cf_demo_discover ? sprintf( '[block id="%d"]', $cf_demo_discover->ID ) : '';
+$cf_demo_closing_shortcode = $cf_demo_closing ? sprintf( '[block id="%d"]', $cf_demo_closing->ID ) : '';
 $cf_demo_mega = get_page_by_path( 'home-demo-mega', OBJECT, 'blocks' );
 $cf_demo_menu = $cf_home_demo ? (int) get_post_meta( $cf_home_demo->ID, '_cf_home_demo_menu', true ) : 0;
 $cf_demo_menu_items = $cf_demo_menu ? wp_get_nav_menu_items( $cf_demo_menu ) : array();
@@ -151,12 +154,13 @@ $cf_expect( $cf_home_demo && $cf_demo_hero && 0 === strpos( $cf_home_demo->post_
 $cf_home_content = get_post_field( 'post_content', (int) get_option( 'page_on_front' ), 'raw' );
 if ( $cf_home_demo && md5( $cf_home_demo->post_content ) === get_post_meta( $cf_home_demo->ID, '_cf_seed_hash', true ) ) {
 	$cf_expect( ! has_shortcode( $cf_home_demo->post_content, 'cf_color_nav' ) && false === strpos( $cf_home_demo->post_content, 'class="cf-colors"' ), 'Home Demo must omit the Shop by Colour section.' );
+	$cf_expect( $cf_demo_discover && $cf_demo_closing && false !== strpos( $cf_home_demo->post_content, "$cf_demo_discover_shortcode\n\n$cf_demo_closing_shortcode" ) && false === strpos( $cf_home_content, $cf_demo_discover_shortcode ), 'The Discover Prints block must appear before the closing block on Home Demo only.' );
 }
 if ( $cf_home_demo && 1 === preg_match_all( '~\[section\s+class="cf-hero"(?:\s[^\]]*)?\].*?\[/section\]~s', $cf_home_content ) ) {
 	$cf_expect( false === strpos( $cf_home_demo->post_content, 'class="cf-hero"' ), 'Home Demo must replace the original hero.' );
 } elseif ( $cf_home_demo && md5( $cf_home_demo->post_content ) === get_post_meta( $cf_home_demo->ID, '_cf_seed_hash', true ) ) {
 	$cf_home_without_colours = preg_replace( '~\[section\s+class="cf-colors"(?:\s[^\]]*)?\].*?\[/section\]\s*~s', '', $cf_home_content );
-	$cf_expect( $cf_demo_collections && $cf_demo_closing && sprintf( "%s\n\n[block id=\"%d\"]\n\n%s\n\n[block id=\"%d\"]", $cf_demo_hero_shortcode, $cf_demo_collections->ID, ltrim( $cf_home_without_colours ), $cf_demo_closing->ID ) === $cf_home_demo->post_content, 'Home Demo must keep the rest of the homepage body when it cannot identify the original hero.' );
+	$cf_expect( $cf_demo_collections && $cf_demo_discover && $cf_demo_closing && sprintf( "%s\n\n[block id=\"%d\"]\n\n%s\n\n%s\n\n%s", $cf_demo_hero_shortcode, $cf_demo_collections->ID, ltrim( $cf_home_without_colours ), $cf_demo_discover_shortcode, $cf_demo_closing_shortcode ) === $cf_home_demo->post_content, 'Home Demo must keep the rest of the homepage body when it cannot identify the original hero.' );
 }
 $cf_expect( $cf_demo_footer && has_shortcode( $cf_demo_footer->post_content, 'cf_newsletter' ) && has_shortcode( $cf_demo_footer->post_content, 'ux_payment_icons' ), 'Home Demo footer must retain the newsletter and payment icons.' );
 ob_start();

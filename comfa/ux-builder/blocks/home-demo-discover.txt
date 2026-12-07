@@ -1,0 +1,31 @@
+[section class="cf-demo-discover" bg_color="#fdfcf8" padding="44px" padding__sm="26px"]
+[row]
+[col span="12" align="center" padding="0px"]
+<h2>Find a print that feels like you</h2>
+<p>From first-light hikes to lazy Sundays, find a Comfa graphic made for the things you love.</p>
+[/col]
+[/row]
+[row col_spacing="small"]
+[col span="3" span__sm="6" align="center"]
+[ux_image id="{{img:sunrise-trail-unisex-t-shirt-navy.webp}}" image_size="medium_large" link="{{product:CF-SUNRISE-TRAIL}}"]
+<h3><a href="{{product:CF-SUNRISE-TRAIL}}">Sunrise Trail</a></h3>
+[/col]
+[col span="3" span__sm="6" align="center"]
+[ux_image id="{{img:good-dog-walking-club-unisex-t-shirt-charcoal.webp}}" image_size="medium_large" link="{{product:CF-GOOD-DOG-WALKING-CLUB}}"]
+<h3><a href="{{product:CF-GOOD-DOG-WALKING-CLUB}}">Good Dog Walking Club</a></h3>
+[/col]
+[col span="3" span__sm="6" align="center"]
+[ux_image id="{{img:snow-day-club-hoodie-navy.webp}}" image_size="medium_large" link="{{product:CF-SNOW-DAY-CLUB}}"]
+<h3><a href="{{product:CF-SNOW-DAY-CLUB}}">Snow Day Club</a></h3>
+[/col]
+[col span="3" span__sm="6" align="center"]
+[ux_image id="{{img:sunset-graphic-tee-cream.webp}}" image_size="medium_large" link="{{product:CF-SUNSET-GRAPHIC-TEE}}"]
+<h3><a href="{{product:CF-SUNSET-GRAPHIC-TEE}}">Sunset Graphic Tee</a></h3>
+[/col]
+[/row]
+[row]
+[col span="12" align="center" padding="0px"]
+[button text="Explore Graphic Tees" radius="12" class="cf-btn-cta" link="{{cat:graphic-tees}}"]
+[/col]
+[/row]
+[/section]
