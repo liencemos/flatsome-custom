@@ -1,20 +1,20 @@
-[section bg_color="#141414" dark="true" padding="48px" padding__sm="32px" class="if-footer"]
+[section padding="0px" class="if-footer"]
 [row]
-[col span="4" span__sm="12"]
-<h3 style="font-size:28px;margin-bottom:6px">inkfrog</h3>
+[col span="2" span__sm="6"]
+<h4>Help</h4>
+<ul class="if-footer__links"><li><a href="/sell-your-art/">Contact</a></li><li><a href="/shop/">Shipping &amp; delivery</a></li><li><a href="/shop/">Returns &amp; exchanges</a></li><li><a href="/shop/">Size guide</a></li><li><a href="/my-account/">My account</a></li></ul>
+[/col]
+[col span="2" span__sm="6"]
+<h4>Discover</h4>
+<ul class="if-footer__links"><li><a href="/shop/">All designs</a></li><li><a href="/product-category/t-shirts/">T-shirts</a></li><li><a href="/product-category/long-sleeve/">Long sleeves</a></li><li><a href="/product-category/hoodies/">Hoodies</a></li><li><a href="/artists/">Artist shops</a></li><li><a href="/sell-your-art/">Sell your art</a></li></ul>
+[/col]
+[col span="3" span__sm="12"]
+<h4>Inkfrog</h4>
 <p>Original art on apparel, printed on demand. Every purchase supports an independent artist.</p>
+<p class="if-footer__social"><a href="#">Instagram</a> <a href="#">TikTok</a> <a href="#">Pinterest</a></p>
 [/col]
-[col span="2" span__sm="6"]
-<h4>Shop</h4>
-<p><a href="/shop/">All designs</a><br><a href="/product-category/t-shirts/">T-Shirts</a><br><a href="/product-category/long-sleeve/">Long Sleeves</a><br><a href="/product-category/hoodies/">Hoodies</a></p>
-[/col]
-[col span="2" span__sm="6"]
-<h4>Artists</h4>
-<p><a href="/artists/">Artist shops</a><br><a href="/sell-your-art/">Sell your art</a></p>
-[/col]
-[col span="4" span__sm="12"]
-<h4>100% Happiness Guarantee</h4>
-<p>Free exchanges and returns. Standard shipping $5.99, free over $75.</p>
+[col span="5" span__sm="12"]
+[if_newsletter]
 [/col]
 [/row]
 [/section]

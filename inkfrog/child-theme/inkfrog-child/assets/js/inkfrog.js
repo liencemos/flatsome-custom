@@ -39,6 +39,9 @@
 		$box.find('.if-badge').prop('hidden', !fit.off);
 		$('.if-was').prop('hidden', !fit.off).find('del').text(fit.regular);
 		$('[data-if-save]').text(fit.save);
+		var $bubble = $('.product-gallery .badge-container, .product-images .badge-container').first();
+		$bubble.find('.onsale').text(fit.off + '% OFF');
+		$bubble.prop('hidden', !fit.off);
 	}
 
 	function labelSelection() {
@@ -61,7 +64,25 @@
 		}, 0);
 	}
 
+	// Byline rating: open the Reviews accordion item before scrolling to it.
+	$(document).on('click', '.if-byline__rating', function (e) {
+		var $title = $('#accordion-reviews-label');
+		if (!$title.length) return;
+		e.preventDefault();
+		if (!$title.hasClass('active')) $title.trigger('click');
+		$('html, body').animate({ scrollTop: $title.offset().top - 120 }, 300);
+	});
+
 	$form.on('woocommerce_variation_has_changed found_variation reset_data change', 'select', sync);
+	// Byline rating: open the Reviews accordion item before scrolling to it.
+	$(document).on('click', '.if-byline__rating', function (e) {
+		var $title = $('#accordion-reviews-label');
+		if (!$title.length) return;
+		e.preventDefault();
+		if (!$title.hasClass('active')) $title.trigger('click');
+		$('html, body').animate({ scrollTop: $title.offset().top - 120 }, 300);
+	});
+
 	$form.on('woocommerce_variation_has_changed found_variation reset_data', sync);
 	sync();
 })(jQuery);

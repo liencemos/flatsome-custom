@@ -10,6 +10,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 $if_catalog = json_decode( file_get_contents( dirname( __FILE__ ) . '/catalog.json' ), true );
 
 function if_seed_asset( $filename, $title = '' ) {
+	$uploads = wp_upload_dir();
+	$file    = trailingslashit( $uploads['basedir'] ) . 'inkfrog/' . $filename;
+	if ( ! file_exists( $file ) ) {
+		WP_CLI::warning( "Missing asset $filename" );
+		return 0;
+	}
+	require_once ABSPATH . 'wp-admin/includes/image.php';
 	$existing = get_posts(
 		array(
 			'post_type'      => 'attachment',
@@ -20,16 +27,16 @@ function if_seed_asset( $filename, $title = '' ) {
 			'fields'         => 'ids',
 		)
 	);
+	$hash = md5_file( $file );
 	if ( $existing ) {
-		return (int) $existing[0];
+		$attachment_id = (int) $existing[0];
+		// Regenerate thumbnails when the generated image changed since the last run.
+		if ( get_post_meta( $attachment_id, '_if_seed_hash', true ) !== $hash ) {
+			wp_update_attachment_metadata( $attachment_id, wp_generate_attachment_metadata( $attachment_id, $file ) );
+			update_post_meta( $attachment_id, '_if_seed_hash', $hash );
+		}
+		return $attachment_id;
 	}
-	$uploads = wp_upload_dir();
-	$file    = trailingslashit( $uploads['basedir'] ) . 'inkfrog/' . $filename;
-	if ( ! file_exists( $file ) ) {
-		WP_CLI::warning( "Missing asset $filename" );
-		return 0;
-	}
-	require_once ABSPATH . 'wp-admin/includes/image.php';
 	$attachment_id = wp_insert_attachment(
 		array(
 			'post_title'     => $title ? $title : pathinfo( $filename, PATHINFO_FILENAME ),
@@ -42,6 +49,7 @@ function if_seed_asset( $filename, $title = '' ) {
 		return 0;
 	}
 	update_post_meta( $attachment_id, '_if_seed_asset', $filename );
+	update_post_meta( $attachment_id, '_if_seed_hash', $hash );
 	update_post_meta( $attachment_id, '_wp_attachment_image_alt', $title );
 	wp_update_attachment_metadata( $attachment_id, wp_generate_attachment_metadata( $attachment_id, $file ) );
 	return (int) $attachment_id;
@@ -320,46 +328,48 @@ function if_seed_theme_mods( $color_attr_id, $footer_block ) {
 	// Mark Flatsome options as initialized so the first admin visit does not reset these mods to defaults.
 	set_theme_mod( 'smof_init', gmdate( 'r' ) );
 	$mods = array(
-		'color_primary'                     => '#1f5eff',
-		'color_secondary'                   => '#141414',
-		'color_success'                     => '#1f5eff',
-		'color_alert'                       => '#e4002b',
-		'color_texts'                       => '#141414',
-		'type_headings_color'               => '#141414',
-		'color_links'                       => '#141414',
-		'color_links_hover'                 => '#1f5eff',
+		'color_primary'                     => '#fc6b38',
+		'color_secondary'                   => '#000000',
+		'color_success'                     => '#000000',
+		'color_alert'                       => '#fc6b38',
+		'color_texts'                       => '#000000',
+		'type_headings_color'               => '#000000',
+		'color_links'                       => '#000000',
+		'color_links_hover'                 => '#fc6b38',
 		'disable_fonts'                     => 1,
 		'body_layout'                       => 'full-width',
-		'site_width'                        => '1320',
+		'site_width'                        => '1400',
+		'body_bg'                           => '#f5f0e4',
 		'lazy_load_images'                  => 0,
 		'topbar_show'                       => 0,
-		'logo_position'                     => 'left',
-		'logo_width'                        => '170',
-		'header_height'                     => '78',
-		'header_bg'                         => '#ffffff',
+		'logo_position'                     => 'center',
+		'logo_width'                        => '220',
+		'header_height'                     => '70',
+		'header_bg'                         => '#f5f0e4',
 		'header_elements_left'              => array( 'search-form' ),
 		'header_elements_right'             => array( 'html-3', 'account', 'cart' ),
 		'top_right_text'                    => '[if_sell_link]',
 		'header_search_form_style'          => '',
-		'header_search_width'               => '520',
-		'search_placeholder'                => 'Search designs, artists and tags',
-		'header_bottom_height'              => '46',
-		'header_bg_bottom'                  => '#ffffff',
-		'nav_position_bg'                   => '#ffffff',
+		'header_search_width'               => '260',
+		'search_placeholder'                => 'Search designs, artists…',
+		'header_bottom_height'              => '40',
+		'header_bg_bottom'                  => '#f5f0e4',
+		'nav_position_bg'                   => '#f5f0e4',
 		'nav_position_color'                => 'light',
-		'header_elements_bottom_left'       => array( 'nav' ),
-		'header_elements_bottom_center'     => array(),
+		'header_elements_bottom_left'       => array(),
+		'header_elements_bottom_center'     => array( 'nav' ),
+		'nav_uppercase_bottom'              => 1,
 		'header_elements_bottom_right'      => array(),
-		'header_mobile_elements_left'       => array( 'menu-icon' ),
-		'header_mobile_elements_right'      => array( 'search', 'cart' ),
+		'header_mobile_elements_left'       => array( 'menu-icon', 'search' ),
+		'header_mobile_elements_right'      => array( 'cart' ),
 		'header_mobile_elements_bottom'     => array(),
 		'header_sticky'                     => 1,
 		'header_cart_style'                 => 'off-canvas',
 		'header_cart_title'                 => 0,
 		'header_cart_total'                 => 0,
-		'header_account_title'              => 0,
-		'cart_icon_style'                   => 'outline',
-		'if_promo_text'                     => 'Up to 50% off tees, hoodies &amp; more — every sale supports an independent artist',
+		'header_account_title'              => 1,
+		'cart_icon_style'                   => '',
+		'if_promo_text'                     => 'Cyber Deals: up to 50% off tees &amp; hoodies | Free US shipping on orders over $75 | Every sale supports an independent artist',
 		'if_promo_link'                     => '/shop/',
 		'swatches'                          => 1,
 		'swatches_tooltip'                  => 0,
@@ -372,9 +382,9 @@ function if_seed_theme_mods( $color_attr_id, $footer_block ) {
 		'sale_bubble_percentage_formatting' => '{value}% OFF',
 		'bubble_style'                      => 'style2',
 		'product_layout'                    => 'no-sidebar',
-		'product_image_width'               => '7',
-		'product_image_style'               => 'vertical',
-		'product_display'                   => 'tabs',
+		'product_image_width'               => '6',
+		'product_image_style'               => 'normal',
+		'product_display'                   => 'accordian-collapsed',
 		'product_info_meta'                 => 0,
 		'product_info_share'                => 0,
 		'product_title_divider'             => 0,
@@ -389,20 +399,18 @@ function if_seed_theme_mods( $color_attr_id, $footer_block ) {
 		'grid_style'                        => 'grid1',
 		'product_box_category'              => 0,
 		'add_to_cart_icon'                  => 'disabled',
-		'category_title_style'              => 'featured',
+		'category_title_style'              => '',
 		'footer_1'                          => 0,
 		'footer_2'                          => 0,
 		'footer_block'                      => $footer_block,
 		'footer_left_text'                  => '© ' . gmdate( 'Y' ) . ' Inkfrog demo store · Artwork and mockups are generated placeholders',
-		'footer_bottom_color'               => '#141414',
-		'footer_bottom_text'                => 'dark',
+		'footer_bottom_color'               => '#f5f0e4',
+		'footer_bottom_text'                => 'light',
 		'back_to_top'                       => 1,
 	);
-	$logo_id = if_seed_asset( 'logo.png', 'Inkfrog' );
-	if ( $logo_id ) {
-		$mods['site_logo'] = $logo_id;
-		$mods['site_logo_sticky'] = $logo_id;
-	}
+	// Text logo (styled in CSS) instead of an image.
+	$mods['site_logo']        = '';
+	$mods['site_logo_sticky'] = '';
 	foreach ( $mods as $key => $value ) {
 		set_theme_mod( $key, $value );
 	}
@@ -465,7 +473,7 @@ if ( $uncategorized ) {
 // Pages.
 $hero_id   = if_seed_asset( 'hero.jpg', 'Inkfrog hero' );
 $home_html = file_get_contents( dirname( __FILE__ ) . '/../ux-builder/homepage.txt' );
-$home_id   = if_seed_page( 'Home', 'home', str_replace( '{{hero}}', (string) $hero_id, $home_html ) );
+$home_id   = if_seed_page( 'Home', 'home', strtr( $home_html, array( '{{hero}}' => (string) $hero_id, '{{artist_banner}}' => (string) if_seed_asset( 'artist-banner.jpg', 'Artist studio' ) ) ) );
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $home_id );
 update_post_meta( $home_id, '_wp_page_template', 'page-blank.php' );

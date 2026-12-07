@@ -10,10 +10,28 @@ add_action(
 	function () {
 		$artist = if_product_artist( get_the_ID() );
 		if ( $artist ) {
-			echo '<p class="if-card-artist">by ' . esc_html( $artist->name ) . '</p>';
+			echo '<p class="if-card-artist">' . esc_html( $artist->name ) . '</p>';
 		}
 	},
-	20
+	5
+);
+
+/** Centered collection title with product count (Stacked-style PLP header). */
+add_action(
+	'flatsome_after_header',
+	function () {
+		if ( ! function_exists( 'is_shop' ) || ! ( is_shop() || is_product_category() || is_product_tag() ) ) {
+			return;
+		}
+		global $wp_query;
+		$count = (int) $wp_query->found_posts;
+		printf(
+			'<div class="if-plp-head"><h1>%s</h1><p>%s</p></div>',
+			esc_html( woocommerce_page_title( false ) ),
+			esc_html( sprintf( _n( '%d design', '%d designs', $count, 'inkfrog' ), $count ) )
+		);
+	},
+	5
 );
 
 add_filter(
@@ -24,10 +42,11 @@ add_filter(
 			return $html;
 		}
 		$cheapest = reset( $fits );
+		$from = '<span class="if-from">' . esc_html__( 'From', 'inkfrog' ) . '</span> ';
 		if ( $cheapest['regular'] > $cheapest['price'] ) {
-			return wc_format_sale_price( $cheapest['regular'], $cheapest['price'] );
+			return $from . wc_format_sale_price( $cheapest['regular'], $cheapest['price'] );
 		}
-		return wc_price( $cheapest['price'] );
+		return $from . wc_price( $cheapest['price'] );
 	},
 	10,
 	2

@@ -3,6 +3,7 @@
 
 import json
 import math
+import shutil
 import sys
 import urllib.request
 from pathlib import Path
@@ -259,11 +260,11 @@ def tee_shape(kind):
 
 def mockup(design, color_hex, kind, art_cache):
     rgb = hex_rgb(color_hex)
-    bg = Image.new("RGB", (SIZE, SIZE), (243, 243, 241))
+    bg = Image.new("RGB", (SIZE, SIZE), (237, 226, 204))
     shadow = Image.new("L", (SIZE, SIZE), 0)
     shape = tee_shape(kind)
     ImageDraw.Draw(shadow).polygon([(x + 14, y + 22) for x, y in shape], fill=90)
-    bg.paste((200, 200, 198), mask=shadow.filter(ImageFilter.GaussianBlur(22)))
+    bg.paste((212, 198, 170), mask=shadow.filter(ImageFilter.GaussianBlur(22)))
     shirt = Image.new("RGB", (SIZE, SIZE), rgb)
     mask = Image.new("L", (SIZE, SIZE), 0)
     md = ImageDraw.Draw(mask)
@@ -303,15 +304,6 @@ def avatar(artist):
     return img
 
 
-def logo():
-    img = Image.new("RGBA", (520, 120), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    d.ellipse((4, 8, 108, 112), fill=hex_rgb("#86c66a") + (255,))
-    ICONS["frog"](d, 56, 66, 22, "#1d1d1d", "")
-    d.text((126, 60), "inkfrog", font=font("display", 76), fill=(20, 20, 20, 255), anchor="lm")
-    return img
-
-
 def banner(designs, colors):
     img = Image.new("RGB", (1600, 640), (24, 126, 230))
     d = ImageDraw.Draw(img)
@@ -332,14 +324,15 @@ def main():
         art_cache = {}
         for name in design["colors"]:
             mockup(design, colors[name], design["type"], art_cache).save(OUTPUT / f"{design['slug']}-{slug(name)}.jpg", quality=86)
-        sheet = Image.new("RGB", (1000, 1000), (255, 255, 255))
+        sheet = Image.new("RGB", (1000, 1000), (245, 240, 228))
         art = artwork(design, "#1d1d1d").resize((860, 860), Image.LANCZOS)
         sheet.paste(art, (70, 70), art)
         sheet.save(OUTPUT / f"{design['slug']}-art.jpg", quality=88)
     for artist in CATALOG["artists"]:
         avatar(artist).save(OUTPUT / f"artist-{artist['slug']}.jpg", quality=88)
-    logo().save(OUTPUT / "logo.png")
     banner(CATALOG["designs"], colors).save(OUTPUT / "hero.jpg", quality=88)
+    for photo in sorted((Path(__file__).parent / "assets").glob("*.jpg")):
+        shutil.copyfile(photo, OUTPUT / photo.name)
     print(f"Generated images in {OUTPUT}")
 
 

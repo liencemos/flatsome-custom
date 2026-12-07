@@ -5,13 +5,14 @@ A Threadless-style artist apparel store built on Flatsome + WooCommerce, with ge
 ## What's included
 
 - **Catalog**: 12 designs by 6 artists (`setup/catalog.json`) as variable products: **Fit** (Classic / Extra Soft / Premium), **Color**, **Size** (S–5XL). Each fit has its own regular/sale price. Variations are fit × color with "any size".
-- **Mockups**: `setup/make-mockups.py` (Pillow) renders tee, long-sleeve and hoodie mockups for every color, plus artwork sheets, artist avatars, logo and hero banner into `build/images/` (gitignored).
+- **Mockups**: `setup/make-mockups.py` (Pillow) renders tee, long-sleeve and hoodie mockups for every color, plus artwork sheets and artist avatars into `build/images/` (gitignored). The two lifestyle photos in `setup/assets/` (hero, artist banner) are AI-generated originals.
 - **Child theme** `child-theme/inkfrog-child`:
-  - Product page: artist byline + Follow, star rating, fit price with % OFF badge and "You save", fit price inside each fit swatch, color swatch swaps the mockup without choosing a size, size buttons, guarantee box, *Fit & Fabric* / *Size Guide* tabs, "More from {artist}" related products, `?color=Yellow+Haze&fit=premium` deep links.
+  - Product page: artist byline + Follow, star rating, fit price with % OFF badge and "You save", fit price inside each fit swatch, color swatch swaps the mockup without choosing a size, size buttons, guarantee box, *Fit & Fabric* / *Size Guide* accordion items, gallery % OFF badge that follows the selected fit, "More from {artist}" related products, `?color=Yellow+Haze&fit=premium` deep links.
   - Product cards: artist name, color swatches (Flatsome swatches), "from" price with strike-through.
   - Artists: `pa_artist` attribute with archives (`/artist/<slug>/`), artist shop header, `[if_artists]` directory and `[if_values]` shortcodes.
-  - Header: search-first layout, "Sell Your Art" link, promo strip (`if_promo_text` theme mod).
-- **Content**: homepage (`ux-builder/homepage.txt`, UX Builder shortcodes), Artists, Sell Your Art, footer block, menus, US flat-rate/free-over-$75 shipping, classic cart/checkout, demo "cash on delivery" payment.
+  - Header: scrolling announcement bar (`if_promo_text` theme mod, items separated by `|`), search left, text logo centered, uppercase nav, "Sell your art" link.
+  - Look & feel inspired by stackedstore.com's UX/UI (no code, fonts or images copied): cream `#F5F0E4` background, `#EDE2CC` product backgrounds, orange `#FC6B38` accents, yellow `#FFFD78` badges, square corners and 1px rules. Fonts are free Google substitutes: **Outfit** (body/titles) and **Saira Semi Condensed** (uppercase labels). Product details use a collapsed accordion next to the gallery; homepage blocks use `[if_heading]`, `[if_tiles]`, `[if_trust]`, `[if_reviews]`, `[if_newsletter]` (`inc/sections.php`).
+- **Content**: homepage (`ux-builder/homepage.txt`, UX Builder shortcodes), Artists, Sell Your Art, footer block, menus, US flat-rate/free-over-$75 shipping (free shipping auto-selected once it qualifies), classic cart/checkout, demo "cash on delivery" payment.
 
 ## Local setup
 

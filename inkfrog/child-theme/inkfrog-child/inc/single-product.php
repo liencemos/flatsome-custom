@@ -15,7 +15,22 @@ add_action(
 		remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_price', 10 );
 		remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_excerpt', 20 );
 		remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_meta', 40 );
+		// Accordion sits in the summary column, under Add to cart.
+		remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_output_product_data_tabs', 10 );
+		add_action( 'woocommerce_single_product_summary', 'woocommerce_output_product_data_tabs', 45 );
 	}
+);
+
+add_action(
+	'woocommerce_single_product_summary',
+	function () {
+		global $product;
+		$artist = if_product_artist( $product->get_id() );
+		if ( $artist ) {
+			printf( '<a class="if-eyebrow" href="%s">%s</a>', esc_url( get_term_link( $artist ) ), esc_html( $artist->name ) );
+		}
+	},
+	4
 );
 
 add_action(
