@@ -159,6 +159,20 @@ ob_start();
 cf_home_demo_promises();
 $cf_demo_promises = ob_get_clean();
 $cf_expect( false !== strpos( $cf_demo_promises, esc_url( home_url( '/return-refund-policy/' ) ) . '">' . esc_html__( '60-day returns', 'comfa' ) . '</a>' ), 'Home Demo must advertise the 60-day returns policy.' );
+if ( $cf_home_demo && $cf_demo_closing ) {
+	$cf_original_query = $GLOBALS['wp_query'];
+	$GLOBALS['wp_query'] = new WP_Query( array( 'page_id' => $cf_home_demo->ID ) );
+	$cf_reviews_disabled = static function () { return 'no'; };
+	add_filter( 'pre_option_woocommerce_enable_reviews', $cf_reviews_disabled );
+	try {
+		$cf_closing_html = do_shortcode( $cf_demo_closing->post_content );
+		$cf_expect( false === strpos( $cf_closing_html, 'cf-demo-closing' ) && false !== strpos( $cf_closing_html, 'cf-demo-fit' ), 'Disabling WooCommerce reviews must hide the review section but keep the size guide CTA.' );
+		$cf_expect( '' === do_shortcode( '[cf_home_demo_reviews]' ), 'The Home Demo reviews shortcode must be empty when WooCommerce reviews are disabled.' );
+	} finally {
+		remove_filter( 'pre_option_woocommerce_enable_reviews', $cf_reviews_disabled );
+		$GLOBALS['wp_query'] = $cf_original_query;
+	}
+}
 $cf_previous_product = $GLOBALS['product'] ?? null;
 $GLOBALS['product'] = new WC_Product_Simple();
 $GLOBALS['product']->set_price( '80' );

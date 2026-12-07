@@ -54,8 +54,15 @@ function cf_home_demo_promises() {
 	echo '<li>' . esc_html__( 'Printed in the US', 'comfa' ) . '</li></ul></aside>';
 }
 
+add_filter( 'pre_do_shortcode_tag', function ( $output, $tag, $attributes ) {
+	if ( false === $output && 'section' === $tag && in_array( 'cf-demo-closing', preg_split( '/\s+/', $attributes['class'] ?? '' ), true ) && cf_is_home_demo() && ! wc_reviews_enabled() ) {
+		return '';
+	}
+	return $output;
+}, 10, 3 );
+
 add_shortcode( 'cf_home_demo_reviews', function () {
-	if ( ! cf_is_home_demo() ) {
+	if ( ! cf_is_home_demo() || ! wc_reviews_enabled() ) {
 		return '';
 	}
 	$reviews = get_comments( array(
@@ -69,7 +76,7 @@ add_shortcode( 'cf_home_demo_reviews', function () {
 		),
 	) );
 	$reviews = array_filter( $reviews, static function ( $review ) {
-		return '' === get_post_field( 'post_password', $review->comment_post_ID );
+		return '' === get_post_field( 'post_password', $review->comment_post_ID ) && comments_open( $review->comment_post_ID );
 	} );
 	if ( ! $reviews ) {
 		return '<p>' . esc_html__( 'No customer reviews yet.', 'comfa' ) . '</p>';
