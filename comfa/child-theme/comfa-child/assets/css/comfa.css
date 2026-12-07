@@ -430,6 +430,17 @@
 .cf-demo-footer__legal { border-top: 1px solid var(--cf-line); padding-top: 14px; }
 .cf-demo-footer__legal .col, .cf-demo-footer__legal p { padding-bottom: 0; margin-bottom: 0; }
 .cf-demo-footer__legal a { display: inline-block; margin-left: .65rem; }
+.cf-catalog-demo-card .product-small.box { position: relative; }
+.cf-catalog-demo-card .box-text { position: static; }
+.cf-catalog-demo-card .box-image .cf-badge { display: none; }
+.cf-catalog-demo-card .ux-swatches-in-loop { margin: 0 0 .35rem; flex-wrap: wrap; }
+.cf-catalog-demo-card .ux-swatches-in-loop .ux-swatch { min-width: 22px; min-height: 22px; }
+.cf-catalog-demo-card .cf-demo-card-rear { width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.cf-demo-card-badges { position: absolute; top: 8px; left: 8px; z-index: 2; display: grid; justify-items: start; gap: 4px; pointer-events: none; }
+.cf-demo-card-badges .cf-demo-card-badge { display: block; height: auto; padding: 4px 7px; border-radius: 4px; background: var(--cf-navy); color: #fff; font-size: .69rem; font-weight: 750; line-height: 1.2; text-transform: none; }
+.cf-demo-card-badges .cf-demo-card-badge--new { background: var(--cf-yellow); color: var(--cf-navy); }
+.cf-demo-card-badges .cf-demo-card-badge--ship { background: var(--cf-cream); color: var(--cf-navy); }
+.cf-demo-card-badge small { display: block; margin-top: 1px; font-size: .61rem; }
 @media (max-width: 549px) {
 	.cf-demo-hero__copy, .cf-demo-footer__signup .col:first-child { margin-bottom: 20px; }
 	.cf-demo-benefits .col-inner { padding: 12px 16px; text-align: left; }

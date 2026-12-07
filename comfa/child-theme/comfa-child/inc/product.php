@@ -192,7 +192,14 @@ function cf_size_guide_lightbox() {
 	if ( ! $page ) {
 		return;
 	}
-	echo do_shortcode( '[lightbox id="cf-size-guide" width="720px" padding="32px"]' . $page->post_content . '[/lightbox]' );
+	$illustration = '';
+	if ( cf_studio_catalog_demo() ) {
+		$block = get_page_by_path( 'studio-size-guide', OBJECT, 'blocks' );
+		if ( $block && 'publish' === $block->post_status && '' === $block->post_password ) {
+			$illustration = '[block id="' . (int) $block->ID . '"]';
+		}
+	}
+	echo do_shortcode( '[lightbox id="cf-size-guide" width="720px" padding="32px"]' . $illustration . $page->post_content . '[/lightbox]' );
 }
 
 function cf_product_give_line() {

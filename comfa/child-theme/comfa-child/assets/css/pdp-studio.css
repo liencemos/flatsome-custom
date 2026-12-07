@@ -1,3 +1,15 @@
+.cf-studio-catalog-demo .cf-size-diagram { margin: 0 auto 1rem; text-align: center; }
+.cf-studio-catalog-demo .cf-size-diagram img { display: block; width: min(100%, 300px); height: auto; margin: 0 auto .75rem; }
+.cf-studio-catalog-demo .cf-size-diagram figcaption { color: var(--cf-muted); font-size: .9rem; }
+@media (max-width: 549px) {
+	.cf-studio-catalog-demo .sticky-add-to-cart--active { padding: 6px 12px max(6px, env(safe-area-inset-bottom)); }
+	.cf-studio-catalog-demo .sticky-add-to-cart__product { width: 100%; justify-content: space-between; gap: 8px; padding: 0; }
+	.cf-studio-catalog-demo .sticky-add-to-cart__product .sticky-add-to-cart-img { width: 40px; height: 40px; margin: 0; }
+	.cf-studio-catalog-demo .sticky-add-to-cart__product .price del,
+	.cf-studio-catalog-demo .sticky-add-to-cart__product .cf-price__save { display: none; }
+	.cf-studio-catalog-demo.has-sticky-product-cart .cf-offer-pill,
+	.cf-studio-catalog-demo.has-sticky-product-cart .back-to-top.active { bottom: calc(64px + env(safe-area-inset-bottom)); }
+}
 .cf-threadless {
 	--studio-swatch-blue: #008ccd;
 	--studio-swatch-label: #0076ad;

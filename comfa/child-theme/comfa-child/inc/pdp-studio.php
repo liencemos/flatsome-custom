@@ -10,6 +10,30 @@ function cf_studio_active( $product_id ) {
 	return ! empty( $layout['id'] ) && has_shortcode( (string) get_post_field( 'post_content', $layout['id'] ), 'cf_studio_deal' );
 }
 
+function cf_studio_catalog_demo() {
+	if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+		return false;
+	}
+	$id = get_queried_object_id();
+	$product = wc_get_product( $id );
+	return $product && 'CF-SUNRISE-TRAIL' === $product->get_sku() && cf_studio_active( $id );
+}
+
+add_filter( 'theme_mod_product_sticky_cart', function ( $value ) {
+	return cf_studio_catalog_demo() ? 1 : $value;
+} );
+
+add_filter( 'body_class', function ( $classes ) {
+	if ( cf_studio_catalog_demo() ) {
+		$classes[] = 'cf-studio-catalog-demo';
+	}
+	return $classes;
+} );
+
+function cf_studio_size_diagram() {
+	return '<figure class="cf-size-diagram"><img src="' . esc_url( CF_URL . '/assets/size-guide.svg' ) . '" width="320" height="240" alt="' . esc_attr__( 'T-shirt laid flat with arrows across the chest and from shoulder to hem', 'comfa' ) . '"><figcaption>' . esc_html__( 'Measure straight across the chest under the sleeves and double that number. Measure length from the highest point of the shoulder to the bottom hem.', 'comfa' ) . '</figcaption></figure>';
+}
+
 add_action( 'wp_enqueue_scripts', function () {
 	$id = get_queried_object_id();
 	if ( ! ( ( is_singular( 'product' ) && cf_studio_active( $id ) ) || ( is_singular( 'blocks' ) && has_shortcode( (string) get_post_field( 'post_content', $id ), 'cf_studio_deal' ) ) ) ) {
@@ -128,6 +152,7 @@ function cf_studio_elements() {
 		'wishlist' => array( 'Studio Wishlist', array() ),
 		'features' => array( 'Studio Product Features', array() ),
 		'region'   => array( 'Studio Shipping Region', array( 'label' => 'Shipping destination:' ) ),
+		'size_diagram' => array( 'Studio Size Diagram', array() ),
 	);
 }
 

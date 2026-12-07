@@ -97,10 +97,12 @@ foreach ( $cf_catalog['styles'] as $cf_slug => $cf_style ) {
 		$cf_expect( $cf_term && '' !== (string) get_term_meta( $cf_term->term_id, 'ux_color', true ), 'Colour term missing or has no swatch: ' . $cf_color );
 	}
 }
-foreach ( array( 'footer', 'mega-tees', 'mega-caps', 'pdp-story', 'page-404', 'bag-empty', 'pdp-studio', 'hero-v2', 'footer-v2' ) as $cf_slug ) {
+foreach ( array( 'footer', 'mega-tees', 'mega-caps', 'pdp-story', 'page-404', 'bag-empty', 'pdp-studio', 'hero-v2', 'footer-v2', 'studio-size-guide' ) as $cf_slug ) {
 	$cf_block = get_page_by_path( $cf_slug, OBJECT, 'blocks' );
 	$cf_expect( $cf_block && 'publish' === $cf_block->post_status && false === strpos( $cf_block->post_content, '{{' ), 'UX Block missing or has unresolved placeholders: ' . $cf_slug );
 }
+$cf_studio_size_guide = get_page_by_path( 'studio-size-guide', OBJECT, 'blocks' );
+$cf_expect( $cf_studio_size_guide && '' === $cf_studio_size_guide->post_password && has_shortcode( $cf_studio_size_guide->post_content, 'cf_studio_size_diagram' ) && is_readable( CF_DIR . '/assets/size-guide.svg' ), 'Studio Size Guide must include the measurement diagram.' );
 $cf_studio_product = wc_get_product_id_by_sku( 'CF-SUNRISE-TRAIL' );
 $cf_studio_block   = get_page_by_path( 'pdp-studio', OBJECT, 'blocks' );
 $cf_expect( $cf_studio_product && get_post_meta( $cf_studio_product, '_cf_studio_layout_seeded', true ), 'Studio product layout was not seeded.' );
@@ -201,4 +203,4 @@ if ( $cf_failures ) {
 	}
 	WP_CLI::error( count( $cf_failures ) . ' check(s) failed.' );
 }
-WP_CLI::success( sprintf( 'Comfa demo verified: %d products with %d variations, %d print-to-order designs with %d variations, 9 UX Blocks, 12 pages, swatches, coupon and classic cart.', count( $cf_catalog['products'] ), $cf_variations, count( $cf_catalog['designs'] ), $cf_design_variations ) );
+WP_CLI::success( sprintf( 'Comfa demo verified: %d products with %d variations, %d print-to-order designs with %d variations, 10 UX Blocks, 12 pages, swatches, coupon and classic cart.', count( $cf_catalog['products'] ), $cf_variations, count( $cf_catalog['designs'] ), $cf_design_variations ) );

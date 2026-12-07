@@ -210,9 +210,27 @@ function cf_seed_home_demo( $home_id, $ux_dir ) {
 	return $id;
 }
 
+function cf_seed_studio_size_guide( $ux_dir ) {
+	$slug = 'studio-size-guide';
+	$file = $ux_dir . 'blocks/' . $slug . '.txt';
+	$existing = get_page_by_path( $slug, OBJECT, 'blocks' );
+	if ( $existing && ! get_post_meta( $existing->ID, '_cf_seed_hash', true ) ) {
+		WP_CLI::error( 'Studio Size Guide slug is already in use.' );
+	}
+	if ( ! is_readable( $file ) ) {
+		WP_CLI::error( 'Missing Studio Size Guide export: ' . $file );
+	}
+	return cf_seed_post( 'blocks', $slug, 'Studio Size Guide', (string) file_get_contents( $file ) );
+}
+
 if ( 'home-demo' === ( $args[0] ?? '' ) ) {
 	$cf_demo_id = cf_seed_home_demo( (int) get_option( 'page_on_front' ), trailingslashit( $args[1] ?? CF_SEED_DIR . 'ux-builder' ) );
 	WP_CLI::success( 'Home Demo ready: ' . get_permalink( $cf_demo_id ) );
+	return;
+}
+if ( 'studio-size-guide' === ( $args[0] ?? '' ) ) {
+	$cf_diagram_id = cf_seed_studio_size_guide( trailingslashit( $args[1] ?? CF_SEED_DIR . 'ux-builder' ) );
+	WP_CLI::success( sprintf( 'Studio Size Guide ready: UX Block #%d.', $cf_diagram_id ) );
 	return;
 }
 
@@ -603,6 +621,7 @@ $cf_blocks  = array( 'footer' => 'Footer', 'mega-tees' => 'Mega Menu: T-Shirts',
 foreach ( $cf_blocks as $cf_slug => $cf_title ) {
 	$cf_context['blocks'][ $cf_slug ] = cf_seed_post( 'blocks', $cf_slug, $cf_title, cf_seed_render( (string) file_get_contents( $cf_ux . 'blocks/' . $cf_slug . '.txt' ), $cf_context ) );
 }
+$cf_context['blocks']['studio-size-guide'] = cf_seed_studio_size_guide( $cf_ux );
 $cf_studio_product = wc_get_product_id_by_sku( 'CF-SUNRISE-TRAIL' );
 $cf_studio_block   = $cf_context['blocks']['pdp-studio'];
 if ( $cf_studio_product && 'publish' === get_post_status( $cf_studio_block ) && ! get_post_meta( $cf_studio_product, '_cf_studio_layout_seeded', true ) ) {
