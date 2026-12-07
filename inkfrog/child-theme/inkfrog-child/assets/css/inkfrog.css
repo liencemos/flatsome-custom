@@ -307,6 +307,8 @@ input[type=text], input[type=email], input[type=search], input[type=tel], input[
 .if-also__item { display: grid; grid-template-columns: 100px 1fr; gap: 18px; padding: 14px 0; }
 .if-also .if-item__price .if-from, .if-also .if-item__price del { display: none; }
 .if-quick { display: flex; gap: 8px; margin: 12px 0 0; }
+.if-quick .button { flex: 1; min-width: 0; padding: 0 10px !important; }
+.if-also__body { min-width: 0; }
 .if-quick select { width: 66px; flex: 0 0 66px; height: 44px; margin: 0; padding: 0 8px; border-radius: 8px; background-color: transparent; }
 .if-quick .button, .if-also .button { margin: 0; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--if-ink) !important; border-radius: 8px !important; color: var(--if-ink) !important; background: transparent !important; font-size: 13px; letter-spacing: .06em; white-space: nowrap; }
 .if-quick .button:hover { background: var(--if-ink) !important; color: #fff !important; }
