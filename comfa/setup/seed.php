@@ -91,7 +91,12 @@ function cf_seed_post( $type, $slug, $title, $content, $extra = array() ) {
 	// get_page_by_path() also matches attachments, so look the slug up for this post type only.
 	$found    = get_posts( array( 'post_type' => $type, 'name' => $slug, 'post_status' => 'any', 'posts_per_page' => 1 ) );
 	$existing = $found ? $found[0] : null;
-	$fields   = isset( $extra['post_password'] ) ? array( 'post_password' => $extra['post_password'] ) : array();
+
+	$default_password = $extra['default_password'] ?? '';
+	$fields           = array();
+	if ( '' !== $default_password && ( ! $existing || '' === $existing->post_password ) ) {
+		$fields['post_password'] = $default_password;
+	}
 	if ( $existing ) {
 		$seeded = get_post_meta( $existing->ID, '_cf_seed_hash', true );
 		$keep   = true;
@@ -194,8 +199,7 @@ function cf_seed_home_demo( $home_id, $ux_dir ) {
 		remove_action( 'transition_post_status', '_wp_auto_add_pages_to_menu', $menu_hook );
 	}
 	try {
-		$protection = '' === $home->post_password ? array() : array( 'post_password' => $home->post_password );
-		$id = cf_seed_post( 'page', 'home-demo', 'Comfa Home Demo', '[block id="' . $blocks['hero-v2'] . '"]' . "\n\n" . ltrim( $body ), $protection );
+		$id = cf_seed_post( 'page', 'home-demo', 'Comfa Home Demo', '[block id="' . $blocks['hero-v2'] . '"]' . "\n\n" . ltrim( $body ), array( 'default_password' => $home->post_password ) );
 	} finally {
 		if ( false !== $menu_hook ) {
 			add_action( 'transition_post_status', '_wp_auto_add_pages_to_menu', $menu_hook, 3 );
