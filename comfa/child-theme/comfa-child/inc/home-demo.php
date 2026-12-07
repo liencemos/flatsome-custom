@@ -37,8 +37,35 @@ add_action( 'wp', function () {
 	) as $mod => $value ) {
 		add_filter( 'theme_mod_' . $mod, static function () use ( $value ) { return $value; } );
 	}
+	$page = get_queried_object();
+	$ticker = cf_home_demo_ticker_section( $page->post_content );
+	if ( '' !== $ticker && ! post_password_required( $page ) ) {
+		add_action( 'flatsome_after_header', static function () use ( $ticker ) {
+			echo do_shortcode( $ticker );
+		}, 5 );
+		add_filter( 'the_content', static function ( $content ) use ( $page, $ticker ) {
+			if ( (int) get_the_ID() === $page->ID && in_the_loop() && is_main_query() ) {
+				$position = strpos( $content, $ticker );
+				if ( false !== $position ) {
+					return substr_replace( $content, '', $position, strlen( $ticker ) );
+				}
+			}
+			return $content;
+		}, 8 );
+	}
 	add_action( 'flatsome_after_header', 'cf_home_demo_promises' );
 } );
+
+function cf_home_demo_ticker_section( $content ) {
+	preg_match_all( '/' . get_shortcode_regex( array( 'section' ) ) . '/s', $content, $sections, PREG_SET_ORDER );
+	foreach ( $sections as $section ) {
+		$attributes = shortcode_parse_atts( $section[3] );
+		if ( '' === $section[1] && '' === ( $section[6] ?? '' ) && in_array( 'cf-ticker', preg_split( '/\s+/', $attributes['class'] ?? '' ), true ) && has_shortcode( $section[5] ?? '', 'cf_ticker' ) ) {
+			return $section[0];
+		}
+	}
+	return '';
+}
 
 function cf_home_demo_promises() {
 	$minimum = cf_demo_us_free_shipping_minimum();

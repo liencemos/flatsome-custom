@@ -152,6 +152,10 @@ $cf_demo_menu_items = $cf_demo_menu ? wp_get_nav_menu_items( $cf_demo_menu ) : a
 $cf_expect( $cf_demo_mega && $cf_demo_menu_items && $cf_demo_mega->ID === (int) get_post_meta( $cf_demo_menu_items[0]->ID, '_menu_item_block', true ) && ! in_array( $cf_demo_menu, array_map( 'intval', get_nav_menu_locations() ), true ), 'Demo mega menu must be assigned only on Home Demo.' );
 $cf_expect( $cf_home_demo && $cf_demo_hero && 0 === strpos( $cf_home_demo->post_content, $cf_demo_hero_shortcode ) && false === strpos( $cf_home_demo->post_content, '{{' ), 'Home Demo must start with its own hero and resolve all placeholders.' );
 $cf_home_content = get_post_field( 'post_content', (int) get_option( 'page_on_front' ), 'raw' );
+if ( $cf_home_demo && has_shortcode( $cf_home_demo->post_content, 'cf_ticker' ) ) {
+	$cf_ticker = cf_home_demo_ticker_section( $cf_home_demo->post_content );
+	$cf_expect( has_shortcode( $cf_ticker, 'cf_ticker' ) && false !== strpos( do_shortcode( $cf_ticker ), 'cf-ticker__track' ), 'Home Demo must locate and render its existing marquee for the after-header hook.' );
+}
 if ( $cf_home_demo && md5( $cf_home_demo->post_content ) === get_post_meta( $cf_home_demo->ID, '_cf_seed_hash', true ) ) {
 	$cf_expect( ! has_shortcode( $cf_home_demo->post_content, 'cf_color_nav' ) && false === strpos( $cf_home_demo->post_content, 'class="cf-colors"' ), 'Home Demo must omit the Shop by Colour section.' );
 	$cf_expect( $cf_demo_discover && $cf_demo_closing && false !== strpos( $cf_home_demo->post_content, "$cf_demo_discover_shortcode\n\n$cf_demo_closing_shortcode" ) && false === strpos( $cf_home_content, $cf_demo_discover_shortcode ), 'The Discover Prints block must appear before the closing block on Home Demo only.' );
