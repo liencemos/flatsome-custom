@@ -123,15 +123,17 @@ function if_handle_contact() {
 		$topic = 'Something else';
 	}
 	wp_insert_post(
-		array(
-			'post_type'    => 'if_message',
-			'post_status'  => 'private',
-			'post_title'   => $topic . ' · ' . $name,
-			'post_content' => $message,
-			'meta_input'   => array(
-				'email' => $email,
-				'order' => $order,
-			),
+		wp_slash(
+			array(
+				'post_type'    => 'if_message',
+				'post_status'  => 'private',
+				'post_title'   => $topic . ' · ' . $name,
+				'post_content' => $message,
+				'meta_input'   => array(
+					'email' => $email,
+					'order' => $order,
+				),
+			)
 		)
 	);
 	wp_mail(
