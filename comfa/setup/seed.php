@@ -137,7 +137,7 @@ function cf_seed_post( $type, $slug, $title, $content, $extra = array() ) {
 
 function cf_seed_render( $text, $context ) {
 	return preg_replace_callback(
-		'/\{\{(img|src|url|block|ids):([^}]+)\}\}/',
+		'/\{\{(img|src|url|cat|product|block|ids):([^}]+)\}\}/',
 		function ( $match ) use ( $context ) {
 			list( , $kind, $value ) = $match;
 			switch ( $kind ) {
@@ -159,6 +159,12 @@ function cf_seed_render( $text, $context ) {
 					return isset( $context['blocks'][ $value ] ) ? (string) $context['blocks'][ $value ] : '0';
 				case 'ids':
 					return isset( $context['ids'][ $value ] ) ? implode( ',', $context['ids'][ $value ] ) : '';
+				case 'cat':
+					$link = get_term_link( $value, 'product_cat' );
+					return is_wp_error( $link ) ? '' : esc_url( $link );
+				case 'product':
+					$id = wc_get_product_id_by_sku( $value );
+					return $id && 'publish' === get_post_status( $id ) ? esc_url( get_permalink( $id ) ) : '';
 			}
 			return '';
 		},
@@ -177,14 +183,14 @@ function cf_seed_home_demo( $home_id, $ux_dir ) {
 		$body = $home->post_content;
 	}
 	$exports = array();
-	foreach ( array( 'hero-v2' => 'Home Demo: Hero', 'footer-v2' => 'Home Demo: Footer' ) as $slug => $title ) {
+	foreach ( array( 'hero-v2' => 'Home Demo: Hero', 'footer-v2' => 'Home Demo: Footer', 'home-demo-collections' => 'Home Demo: Collections', 'home-demo-closing' => 'Home Demo: Reviews and CTA', 'home-demo-mega' => 'Home Demo: Shop Menu' ) as $slug => $title ) {
 		$file = $ux_dir . 'blocks/' . $slug . '.txt';
 		if ( ! is_readable( $file ) ) {
 			WP_CLI::error( 'Missing Home Demo export: ' . $file );
 		}
 		$exports[ $slug ] = array( $title, (string) file_get_contents( $file ) );
 	}
-	foreach ( array( 'home-demo' => 'page', 'hero-v2' => 'blocks', 'footer-v2' => 'blocks' ) as $slug => $type ) {
+	foreach ( array( 'home-demo' => 'page' ) + array_fill_keys( array_keys( $exports ), 'blocks' ) as $slug => $type ) {
 		$existing = get_page_by_path( $slug, OBJECT, $type );
 		if ( ( $existing && ! get_post_meta( $existing->ID, '_cf_seed_hash', true ) ) || ( ! $existing && wp_unique_post_slug( $slug, 0, 'publish', $type, 0 ) !== $slug ) ) {
 			WP_CLI::error( 'Home Demo slug is already in use: ' . $slug );
@@ -199,7 +205,8 @@ function cf_seed_home_demo( $home_id, $ux_dir ) {
 		remove_action( 'transition_post_status', '_wp_auto_add_pages_to_menu', $menu_hook );
 	}
 	try {
-		$id = cf_seed_post( 'page', 'home-demo', 'Comfa Home Demo', '[block id="' . $blocks['hero-v2'] . '"]' . "\n\n" . ltrim( $body ), array( 'default_password' => $home->post_password ) );
+		$content = sprintf( "[block id=\"%d\"]\n\n[block id=\"%d\"]\n\n%s\n\n[block id=\"%d\"]", $blocks['hero-v2'], $blocks['home-demo-collections'], ltrim( $body ), $blocks['home-demo-closing'] );
+		$id = cf_seed_post( 'page', 'home-demo', 'Comfa Home Demo', $content, array( 'default_password' => $home->post_password ) );
 	} finally {
 		if ( false !== $menu_hook ) {
 			add_action( 'transition_post_status', '_wp_auto_add_pages_to_menu', $menu_hook, 3 );
@@ -207,6 +214,26 @@ function cf_seed_home_demo( $home_id, $ux_dir ) {
 	}
 	update_post_meta( $id, '_footer', 'disabled' );
 	update_post_meta( $id, '_cf_home_demo_footer', $blocks['footer-v2'] );
+	$menu = wp_get_nav_menu_object( (int) get_post_meta( $id, '_cf_home_demo_menu', true ) );
+	if ( ! $menu ) {
+		$menu_id = wp_create_nav_menu( 'Comfa Home Demo' );
+		if ( is_wp_error( $menu_id ) ) {
+			WP_CLI::error( $menu_id->get_error_message() );
+		}
+		$item = wp_update_nav_menu_item( $menu_id, 0, array(
+			'menu-item-title'  => 'Shop',
+			'menu-item-url'    => cf_seed_render( '{{url:/shop/}}', array() ),
+			'menu-item-status' => 'publish',
+			'menu-item-type'   => 'custom',
+		) );
+		if ( is_wp_error( $item ) ) {
+			wp_delete_nav_menu( $menu_id );
+			WP_CLI::error( $item->get_error_message() );
+		}
+		update_post_meta( $item, '_menu_item_block', $blocks['home-demo-mega'] );
+		update_post_meta( $item, '_menu_item_design', 'full-width' );
+		update_post_meta( $id, '_cf_home_demo_menu', $menu_id );
+	}
 	return $id;
 }
 
@@ -865,4 +892,4 @@ $cf_cod = get_option( 'woocommerce_cod_settings', array() );
 update_option( 'woocommerce_cod_settings', array_merge( is_array( $cf_cod ) ? $cf_cod : array(), array( 'enabled' => 'yes', 'title' => 'Cash on delivery (demo)' ) ) );
 
 flush_rewrite_rules();
-WP_CLI::success( sprintf( 'Comfa demo seeded: %d products, %d UX Blocks, %d pages.', count( $cf_ids['all'] ), count( $cf_context['blocks'] ) + 2, count( $cf_page_ids ) + 1 ) );
+WP_CLI::success( sprintf( 'Comfa demo seeded: %d products, %d UX Blocks, %d pages.', count( $cf_ids['all'] ), count( $cf_context['blocks'] ) + 5, count( $cf_page_ids ) + 1 ) );

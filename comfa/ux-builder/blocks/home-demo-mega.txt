@@ -1,0 +1,22 @@
+[row class="cf-demo-mega" v_align="middle"]
+[col span="4"]
+<h3>Apparel</h3>
+<ul>
+<li><a href="{{cat:t-shirts}}">T-Shirts</a></li>
+<li><a href="{{cat:hoodies}}">Hoodies</a></li>
+<li><a href="{{cat:long-sleeve}}">Long Sleeves</a></li>
+</ul>
+[/col]
+[col span="4"]
+<h3>Accessories</h3>
+<ul>
+<li><a href="{{cat:caps}}">Caps</a></li>
+<li><a href="{{cat:socks}}">Socks</a></li>
+<li><a href="{{url:/shop/}}">Shop everything</a></li>
+</ul>
+[/col]
+[col span="4"]
+[ux_image id="{{img:sunrise-trail-unisex-t-shirt-navy.webp}}" image_size="medium" link="{{product:CF-SUNRISE-TRAIL}}"]
+<p><a href="{{product:CF-SUNRISE-TRAIL}}">Featured: Sunrise Trail</a></p>
+[/col]
+[/row]

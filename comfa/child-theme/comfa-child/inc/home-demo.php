@@ -14,6 +14,81 @@ function cf_is_home_demo() {
 	return is_page( 'home-demo' ) && (int) get_queried_object_id() === cf_home_demo_id();
 }
 
+add_action( 'wp', function () {
+	if ( ! cf_is_home_demo() || ! ( $menu = (int) get_post_meta( get_queried_object_id(), '_cf_home_demo_menu', true ) ) ) {
+		return;
+	}
+	add_filter( 'theme_mod_nav_menu_locations', function ( $locations ) use ( $menu ) {
+		$locations['primary'] = $menu;
+		return $locations;
+	} );
+	add_filter( 'body_class', function ( $classes ) {
+		$classes[] = 'cf-home-demo-expanded';
+		return $classes;
+	} );
+	foreach ( array(
+		'header_mobile_elements_bottom' => array( 'search-form' ),
+		'header_sticky'                 => 1,
+		'topbar_show'                   => false,
+		'sticky_hide_on_scroll'         => false,
+		'bottombar_sticky'              => false,
+		'topbar_sticky'                 => false,
+		'search_result'                 => 1,
+	) as $mod => $value ) {
+		add_filter( 'theme_mod_' . $mod, static function () use ( $value ) { return $value; } );
+	}
+	add_action( 'flatsome_after_header', 'cf_home_demo_promises' );
+} );
+
+function cf_home_demo_promises() {
+	$minimum = cf_demo_us_free_shipping_minimum();
+	echo '<aside class="cf-demo-promises" aria-label="' . esc_attr__( 'Shopping benefits', 'comfa' ) . '"><ul>';
+	if ( null !== $minimum ) {
+		echo '<li><a href="' . esc_url( home_url( '/shipping-returns/' ) ) . '">';
+		echo $minimum > 0
+			? wp_kses_post( sprintf( __( 'Free US shipping from %s', 'comfa' ), wc_price( $minimum ) ) )
+			: esc_html__( 'Free US shipping', 'comfa' );
+		echo '</a></li>';
+	}
+	echo '<li><a href="' . esc_url( home_url( '/return-refund-policy/' ) ) . '" aria-label="' . esc_attr__( '30-day return promise; see the full 60-day policy', 'comfa' ) . '">' . esc_html__( '30-day returns', 'comfa' ) . '</a></li>';
+	echo '<li>' . esc_html__( 'Printed in the US', 'comfa' ) . '</li></ul></aside>';
+}
+
+add_shortcode( 'cf_home_demo_reviews', function () {
+	if ( ! cf_is_home_demo() ) {
+		return '';
+	}
+	$reviews = get_comments( array(
+		'status'      => 'approve',
+		'type'        => 'review',
+		'post_type'   => 'product',
+		'post_status' => 'publish',
+		'meta_query'  => array(
+			array( 'key' => '_cf_seed', 'compare' => 'NOT EXISTS' ),
+			array( 'key' => 'rating', 'value' => array( 1, 5 ), 'type' => 'NUMERIC', 'compare' => 'BETWEEN' ),
+		),
+	) );
+	$reviews = array_filter( $reviews, static function ( $review ) {
+		return '' === get_post_field( 'post_password', $review->comment_post_ID );
+	} );
+	if ( ! $reviews ) {
+		return '<p>' . esc_html__( 'No customer reviews yet.', 'comfa' ) . '</p>';
+	}
+	$average = array_sum( array_map( static function ( $review ) {
+		return (int) get_comment_meta( $review->comment_ID, 'rating', true );
+	}, $reviews ) ) / count( $reviews );
+	$html = '<div class="cf-demo-review-average">' . wc_get_rating_html( $average ) . ' ' . esc_html( sprintf( __( '%s out of 5', 'comfa' ), number_format_i18n( $average, 1 ) ) ) . '</div><div class="cf-demo-review-grid">';
+	foreach ( array_slice( $reviews, 0, 3 ) as $review ) {
+		$photo = '';
+		$image = new WP_HTML_Tag_Processor( $review->comment_content );
+		if ( $image->next_tag( 'IMG' ) && preg_match( '/(?:^|\s)wp-image-(\d+)(?:\s|$)/', (string) $image->get_attribute( 'class' ), $match ) ) {
+			$photo = wp_get_attachment_image( (int) $match[1], 'medium' );
+		}
+		$html .= '<figure>' . $photo . '<blockquote>' . esc_html( wp_trim_words( wp_strip_all_tags( $review->comment_content ), 32 ) ) . '</blockquote><figcaption>' . esc_html( $review->comment_author ) . ' · <a href="' . esc_url( get_permalink( $review->comment_post_ID ) ) . '">' . esc_html( get_the_title( $review->comment_post_ID ) ) . '</a></figcaption></figure>';
+	}
+	return $html . '</div>';
+} );
+
 add_filter( 'pre_do_shortcode_tag', function ( $output, $tag, $attributes, $match ) {
 	if ( false !== $output || 'ux_products' !== $tag || ! cf_is_home_demo() || ! function_exists( 'ux_products' ) ) {
 		return $output;
