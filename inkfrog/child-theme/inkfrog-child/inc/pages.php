@@ -114,7 +114,7 @@ function if_handle_contact() {
 	$email   = sanitize_email( wp_unslash( $_POST['email'] ?? '' ) );
 	$topic   = sanitize_text_field( wp_unslash( $_POST['topic'] ?? '' ) );
 	$order   = sanitize_text_field( wp_unslash( $_POST['order'] ?? '' ) );
-	$message = sanitize_textarea_field( wp_unslash( $_POST['message'] ?? '' ) );
+	$message = trim( wp_strip_all_tags( wp_unslash( $_POST['message'] ?? '' ) ) );
 	if ( ! $name || ! is_email( $email ) || ! $message ) {
 		wp_safe_redirect( add_query_arg( 'contact', 'error', $back ) );
 		exit;
