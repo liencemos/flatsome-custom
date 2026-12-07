@@ -32,7 +32,7 @@ input[type=text], input[type=email], input[type=search], input[type=tel], input[
 .if-promo__track span::after { content: "|"; position: absolute; right: -3px; opacity: .8; }
 .if-promo:hover .if-promo__track { animation-play-state: paused; }
 @keyframes if-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .if-promo__track { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .if-promo { overflow-x: auto; } .if-promo__track { animation: none; } }
 
 /* Header */
 .header-main, .header-bottom, .header-wrapper.stuck .header-main { background-color: var(--if-bg) !important; }
