@@ -141,6 +141,8 @@ $cf_expect( $cf_home_demo && 'publish' === $cf_home_demo->post_status && 'disabl
 $cf_expect( $cf_home_demo && $cf_demo_hero && 0 === strpos( $cf_home_demo->post_content, '[block id="' . $cf_demo_hero->ID . '"]' ) && false === strpos( $cf_home_demo->post_content, 'class="cf-hero"' ) && false === strpos( $cf_home_demo->post_content, '{{' ), 'Home Demo must replace the original hero and resolve all placeholders.' );
 $cf_expect( $cf_demo_footer && has_shortcode( $cf_demo_footer->post_content, 'cf_newsletter' ) && has_shortcode( $cf_demo_footer->post_content, 'ux_payment_icons' ), 'Home Demo footer must retain the newsletter and payment icons.' );
 if ( $cf_home_demo ) {
+	$cf_home_password = get_post_field( 'post_password', (int) get_option( 'page_on_front' ), 'raw' );
+	$cf_expect( '' === $cf_home_password || $cf_home_password === $cf_home_demo->post_password, 'Home Demo must inherit the homepage password when the homepage is protected.' );
 	$cf_expect( in_array( $cf_home_demo->ID, apply_filters( 'wp_list_pages_excludes', array() ), true ), 'Home Demo must be excluded from fallback page menus.' );
 	$cf_expect( in_array( $cf_home_demo->ID, apply_filters( 'wp_sitemaps_posts_query_args', array( 'post__not_in' => array( 1 ) ), 'page' )['post__not_in'], true ), 'Home Demo must be excluded from the WordPress sitemap.' );
 }

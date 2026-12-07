@@ -91,25 +91,34 @@ function cf_seed_post( $type, $slug, $title, $content, $extra = array() ) {
 	// get_page_by_path() also matches attachments, so look the slug up for this post type only.
 	$found    = get_posts( array( 'post_type' => $type, 'name' => $slug, 'post_status' => 'any', 'posts_per_page' => 1 ) );
 	$existing = $found ? $found[0] : null;
+	$fields   = isset( $extra['post_password'] ) ? array( 'post_password' => $extra['post_password'] ) : array();
 	if ( $existing ) {
 		$seeded = get_post_meta( $existing->ID, '_cf_seed_hash', true );
+		$keep   = true;
 		if ( $seeded && md5( $existing->post_content ) !== $seeded ) {
 			WP_CLI::log( "Kept edited $type: $slug" );
-			return (int) $existing->ID;
-		}
-		if ( ! $seeded && '' !== trim( $existing->post_content ) && empty( $extra['force'] ) ) {
+		} elseif ( ! $seeded && '' !== trim( $existing->post_content ) && empty( $extra['force'] ) ) {
 			WP_CLI::log( "Kept existing $type: $slug" );
-			return (int) $existing->ID;
+		} else {
+			$keep                  = false;
+			$fields['post_content'] = $content;
 		}
-		// Only the body is refreshed; a renamed title, status or template stays as the merchant left it.
-		wp_update_post( wp_slash( array( 'ID' => $existing->ID, 'post_content' => $content ) ) );
 		$id = (int) $existing->ID;
+		if ( $fields ) {
+			$result = wp_update_post( wp_slash( array( 'ID' => $id ) + $fields ), true );
+			if ( is_wp_error( $result ) ) {
+				WP_CLI::error( "$type $slug: " . $result->get_error_message() );
+			}
+		}
+		if ( $keep ) {
+			return $id;
+		}
 	} else {
 		// Stop before inserting when other content (e.g. a media file) owns the slug; WordPress would publish "slug-2".
 		if ( wp_unique_post_slug( $slug, 0, 'publish', $type, 0 ) !== $slug ) {
 			WP_CLI::error( "$type $slug: the slug is already used by other content." );
 		}
-		$id = wp_insert_post( wp_slash( array( 'post_type' => $type, 'post_name' => $slug, 'post_title' => $title, 'post_content' => $content, 'post_status' => 'publish' ) ), true );
+		$id = wp_insert_post( wp_slash( array( 'post_type' => $type, 'post_name' => $slug, 'post_title' => $title, 'post_content' => $content, 'post_status' => 'publish' ) + $fields ), true );
 		if ( is_wp_error( $id ) ) {
 			WP_CLI::error( "$type $slug: " . $id->get_error_message() );
 		}
@@ -184,7 +193,8 @@ function cf_seed_home_demo( $home_id, $ux_dir ) {
 		remove_action( 'transition_post_status', '_wp_auto_add_pages_to_menu', $menu_hook );
 	}
 	try {
-		$id = cf_seed_post( 'page', 'home-demo', 'Comfa Home Demo', '[block id="' . $blocks['hero-v2'] . '"]' . "\n\n" . ltrim( $body ) );
+		$protection = '' === $home->post_password ? array() : array( 'post_password' => $home->post_password );
+		$id = cf_seed_post( 'page', 'home-demo', 'Comfa Home Demo', '[block id="' . $blocks['hero-v2'] . '"]' . "\n\n" . ltrim( $body ), $protection );
 	} finally {
 		if ( false !== $menu_hook ) {
 			add_action( 'transition_post_status', '_wp_auto_add_pages_to_menu', $menu_hook, 3 );
