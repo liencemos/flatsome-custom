@@ -169,6 +169,40 @@ foreach ( array( array( 'min_amount', '75', true ), array( 'min_amount', '100', 
 	$cf_expect( $cf_show_badge === ( false !== strpos( $cf_badges, 'cf-demo-card-badge--ship' ) ), 'Home Demo Free ship badge must honor the enabled US shipping rule: ' . var_export( $cf_requires, true ) . ' / ' . $cf_minimum );
 }
 $GLOBALS['product'] = $cf_previous_product;
+$cf_regional_zone = new WC_Shipping_Zone();
+$cf_regional_zone->set_zone_name( 'Comfa check: California' );
+$cf_regional_zone->add_location( 'US:CA', 'state' );
+$cf_regional_zone->save();
+$cf_regional_minimum = null;
+$cf_shipping_mode = 'all';
+$cf_zone_methods = static function ( $methods, $raw, $classes, $zone ) use ( $cf_regional_zone, &$cf_regional_minimum ) {
+	$minimum = $zone->get_id() === $cf_regional_zone->get_id() ? $cf_regional_minimum : '75';
+	if ( null === $minimum ) {
+		return array();
+	}
+	$method = new WC_Shipping_Free_Shipping( PHP_INT_MAX );
+	$method->instance_settings = array( 'requires' => 'min_amount', 'min_amount' => $minimum );
+	return array( $method );
+};
+$cf_ship_to_mode = static function () use ( &$cf_shipping_mode ) { return $cf_shipping_mode; };
+$cf_ship_to_list = static function () { return array( 'CA' ); };
+add_filter( 'woocommerce_shipping_zone_shipping_methods', $cf_zone_methods, 10, 4 );
+add_filter( 'pre_option_woocommerce_ship_to_countries', $cf_ship_to_mode );
+add_filter( 'pre_option_woocommerce_specific_ship_to_countries', $cf_ship_to_list );
+try {
+	$cf_expect( null === cf_demo_us_free_shipping_minimum(), 'A US state zone without free shipping must suppress the badge.' );
+	$cf_regional_minimum = '100';
+	$cf_expect( 100.0 === cf_demo_us_free_shipping_minimum(), 'The badge must use the highest minimum across US zones.' );
+	$cf_shipping_mode = 'specific';
+	$cf_expect( null === cf_demo_us_free_shipping_minimum(), 'Excluding the US from shipping destinations must suppress the badge.' );
+	$cf_shipping_mode = 'disabled';
+	$cf_expect( null === cf_demo_us_free_shipping_minimum(), 'Disabling shipping must suppress the badge.' );
+} finally {
+	remove_filter( 'pre_option_woocommerce_specific_ship_to_countries', $cf_ship_to_list );
+	remove_filter( 'pre_option_woocommerce_ship_to_countries', $cf_ship_to_mode );
+	remove_filter( 'woocommerce_shipping_zone_shipping_methods', $cf_zone_methods );
+	$cf_regional_zone->delete( true );
+}
 if ( $cf_home_demo ) {
 	$cf_home_password = get_post_field( 'post_password', (int) get_option( 'page_on_front' ), 'raw' );
 	$cf_expect( '' === $cf_home_password || '' !== $cf_home_demo->post_password, 'Home Demo must be password-protected when the homepage is protected.' );

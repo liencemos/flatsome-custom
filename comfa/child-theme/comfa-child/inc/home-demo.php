@@ -47,22 +47,58 @@ add_filter( 'pre_do_shortcode_tag', function ( $output, $tag, $attributes, $matc
 }, 10, 4 );
 
 function cf_demo_us_free_shipping_minimum() {
-	$zone = WC_Shipping_Zones::get_zone_matching_package( array(
+	$countries = WC()->countries;
+	if ( 'disabled' === get_option( 'woocommerce_ship_to_countries' ) || ! isset( $countries->get_shipping_countries()['US'] ) ) {
+		return null;
+	}
+
+	$bare_zone = WC_Shipping_Zones::get_zone_matching_package( array(
 		'destination' => array( 'country' => 'US', 'state' => '', 'postcode' => '' ),
 	) );
-	$minimum = null;
-	foreach ( $zone->get_shipping_methods( true ) as $method ) {
-		if ( 'free_shipping' !== $method->id ) {
+	$zone_methods = array( $bare_zone->get_id() => $bare_zone->get_shipping_methods( true ) );
+	$continent    = $countries->get_continent_code_for_country( 'US' );
+	foreach ( WC_Shipping_Zones::get_zones() as $id => $zone ) {
+		if ( isset( $zone_methods[ $id ] ) ) {
 			continue;
 		}
-		$requires = $method->get_option( 'requires' );
-		if ( '' === $requires ) {
-			return 0.0;
+		$regions = array_filter( $zone['zone_locations'], static function ( $location ) {
+			return 'postcode' !== $location->type;
+		} );
+		// WooCommerce treats postcode-only zones as geographically unrestricted.
+		if ( ! $regions ) {
+			$zone_methods[ $id ] = $zone['shipping_methods'];
 		}
-		if ( in_array( $requires, array( 'min_amount', 'either' ), true ) ) {
-			$amount = (float) $method->get_option( 'min_amount' );
-			$minimum = null === $minimum ? $amount : min( $minimum, $amount );
+		foreach ( $regions as $location ) {
+			if ( ( 'country' === $location->type && 'US' === $location->code )
+				|| ( 'state' === $location->type && 0 === strpos( $location->code, 'US:' ) )
+				|| ( 'continent' === $location->type && $continent === $location->code ) ) {
+				$zone_methods[ $id ] = $zone['shipping_methods'];
+				break;
+			}
 		}
+	}
+
+	$minimum = 0.0;
+	foreach ( $zone_methods as $methods ) {
+		$zone_minimum = null;
+		foreach ( $methods as $method ) {
+			if ( 'free_shipping' !== $method->id || 'yes' !== $method->enabled ) {
+				continue;
+			}
+			$requires = $method->get_option( 'requires' );
+			if ( '' === $requires ) {
+				$zone_minimum = 0.0;
+				break;
+			}
+			if ( in_array( $requires, array( 'min_amount', 'either' ), true ) ) {
+				$amount = (float) $method->get_option( 'min_amount' );
+				$zone_minimum = null === $zone_minimum ? $amount : min( $zone_minimum, $amount );
+			}
+		}
+		if ( null === $zone_minimum ) {
+			return null;
+		}
+		$minimum = max( $minimum, $zone_minimum );
 	}
 	return $minimum;
 }
