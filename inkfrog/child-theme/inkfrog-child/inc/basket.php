@@ -5,27 +5,37 @@
 
 defined( 'ABSPATH' ) || exit;
 
-/** Lowest free-shipping minimum configured in any shipping zone (0 when none). */
-function if_free_shipping_threshold() {
-	static $threshold = null;
-	if ( null !== $threshold ) {
-		return $threshold;
+/**
+ * Free-shipping goal for the zone that matches the current basket, measured the
+ * same way WooCommerce's free_shipping method does. Null when no minimum applies.
+ */
+function if_free_shipping_progress() {
+	$cart = WC()->cart;
+	if ( ! $cart || ! class_exists( 'WC_Shipping_Zones' ) ) {
+		return null;
 	}
-	$threshold = 0.0;
-	if ( ! class_exists( 'WC_Shipping_Zones' ) ) {
-		return $threshold;
-	}
-	$zones   = WC_Shipping_Zones::get_zones();
-	$zones[] = array( 'shipping_methods' => WC_Shipping_Zones::get_zone( 0 )->get_shipping_methods( true ) );
-	foreach ( $zones as $zone ) {
-		foreach ( $zone['shipping_methods'] as $method ) {
-			if ( 'free_shipping' === $method->id && 'yes' === $method->enabled && in_array( $method->requires, array( 'min_amount', 'either' ), true ) ) {
-				$min       = (float) $method->min_amount;
-				$threshold = $threshold ? min( $threshold, $min ) : $min;
-			}
+	$packages = $cart->get_shipping_packages();
+	$package  = $packages ? reset( $packages ) : array(
+		'destination' => array(
+			'country'  => WC()->customer ? WC()->customer->get_shipping_country() : '',
+			'state'    => WC()->customer ? WC()->customer->get_shipping_state() : '',
+			'postcode' => WC()->customer ? WC()->customer->get_shipping_postcode() : '',
+		),
+	);
+	foreach ( WC_Shipping_Zones::get_zone_matching_package( $package )->get_shipping_methods( true ) as $method ) {
+		if ( 'free_shipping' !== $method->id || ! in_array( $method->requires, array( 'min_amount', 'either' ), true ) ) {
+			continue;
 		}
+		$total = (float) $cart->get_displayed_subtotal();
+		if ( 'yes' !== $method->ignore_discounts ) {
+			$total -= (float) $cart->get_discount_total() + ( $cart->display_prices_including_tax() ? (float) $cart->get_discount_tax() : 0 );
+		}
+		return array(
+			'min'   => (float) $method->min_amount,
+			'total' => max( 0, $total ),
+		);
 	}
-	return $threshold;
+	return null;
 }
 
 /** Best-selling visible products that are not already in the cart. */

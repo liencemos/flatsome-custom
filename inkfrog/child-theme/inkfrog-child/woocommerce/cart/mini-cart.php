@@ -8,8 +8,9 @@
 defined( 'ABSPATH' ) || exit;
 
 $if_cart      = WC()->cart;
-$if_threshold = if_free_shipping_threshold();
-$if_subtotal  = $if_cart ? (float) $if_cart->get_displayed_subtotal() : 0;
+$if_progress  = if_free_shipping_progress();
+$if_threshold = $if_progress ? $if_progress['min'] : 0;
+$if_subtotal  = $if_progress ? $if_progress['total'] : 0;
 $if_trash     = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
 
 do_action( 'woocommerce_before_mini_cart' );
