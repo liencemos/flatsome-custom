@@ -53,7 +53,9 @@ function if_basket_suggestions( $limit = 3 ) {
 			'status'     => 'publish',
 			'visibility' => 'catalog',
 			'limit'      => $limit,
-			'orderby'    => 'popularity',
+			'orderby'    => 'meta_value_num',
+			'meta_key'   => 'total_sales', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'order'      => 'DESC',
 			'exclude'    => $in_cart,
 		)
 	);

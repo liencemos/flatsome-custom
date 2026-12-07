@@ -26,7 +26,9 @@ function if_mega_products( $limit, $args = array() ) {
 				'status'     => 'publish',
 				'visibility' => 'catalog',
 				'limit'      => $limit,
-				'orderby'    => 'popularity',
+				'orderby'    => 'meta_value_num',
+				'meta_key'   => 'total_sales', // phpcs:ignore WordPress.DB.SlowDBQuery
+				'order'      => 'DESC',
 			),
 			$args
 		)

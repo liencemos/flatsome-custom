@@ -467,7 +467,7 @@ foreach ( $if_catalog['designs'] as $index => $design ) {
 // Category thumbnails: first product image of each category.
 foreach ( array_keys( $if_catalog['categories'] ) as $slug ) {
 	$term = get_term_by( 'slug', $slug, 'product_cat' );
-	$ids  = wc_get_products( array( 'category' => array( $slug ), 'limit' => 1, 'return' => 'ids', 'orderby' => 'popularity' ) );
+	$ids  = wc_get_products( array( 'category' => array( $slug ), 'limit' => 1, 'return' => 'ids', 'orderby' => 'meta_value_num', 'meta_key' => 'total_sales', 'order' => 'DESC' ) );
 	if ( $term && $ids ) {
 		update_term_meta( $term->term_id, 'thumbnail_id', get_post_thumbnail_id( $ids[0] ) );
 	}

@@ -106,7 +106,9 @@ add_shortcode(
 						'status'     => 'publish',
 						'limit'      => 6,
 						'exclude'    => $used,
-						'orderby'    => 'popularity',
+						'orderby'    => 'meta_value_num',
+						'meta_key'   => 'total_sales', // phpcs:ignore WordPress.DB.SlowDBQuery
+						'order'      => 'DESC',
 						'return'     => 'ids',
 						'tax_query'  => array(
 							array(
