@@ -201,11 +201,12 @@ add_filter(
 		}
 		$same_artist = wc_get_products(
 			array(
-				'status'    => 'publish',
-				'limit'     => isset( $args['limit'] ) ? (int) $args['limit'] : 4,
-				'exclude'   => array( $product_id ),
-				'return'    => 'ids',
-				'tax_query' => array(
+				'status'     => 'publish',
+				'visibility' => 'catalog',
+				'limit'      => isset( $args['limit'] ) ? (int) $args['limit'] : 4,
+				'exclude'    => array( $product_id ),
+				'return'     => 'ids',
+				'tax_query'  => array(
 					array(
 						'taxonomy' => IF_ARTIST_TAX,
 						'field'    => 'term_id',
@@ -214,6 +215,7 @@ add_filter(
 				),
 			)
 		);
+		$GLOBALS['if_related_same_artist'] = (bool) $same_artist;
 		return $same_artist ? $same_artist : $related;
 	},
 	10,
@@ -223,9 +225,7 @@ add_filter(
 add_filter(
 	'woocommerce_product_related_products_heading',
 	function ( $heading ) {
-		$product_id = get_queried_object_id();
-		$artist     = is_product() ? if_product_artist( $product_id ) : null;
-		$has_more   = $artist && count( get_objects_in_term( $artist->term_id, IF_ARTIST_TAX ) ) > 1;
-		return $has_more ? sprintf( __( 'More from %s', 'inkfrog' ), $artist->name ) : $heading;
+		$artist = is_product() && ! empty( $GLOBALS['if_related_same_artist'] ) ? if_product_artist( get_queried_object_id() ) : null;
+		return $artist ? sprintf( __( 'More from %s', 'inkfrog' ), $artist->name ) : $heading;
 	}
 );
