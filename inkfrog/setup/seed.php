@@ -245,7 +245,9 @@ function if_seed_product( $design, $catalog, $attr_ids, $index ) {
 	$product->set_gallery_image_ids( array( if_seed_asset( $design['slug'] . '-art.jpg', $design['title'] . ' artwork' ) ) );
 	update_post_meta( $product_id, '_if_color_images', $images );
 	update_post_meta( $product_id, '_if_apparel_type', $design['type'] );
-	update_post_meta( $product_id, 'total_sales', 40 + ( ( $index * 37 ) % 160 ) + ( ! empty( $design['featured'] ) ? 200 : 0 ) );
+	if ( ! $post ) {
+		update_post_meta( $product_id, 'total_sales', 40 + ( ( $index * 37 ) % 160 ) + ( ! empty( $design['featured'] ) ? 200 : 0 ) );
+	}
 	$product->save();
 
 	// One variation per fit × color; size is "any" so every size shares the fit price.
