@@ -46,6 +46,27 @@ add_filter( 'pre_do_shortcode_tag', function ( $output, $tag, $attributes, $matc
 	return apply_filters( 'do_shortcode_tag', $output, $tag, $attributes, $match );
 }, 10, 4 );
 
+function cf_demo_us_free_shipping_minimum() {
+	$zone = WC_Shipping_Zones::get_zone_matching_package( array(
+		'destination' => array( 'country' => 'US', 'state' => '', 'postcode' => '' ),
+	) );
+	$minimum = null;
+	foreach ( $zone->get_shipping_methods( true ) as $method ) {
+		if ( 'free_shipping' !== $method->id ) {
+			continue;
+		}
+		$requires = $method->get_option( 'requires' );
+		if ( '' === $requires ) {
+			return 0.0;
+		}
+		if ( in_array( $requires, array( 'min_amount', 'either' ), true ) ) {
+			$amount = (float) $method->get_option( 'min_amount' );
+			$minimum = null === $minimum ? $amount : min( $minimum, $amount );
+		}
+	}
+	return $minimum;
+}
+
 function cf_demo_card_badges() {
 	global $product;
 	if ( ! $product instanceof WC_Product ) {
@@ -55,10 +76,10 @@ function cf_demo_card_badges() {
 	$created = $product->get_date_created();
 	$is_new = 'new' === $badge || has_term( 'new', 'product_tag', $product->get_id() ) || ( $created && $created->getTimestamp() > time() - 30 * DAY_IN_SECONDS );
 	$is_best = in_array( $badge, array( 'in demand', 'best seller' ), true ) || has_term( 'best-seller', 'product_tag', $product->get_id() );
-	$threshold = (float) cf_setting( 'free_shipping_threshold' );
+	$threshold = cf_demo_us_free_shipping_minimum();
 	$max_price = $product->is_type( 'variable' ) ? (float) $product->get_variation_price( 'max' ) : (float) $product->get_price();
 	$min_price = $product->is_type( 'variable' ) ? (float) $product->get_variation_price() : $max_price;
-	$free_ship = $threshold > 0 && $max_price >= $threshold && $product->needs_shipping();
+	$free_ship = null !== $threshold && $max_price >= $threshold && $product->needs_shipping();
 	if ( ! $is_new && ! $is_best && ! $free_ship ) {
 		return;
 	}

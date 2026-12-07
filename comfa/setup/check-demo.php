@@ -149,6 +149,26 @@ if ( $cf_home_demo && 1 === preg_match_all( '~\[section\s+class="cf-hero"(?:\s[^
 	$cf_expect( $cf_demo_hero_shortcode . "\n\n" . ltrim( $cf_home_content ) === $cf_home_demo->post_content, 'Home Demo must keep the full homepage body when it cannot identify the original hero.' );
 }
 $cf_expect( $cf_demo_footer && has_shortcode( $cf_demo_footer->post_content, 'cf_newsletter' ) && has_shortcode( $cf_demo_footer->post_content, 'ux_payment_icons' ), 'Home Demo footer must retain the newsletter and payment icons.' );
+$cf_previous_product = $GLOBALS['product'] ?? null;
+$GLOBALS['product'] = new WC_Product_Simple();
+$GLOBALS['product']->set_price( '80' );
+foreach ( array( array( 'min_amount', '75', true ), array( 'min_amount', '100', false ), array( 'coupon', '75', false ), array( 'both', '75', false ), array( 'either', '75', true ), array( '', '100', true ), array( null, '75', false ) ) as list( $cf_requires, $cf_minimum, $cf_show_badge ) ) {
+	$cf_settings = static function () use ( $cf_requires, $cf_minimum ) {
+		return array( 'requires' => $cf_requires, 'min_amount' => $cf_minimum );
+	};
+	$cf_methods = static function () use ( $cf_requires ) {
+		return null === $cf_requires ? array() : array( new WC_Shipping_Free_Shipping( PHP_INT_MAX ) );
+	};
+	add_filter( 'pre_option_woocommerce_free_shipping_' . PHP_INT_MAX . '_settings', $cf_settings );
+	add_filter( 'woocommerce_shipping_zone_shipping_methods', $cf_methods );
+	ob_start();
+	cf_demo_card_badges();
+	$cf_badges = ob_get_clean();
+	remove_filter( 'woocommerce_shipping_zone_shipping_methods', $cf_methods );
+	remove_filter( 'pre_option_woocommerce_free_shipping_' . PHP_INT_MAX . '_settings', $cf_settings );
+	$cf_expect( $cf_show_badge === ( false !== strpos( $cf_badges, 'cf-demo-card-badge--ship' ) ), 'Home Demo Free ship badge must honor the enabled US shipping rule: ' . var_export( $cf_requires, true ) . ' / ' . $cf_minimum );
+}
+$GLOBALS['product'] = $cf_previous_product;
 if ( $cf_home_demo ) {
 	$cf_home_password = get_post_field( 'post_password', (int) get_option( 'page_on_front' ), 'raw' );
 	$cf_expect( '' === $cf_home_password || '' !== $cf_home_demo->post_password, 'Home Demo must be password-protected when the homepage is protected.' );
