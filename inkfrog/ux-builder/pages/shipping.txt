@@ -1,0 +1,16 @@
+<p class="if-policy__lead">Every Inkfrog piece is printed on demand by our fulfillment partner, then shipped straight to you.</p>
+<h2>Processing time</h2>
+<p>Orders are printed and packed in 2–5 business days. You get an email with tracking as soon as your order leaves the print facility.</p>
+<h2>Rates and delivery times (United States)</h2>
+<table class="if-table">
+<thead><tr><th>Method</th><th>Cost</th><th>Delivery after dispatch</th></tr></thead>
+<tbody>
+<tr><td>Standard Shipping</td><td>$5.99</td><td>3–7 business days</td></tr>
+<tr><td>Free Shipping</td><td>Free on orders over $75</td><td>3–7 business days</td></tr>
+</tbody>
+</table>
+<p>Orders with several items may arrive in separate packages because each product can be printed at a different facility.</p>
+<h2>Address changes</h2>
+<p>Need to fix your address? <a href="/contact/">Contact us</a> within 2 hours of ordering, before your order goes to print.</p>
+<h2>Lost or damaged parcels</h2>
+<p>If tracking shows no movement for 7 days or your order arrives damaged, send us your order number and a photo. We will reprint or refund it at no cost.</p>

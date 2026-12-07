@@ -1,16 +1,9 @@
 <?php
 /**
- * Header extras: scrolling announcement bar and "Sell Your Art" link.
+ * Header extras: scrolling announcement bar.
  */
 
 defined( 'ABSPATH' ) || exit;
-
-add_shortcode(
-	'if_sell_link',
-	function () {
-		return '<a class="if-sell-link" href="' . esc_url( home_url( '/sell-your-art/' ) ) . '">Sell your art</a>';
-	}
-);
 
 add_action(
 	'flatsome_before_header',

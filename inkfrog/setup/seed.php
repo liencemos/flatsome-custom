@@ -140,7 +140,7 @@ function if_seed_menu( $name, $location, $items ) {
 		wp_delete_post( $item->ID, true );
 	}
 	foreach ( $items as $item ) {
-		wp_update_nav_menu_item(
+		$item_id = wp_update_nav_menu_item(
 			$menu_id,
 			0,
 			array(
@@ -150,6 +150,10 @@ function if_seed_menu( $name, $location, $items ) {
 				'menu-item-type'   => 'custom',
 			)
 		);
+		if ( ! empty( $item[2] ) && ! is_wp_error( $item_id ) ) {
+			update_post_meta( $item_id, '_menu_item_design', 'full-width' );
+			update_post_meta( $item_id, '_menu_item_block', (int) $item[2] );
+		}
 	}
 	if ( $location ) {
 		$locations              = get_theme_mod( 'nav_menu_locations', array() );
@@ -347,8 +351,9 @@ function if_seed_theme_mods( $color_attr_id, $footer_block ) {
 		'header_height'                     => '70',
 		'header_bg'                         => '#f5f0e4',
 		'header_elements_left'              => array( 'search-form' ),
-		'header_elements_right'             => array( 'html-3', 'account', 'html-4', 'cart' ),
-		'top_right_text'                    => '[if_sell_link]',
+		'header_elements_right'             => array( 'account', 'html-4', 'cart' ),
+		'top_right_text'                    => '',
+		'dropdown_arrow'                    => 0,
 		'nav_position_text_top'             => '[if_wishlist_link]',
 		'header_cart_sticky_footer'         => 0,
 		'header_search_form_style'          => '',
@@ -405,7 +410,7 @@ function if_seed_theme_mods( $color_attr_id, $footer_block ) {
 		'footer_1'                          => 0,
 		'footer_2'                          => 0,
 		'footer_block'                      => $footer_block,
-		'footer_left_text'                  => '© ' . gmdate( 'Y' ) . ' Inkfrog demo store · Artwork and mockups are generated placeholders',
+		'footer_left_text'                  => '© ' . gmdate( 'Y' ) . ' Inkfrog demo store · Artwork and mockups are generated placeholders · <a href="/privacy-policy/">Privacy</a> · <a href="/terms/">Terms</a>',
 		'footer_bottom_color'               => '#f5f0e4',
 		'footer_bottom_text'                => 'light',
 		'back_to_top'                       => 1,
@@ -482,7 +487,25 @@ update_post_meta( $home_id, '_wp_page_template', 'page-blank.php' );
 
 if_seed_page( 'Artists', 'artists', "[section padding=\"40px\"]\n[row]\n[col span=\"12\"]\n<h1>Meet the artists</h1>\n<p>Every design on Inkfrog comes from an independent artist. Browse their shops and find your next favorite.</p>\n[if_artists]\n[/col]\n[/row]\n[/section]" );
 if_seed_page( 'Wishlist', 'wishlist', "[section padding=\"30px\"]\n[row]\n[col span=\"12\"]\n<h1 class=\"if-page-title\">Wishlist</h1>\n[if_wishlist]\n[/col]\n[/row]\n[/section]" );
-if_seed_page( 'Sell Your Art', 'sell-your-art', file_get_contents( dirname( __FILE__ ) . '/../ux-builder/sell-your-art.txt' ) );
+
+// Help pages share a sidebar layout; content lives in ux-builder/pages/<slug>.txt.
+$help_ids = array();
+foreach ( array(
+	'shipping'       => 'Shipping & Delivery',
+	'returns'        => 'Returns & Exchanges',
+	'size-guide'     => 'Size Guide',
+	'privacy-policy' => 'Privacy Policy',
+	'terms'          => 'Terms of Service',
+	'contact'        => 'Contact Us',
+) as $help_slug => $help_title ) {
+	$help_ids[ $help_slug ] = if_seed_page(
+		$help_title,
+		$help_slug,
+		"[section padding=\"40px\" padding__sm=\"24px\" class=\"if-policy\"]\n[row]\n[col span=\"3\" span__sm=\"12\"]\n[if_policy_nav]\n[/col]\n[col span=\"9\" span__sm=\"12\"]\n<h1 class=\"if-policy__title\">" . esc_html( $help_title ) . "</h1>\n" . file_get_contents( dirname( __FILE__ ) . "/../ux-builder/pages/{$help_slug}.txt" ) . "\n[/col]\n[/row]\n[/section]"
+	);
+}
+update_option( 'wp_page_for_privacy_policy', $help_ids['privacy-policy'] );
+update_option( 'woocommerce_terms_page_id', $help_ids['terms'] );
 
 // Flatsome styles the classic cart/checkout templates.
 foreach ( array( 'cart' => '[woocommerce_cart]', 'checkout' => '[woocommerce_checkout]' ) as $wc_page => $shortcode ) {
@@ -495,26 +518,45 @@ $shop_id = wc_get_page_id( 'shop' );
 if ( $shop_id > 0 ) {
 	wp_update_post( array( 'ID' => $shop_id, 'post_title' => 'Shop All Designs' ) );
 }
-foreach ( array( 'sample-page', 'hello-world' ) as $sample ) {
+foreach ( array( 'sample-page', 'hello-world', 'sell-your-art' ) as $sample ) {
 	$p = get_page_by_path( $sample, OBJECT, array( 'page', 'post' ) );
 	if ( $p ) {
 		wp_delete_post( $p->ID, true );
 	}
 }
 
+// Mega menu panels are UX Blocks rendered by [if_mega].
+$mega = array(
+	'shop'    => if_seed_block( 'mega-shop', 'Mega: Shop All', '[if_mega type="shop"]' ),
+	'tees'    => if_seed_block( 'mega-t-shirts', 'Mega: T-Shirts', '[if_mega type="category" cat="t-shirts"]' ),
+	'long'    => if_seed_block( 'mega-long-sleeve', 'Mega: Long Sleeves', '[if_mega type="category" cat="long-sleeve"]' ),
+	'hoodies' => if_seed_block( 'mega-hoodies', 'Mega: Hoodies', '[if_mega type="category" cat="hoodies"]' ),
+	'artists' => if_seed_block( 'mega-artists', 'Mega: Artists', '[if_mega type="artists"]' ),
+);
 $if_nav = array(
-	array( 'Shop All', '/shop/' ),
-	array( 'T-Shirts', '/product-category/t-shirts/' ),
-	array( 'Long Sleeves', '/product-category/long-sleeve/' ),
-	array( 'Hoodies', '/product-category/hoodies/' ),
+	array( 'Shop All', '/shop/', $mega['shop'] ),
+	array( 'T-Shirts', '/product-category/t-shirts/', $mega['tees'] ),
+	array( 'Long Sleeves', '/product-category/long-sleeve/', $mega['long'] ),
+	array( 'Hoodies', '/product-category/hoodies/', $mega['hoodies'] ),
 	array( 'Funny', '/product-tag/funny/' ),
 	array( 'Animals', '/product-tag/animals/' ),
 	array( 'Space', '/product-tag/space/' ),
-	array( 'Artists', '/artists/' ),
-	array( 'Sell Your Art', '/sell-your-art/' ),
+	array( 'Artists', '/artists/', $mega['artists'] ),
 );
 if_seed_menu( 'Primary', 'primary', $if_nav );
-if_seed_menu( 'Inkfrog Mobile', 'primary_mobile', array_merge( $if_nav, array( array( 'Wishlist', '/wishlist/' ), array( 'My Account', '/my-account/' ) ) ) );
+if_seed_menu(
+	'Inkfrog Mobile',
+	'primary_mobile',
+	array_merge(
+		array_map(
+			function ( $item ) {
+				return array_slice( $item, 0, 2 );
+			},
+			$if_nav
+		),
+		array( array( 'Wishlist', '/wishlist/' ), array( 'My Account', '/my-account/' ), array( 'Contact Us', '/contact/' ) )
+	)
+);
 
 $footer_id = if_seed_block( 'footer', 'Store Footer', file_get_contents( dirname( __FILE__ ) . '/../ux-builder/blocks/footer.txt' ) );
 if_seed_settings();

@@ -40,22 +40,6 @@ add_shortcode(
 	}
 );
 
-add_shortcode(
-	'if_values',
-	function () {
-		$items = array(
-			array( 'Every purchase supports an artist', 'Independent artists earn on every product sold.' ),
-			array( 'Printed on demand', 'Made for you when you order, so nothing goes to waste.' ),
-			array( '100% Happiness Guarantee', 'Not in love with it? Free exchanges and returns.' ),
-		);
-		$html = '<div class="if-values">';
-		foreach ( $items as $i => $item ) {
-			$html .= sprintf( '<div class="if-value"><span class="if-value__num">%d</span><h3>%s</h3><p>%s</p></div>', $i + 1, esc_html( $item[0] ), esc_html( $item[1] ) );
-		}
-		return $html . '</div>';
-	}
-);
-
 /** Artist shop header on /artist/<slug>/. */
 add_action(
 	'woocommerce_archive_description',

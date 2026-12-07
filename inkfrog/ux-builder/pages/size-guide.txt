@@ -1,0 +1,23 @@
+<p class="if-policy__lead">Measurements are of the garment laid flat, in inches. Between sizes? Size up for a relaxed fit.</p>
+<h2>T-shirts &amp; long sleeves</h2>
+<table class="if-table">
+<thead><tr><th>Size</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>2XL</th><th>3XL</th><th>4XL</th><th>5XL</th></tr></thead>
+<tbody>
+<tr><td>Chest width</td><td>18</td><td>20</td><td>22</td><td>24</td><td>26</td><td>28</td><td>30</td><td>32</td></tr>
+<tr><td>Body length</td><td>28</td><td>29</td><td>30</td><td>31</td><td>32</td><td>33</td><td>34</td><td>35</td></tr>
+</tbody>
+</table>
+<h2>Hoodies</h2>
+<table class="if-table">
+<thead><tr><th>Size</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>2XL</th><th>3XL</th><th>4XL</th><th>5XL</th></tr></thead>
+<tbody>
+<tr><td>Chest width</td><td>20</td><td>22</td><td>24</td><td>26</td><td>28</td><td>30</td><td>32</td><td>34</td></tr>
+<tr><td>Body length</td><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td>32</td><td>33</td><td>34</td></tr>
+</tbody>
+</table>
+<h2>Fits</h2>
+<ul>
+<li><strong>Classic</strong>: midweight cotton, straight cut.</li>
+<li><strong>Extra Soft</strong>: lightweight ringspun cotton with a softer hand feel.</li>
+<li><strong>Premium</strong>: heavyweight cotton with a structured, boxy fit.</li>
+</ul>

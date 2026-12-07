@@ -9,10 +9,13 @@ A Threadless-style artist apparel store built on Flatsome + WooCommerce, with ge
 - **Child theme** `child-theme/inkfrog-child`:
   - Product page: artist byline + Follow, star rating, fit price with % OFF badge and "You save", fit price inside each fit swatch, color swatch swaps the mockup without choosing a size, size buttons, guarantee box, *Fit & Fabric* / *Size Guide* accordion items, gallery % OFF badge that follows the selected fit, "More from {artist}" related products, `?color=Yellow+Haze&fit=premium` deep links.
   - Product cards: artist name, color swatches (Flatsome swatches), "from" price with strike-through.
-  - Artists: `pa_artist` attribute with archives (`/artist/<slug>/`), artist shop header, `[if_artists]` directory and `[if_values]` shortcodes.
-  - Header: scrolling announcement bar (`if_promo_text` theme mod, items separated by `|`), search left, text logo centered, uppercase nav, "Sell your art" link.
+  - Artists: `pa_artist` attribute with archives (`/artist/<slug>/`), artist shop header, `[if_artists]` directory shortcode.
+  - Header: scrolling announcement bar (`if_promo_text` theme mod, items separated by `|`), search left, text logo centered, Login / Wishlist / basket count right, uppercase nav.
+  - Mega menu: Shop All, T-Shirts, Long Sleeves, Hoodies and Artists open full-width panels (Flatsome menu items linked to UX Blocks `mega-*`, rendered by `[if_mega type="shop|category|artists"]` in `inc/mega-menu.php`).
+  - Basket drawer (`woocommerce/cart/mini-cart.php`, `inc/basket.php`): free-shipping progress, quantity stepper, remove, "People also loved" quick add, yellow checkout button; opens after add to cart.
+  - Wishlist: heart buttons on cards and product pages, `/wishlist/` page; saved in the browser (localStorage).
   - Look & feel inspired by stackedstore.com's UX/UI (no code, fonts or images copied): cream `#F5F0E4` background, `#EDE2CC` product backgrounds, orange `#FC6B38` accents, yellow `#FFFD78` badges, square corners and 1px rules. Fonts are free Google substitutes: **Outfit** (body/titles) and **Saira Semi Condensed** (uppercase labels). Product details use a collapsed accordion next to the gallery; homepage blocks use `[if_heading]`, `[if_tiles]`, `[if_trust]`, `[if_reviews]`, `[if_newsletter]` (`inc/sections.php`).
-- **Content**: homepage (`ux-builder/homepage.txt`, UX Builder shortcodes), Artists, Sell Your Art, footer block, menus, US flat-rate/free-over-$75 shipping (free shipping auto-selected once it qualifies), classic cart/checkout, demo "cash on delivery" payment.
+- **Content**: homepage (`ux-builder/homepage.txt`, UX Builder shortcodes), Artists, Wishlist, help pages (Shipping, Returns, Size Guide, Privacy Policy, Terms, Contact; content in `ux-builder/pages/`, shared `[if_policy_nav]` sidebar), footer block, menus, US flat-rate/free-over-$75 shipping (free shipping auto-selected once it qualifies), classic cart/checkout, demo "cash on delivery" payment. The Contact form (`[if_contact_form]`, `inc/pages.php`) saves messages under **Messages** in wp-admin and emails the admin address.
 
 ## Local setup
 
