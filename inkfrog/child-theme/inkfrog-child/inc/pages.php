@@ -128,7 +128,7 @@ function if_handle_contact() {
 				'post_type'    => 'if_message',
 				'post_status'  => 'private',
 				'post_title'   => $topic . ' · ' . $name,
-				'post_content' => esc_html( $message ),
+				'post_content' => htmlspecialchars( $message, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8' ),
 				'meta_input'   => array(
 					'email' => $email,
 					'order' => $order,
