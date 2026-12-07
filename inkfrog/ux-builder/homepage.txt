@@ -39,7 +39,7 @@
 [if_heading title="Featured designs" align="center"]
 [/col]
 [/row]
-[ux_products columns="4" columns__md="3" columns__sm="2" products="8" orderby="rating" type="row" image_height="100%" class="if-products if-lined"]
+[ux_products show="featured" columns="4" columns__md="3" columns__sm="2" products="8" orderby="sales" type="row" image_height="100%" class="if-products if-lined"]
 [row]
 [col span="12" align="center"]
 [button text="Shop all designs" link="/shop/" color="primary"]
