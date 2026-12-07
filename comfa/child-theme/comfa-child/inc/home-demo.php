@@ -89,11 +89,24 @@ add_shortcode( 'cf_home_demo_print', function ( $attributes ) {
 		return '';
 	}
 	$url = get_permalink( $product_id );
+	$variation_ids = get_posts( array(
+		'post_type'      => 'product_variation',
+		'post_status'    => 'publish',
+		'post_parent'    => $product_id,
+		'meta_key'       => '_thumbnail_id',
+		'meta_value'     => $image_id,
+		'fields'         => 'ids',
+		'posts_per_page' => 1,
+	) );
+	if ( $variation_ids && ( $variation = wc_get_product( $variation_ids[0] ) ) ) {
+		$edition_attributes = array_intersect_key( $variation->get_variation_attributes(), array_flip( array( 'attribute_pa_style', 'attribute_pa_product', 'attribute_pa_color' ) ) );
+		$url = add_query_arg( array_filter( $edition_attributes ), $url );
+	}
 	$wishlist = shortcode_exists( 'yith_wcwl_add_to_wishlist' )
 		? do_shortcode( sprintf( '[yith_wcwl_add_to_wishlist product_id="%d" icon="fa-heart-o" added_icon="fa-heart"]', $product_id ) )
 		: '';
 	return '<div class="cf-discover-card">'
-		. do_shortcode( sprintf( '[ux_image id="%d" image_size="medium_large" link="%s"]', $image_id, esc_url( $url ) ) )
+		. do_shortcode( sprintf( '[ux_image id="%d" image_size="medium_large" link="%s"]', $image_id, esc_url_raw( $url ) ) )
 		. '<div class="cf-discover-caption"><div><a href="' . esc_url( $url ) . '"><strong>' . esc_html( $attributes['title'] ) . '</strong></a>'
 		. ' <span>' . esc_html__( 'by Comfa', 'comfa' ) . ' &middot; </span><a class="cf-discover-edition" href="' . esc_url( $url ) . '">' . esc_html( $attributes['edition'] ) . '</a></div>'
 		. ( $wishlist ? '<div class="cf-discover-wishlist">' . $wishlist . '</div>' : '' )
