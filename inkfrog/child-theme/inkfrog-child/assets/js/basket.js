@@ -60,12 +60,9 @@
 		var list = readList();
 		var $page = $('.if-wishlist');
 		if ($page.length) {
-			// The wishlist page lists every visible design; forget IDs that are no longer on it.
-			var listed = $page.find('.product').map(function () {
-				var match = /(?:^|\s)post-(\d+)(?:\s|$)/.exec(this.className);
-				return match ? Number(match[1]) : null;
-			}).get();
-			var kept = list.filter(function (id) { return listed.indexOf(id) !== -1; });
+			// Forget designs that no longer exist; hidden or sold-out ones stay saved.
+			var known = String($page.data('known') || '').split(',').map(Number);
+			var kept = list.filter(function (id) { return known.indexOf(id) !== -1; });
 			if (kept.length !== list.length) writeList(list = kept);
 		}
 		$('[data-if-wish]').each(function () {
@@ -78,7 +75,7 @@
 				var match = /(?:^|\s)post-(\d+)(?:\s|$)/.exec(this.className);
 				$(this).toggle(!!match && list.indexOf(Number(match[1])) !== -1);
 			});
-			$page.addClass('is-ready').toggleClass('is-empty', !list.length);
+			$page.addClass('is-ready').toggleClass('is-empty', !$page.find('.product:visible').length);
 		}
 	}
 

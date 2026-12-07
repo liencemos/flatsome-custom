@@ -51,7 +51,14 @@ add_shortcode(
 				'return'     => 'ids',
 			)
 		);
-		return '<div class="if-wishlist">'
+		$known = wc_get_products(
+			array(
+				'status' => 'publish',
+				'limit'  => -1,
+				'return' => 'ids',
+			)
+		);
+		return '<div class="if-wishlist" data-known="' . esc_attr( implode( ',', $known ) ) . '">'
 			. '<p class="if-wishlist__empty">Nothing saved yet. Tap the heart on any design to save it here.</p>'
 			. ( $ids ? do_shortcode( '[products ids="' . implode( ',', $ids ) . '" columns="4" limit="-1" orderby="post__in"]' ) : '' )
 			. '</div>';
