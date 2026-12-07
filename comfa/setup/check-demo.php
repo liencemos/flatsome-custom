@@ -159,7 +159,10 @@ if ( $cf_home_demo && md5( $cf_home_demo->post_content ) === get_post_meta( $cf_
 if ( $cf_home_demo && 1 === preg_match_all( '~\[section\s+class="cf-hero"(?:\s[^\]]*)?\].*?\[/section\]~s', $cf_home_content ) ) {
 	$cf_expect( false === strpos( $cf_home_demo->post_content, 'class="cf-hero"' ), 'Home Demo must replace the original hero.' );
 } elseif ( $cf_home_demo && md5( $cf_home_demo->post_content ) === get_post_meta( $cf_home_demo->ID, '_cf_seed_hash', true ) ) {
-	$cf_home_without_colours = preg_replace( '~\[section\s+class="cf-colors"(?:\s[^\]]*)?\].*?\[/section\]\s*~s', '', $cf_home_content );
+	$cf_home_without_colours = preg_replace_callback( '/' . get_shortcode_regex( array( 'section' ) ) . '\s*/s', static function ( $section ) {
+		$attributes = shortcode_parse_atts( $section[3] );
+		return '' === $section[1] && '' === ( $section[6] ?? '' ) && isset( $section[5] ) && in_array( 'cf-colors', preg_split( '/\s+/', $attributes['class'] ?? '' ), true ) ? '' : $section[0];
+	}, $cf_home_content );
 	$cf_expect( $cf_demo_collections && $cf_demo_discover && $cf_demo_closing && sprintf( "%s\n\n[block id=\"%d\"]\n\n%s\n\n%s\n\n%s", $cf_demo_hero_shortcode, $cf_demo_collections->ID, ltrim( $cf_home_without_colours ), $cf_demo_discover_shortcode, $cf_demo_closing_shortcode ) === $cf_home_demo->post_content, 'Home Demo must keep the rest of the homepage body when it cannot identify the original hero.' );
 }
 $cf_expect( $cf_demo_footer && has_shortcode( $cf_demo_footer->post_content, 'cf_newsletter' ) && has_shortcode( $cf_demo_footer->post_content, 'ux_payment_icons' ), 'Home Demo footer must retain the newsletter and payment icons.' );
