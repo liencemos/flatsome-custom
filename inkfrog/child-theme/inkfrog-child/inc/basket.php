@@ -22,6 +22,7 @@ function if_free_shipping_progress() {
 			'postcode' => WC()->customer ? WC()->customer->get_shipping_postcode() : '',
 		),
 	);
+	$best = null;
 	foreach ( WC_Shipping_Zones::get_zone_matching_package( $package )->get_shipping_methods( true ) as $method ) {
 		if ( 'free_shipping' !== $method->id || ! in_array( $method->requires, array( 'min_amount', 'either' ), true ) ) {
 			continue;
@@ -30,12 +31,15 @@ function if_free_shipping_progress() {
 		if ( 'yes' !== $method->ignore_discounts ) {
 			$total -= (float) $cart->get_discount_total() + ( $cart->display_prices_including_tax() ? (float) $cart->get_discount_tax() : 0 );
 		}
-		return array(
+		$progress = array(
 			'min'   => (float) $method->min_amount,
 			'total' => max( 0, $total ),
 		);
+		if ( ! $best || $progress['min'] - $progress['total'] < $best['min'] - $best['total'] ) {
+			$best = $progress;
+		}
 	}
-	return null;
+	return $best;
 }
 
 /** Best-selling visible products that are not already in the cart. */
