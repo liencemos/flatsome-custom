@@ -1,6 +1,6 @@
 <?php
 /**
- * Free shipping replaces paid rates once the order qualifies.
+ * Free shipping replaces paid delivery rates once the order qualifies (pickup stays).
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -11,10 +11,16 @@ add_filter(
 		$free = array_filter(
 			$rates,
 			function ( $rate ) {
+				return in_array( $rate->get_method_id(), array( 'free_shipping', 'local_pickup', 'pickup_location' ), true );
+			}
+		);
+		$has_free = array_filter(
+			$free,
+			function ( $rate ) {
 				return 'free_shipping' === $rate->get_method_id();
 			}
 		);
-		return $free ? $free : $rates;
+		return $has_free ? $free : $rates;
 	},
 	100
 );
