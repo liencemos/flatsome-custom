@@ -299,6 +299,7 @@ input[type=text], input[type=email], input[type=search], input[type=tel], input[
 .if-item__actions { display: flex; justify-content: space-between; align-items: center; }
 .if-qty { display: inline-flex; align-items: center; height: 40px; border-radius: 6px; background: #fff; }
 .if-qty button, .if-item__remove { min-height: 0; height: 40px; width: 38px; margin: 0; padding: 0; border: 0; background: transparent; color: var(--if-ink); font-size: 18px; line-height: 1; letter-spacing: 0; }
+.if-qty button:disabled { opacity: .3; cursor: not-allowed; }
 .if-qty span { min-width: 26px; text-align: center; font-weight: 500; }
 .if-item.is-busy, .if-also__item.is-busy { opacity: .45; pointer-events: none; }
 .if-basket__empty { padding: 28px 24px; text-align: center; }

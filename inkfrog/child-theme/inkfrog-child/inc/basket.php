@@ -76,8 +76,10 @@ add_action(
 	function () {
 		$key = isset( $_POST['key'] ) ? wc_clean( wp_unslash( $_POST['key'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
 		$qty = isset( $_POST['qty'] ) ? max( 0, (int) $_POST['qty'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification
-		if ( $key && WC()->cart->get_cart_item( $key ) ) {
-			WC()->cart->set_quantity( $key, $qty );
+		$item = $key ? WC()->cart->get_cart_item( $key ) : null;
+		if ( $item ) {
+			$max = $item['data']->get_max_purchase_quantity();
+			WC()->cart->set_quantity( $key, $max > 0 ? min( $qty, $max ) : $qty );
 		}
 		WC_AJAX::get_refreshed_fragments();
 	}

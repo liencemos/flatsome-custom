@@ -54,6 +54,7 @@ do_action( 'woocommerce_before_mini_cart' );
 				$if_name    = apply_filters( 'woocommerce_cart_item_name', $_product->get_title(), $cart_item, $cart_item_key );
 				$if_link    = apply_filters( 'woocommerce_cart_item_permalink', $_product->is_visible() ? $_product->get_permalink( $cart_item ) : '', $cart_item, $cart_item_key );
 				$if_regular = (float) $_product->get_regular_price() * $cart_item['quantity'];
+				$if_max     = $_product->get_max_purchase_quantity();
 				$if_line    = (float) $cart_item['line_subtotal'] + ( $if_cart->display_prices_including_tax() ? (float) $cart_item['line_subtotal_tax'] : 0 );
 				?>
 				<li class="woocommerce-mini-cart-item mini_cart_item if-item" data-key="<?php echo esc_attr( $cart_item_key ); ?>">
@@ -73,7 +74,7 @@ do_action( 'woocommerce_before_mini_cart' );
 							<div class="if-qty">
 								<button type="button" data-if-qty="<?php echo esc_attr( $cart_item['quantity'] - 1 ); ?>" aria-label="<?php esc_attr_e( 'Decrease quantity', 'inkfrog' ); ?>">&minus;</button>
 								<span><?php echo esc_html( $cart_item['quantity'] ); ?></span>
-								<button type="button" data-if-qty="<?php echo esc_attr( $cart_item['quantity'] + 1 ); ?>" aria-label="<?php esc_attr_e( 'Increase quantity', 'inkfrog' ); ?>">+</button>
+								<button type="button" data-if-qty="<?php echo esc_attr( $cart_item['quantity'] + 1 ); ?>"<?php disabled( $if_max > 0 && $cart_item['quantity'] >= $if_max ); ?> aria-label="<?php esc_attr_e( 'Increase quantity', 'inkfrog' ); ?>">+</button>
 							</div>
 							<button type="button" class="if-item__remove" data-if-qty="0" aria-label="<?php echo esc_attr( sprintf( __( 'Remove %s from cart', 'woocommerce' ), wp_strip_all_tags( $if_name ) ) ); ?>"><?php echo $if_trash; // phpcs:ignore WordPress.Security.EscapeOutput ?></button>
 						</div>
