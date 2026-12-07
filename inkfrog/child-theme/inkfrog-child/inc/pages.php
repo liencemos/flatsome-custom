@@ -67,6 +67,9 @@ add_shortcode(
 			return '<div class="if-contact__notice" role="status"><strong>Thanks, we got your message.</strong> We reply within one business day.</div>';
 		}
 		$html = '';
+		if ( 'busy' === $status ) {
+			$html .= '<div class="if-contact__notice is-error" role="alert">You have sent several messages in a row. Please wait a few minutes and try again.</div>';
+		}
 		if ( 'error' === $status ) {
 			$html .= '<div class="if-contact__notice is-error" role="alert">Please add your name, a valid email and a message.</div>';
 		}
@@ -95,6 +98,14 @@ function if_handle_contact() {
 		wp_safe_redirect( add_query_arg( 'contact', 'error', $back ) );
 		exit;
 	}
+	$ip       = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+	$throttle = 'if_contact_' . md5( $ip );
+	$sent     = (int) get_transient( $throttle );
+	if ( $sent >= 3 ) {
+		wp_safe_redirect( add_query_arg( 'contact', 'busy', $back ) );
+		exit;
+	}
+	set_transient( $throttle, $sent + 1, 10 * MINUTE_IN_SECONDS );
 	if ( ! empty( $_POST['website'] ) ) {
 		wp_safe_redirect( add_query_arg( 'contact', 'sent', $back ) );
 		exit;
