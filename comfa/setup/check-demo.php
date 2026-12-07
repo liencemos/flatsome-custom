@@ -146,7 +146,7 @@ $cf_demo_closing = get_page_by_path( 'home-demo-closing', OBJECT, 'blocks' );
 $cf_demo_discover = get_page_by_path( 'home-demo-discover', OBJECT, 'blocks' );
 $cf_demo_discover_shortcode = $cf_demo_discover ? sprintf( '[block id="%d"]', $cf_demo_discover->ID ) : '';
 $cf_demo_closing_shortcode = $cf_demo_closing ? sprintf( '[block id="%d"]', $cf_demo_closing->ID ) : '';
-if ( $cf_demo_discover ) {
+if ( $cf_demo_discover && md5( $cf_demo_discover->post_content ) === get_post_meta( $cf_demo_discover->ID, '_cf_seed_hash', true ) ) {
 	$cf_discover_markup = $cf_demo_discover->post_content;
 	$cf_discover_picks = explode( '[/tab]', $cf_discover_markup, 2 )[0];
 	$cf_discover_html = do_shortcode( $cf_discover_markup );
