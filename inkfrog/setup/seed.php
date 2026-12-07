@@ -514,7 +514,7 @@ $if_nav = array(
 	array( 'Sell Your Art', '/sell-your-art/' ),
 );
 if_seed_menu( 'Primary', 'primary', $if_nav );
-if_seed_menu( 'Mobile', 'primary_mobile', array_merge( $if_nav, array( array( 'Wishlist', '/wishlist/' ), array( 'My Account', '/my-account/' ) ) ) );
+if_seed_menu( 'Inkfrog Mobile', 'primary_mobile', array_merge( $if_nav, array( array( 'Wishlist', '/wishlist/' ), array( 'My Account', '/my-account/' ) ) ) );
 
 $footer_id = if_seed_block( 'footer', 'Store Footer', file_get_contents( dirname( __FILE__ ) . '/../ux-builder/blocks/footer.txt' ) );
 if_seed_settings();
