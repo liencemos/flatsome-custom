@@ -518,11 +518,16 @@ $shop_id = wc_get_page_id( 'shop' );
 if ( $shop_id > 0 ) {
 	wp_update_post( array( 'ID' => $shop_id, 'post_title' => 'Shop All Designs' ) );
 }
-foreach ( array( 'sample-page', 'hello-world', 'sell-your-art' ) as $sample ) {
+foreach ( array( 'sample-page', 'hello-world' ) as $sample ) {
 	$p = get_page_by_path( $sample, OBJECT, array( 'page', 'post' ) );
 	if ( $p ) {
 		wp_delete_post( $p->ID, true );
 	}
+}
+// The retired demo page goes to the trash (recoverable) only while it still has the seeded title.
+$retired = get_page_by_path( 'sell-your-art', OBJECT, 'page' );
+if ( $retired && 'Sell Your Art' === $retired->post_title ) {
+	wp_trash_post( $retired->ID );
 }
 
 // Mega menu panels are UX Blocks rendered by [if_mega].
