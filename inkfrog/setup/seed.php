@@ -347,8 +347,10 @@ function if_seed_theme_mods( $color_attr_id, $footer_block ) {
 		'header_height'                     => '70',
 		'header_bg'                         => '#f5f0e4',
 		'header_elements_left'              => array( 'search-form' ),
-		'header_elements_right'             => array( 'html-3', 'account', 'cart' ),
+		'header_elements_right'             => array( 'html-3', 'account', 'html-4', 'cart' ),
 		'top_right_text'                    => '[if_sell_link]',
+		'nav_position_text_top'             => '[if_wishlist_link]',
+		'header_cart_sticky_footer'         => 0,
 		'header_search_form_style'          => '',
 		'header_search_width'               => '260',
 		'search_placeholder'                => 'Search designs, artists…',
@@ -479,6 +481,7 @@ update_option( 'page_on_front', $home_id );
 update_post_meta( $home_id, '_wp_page_template', 'page-blank.php' );
 
 if_seed_page( 'Artists', 'artists', "[section padding=\"40px\"]\n[row]\n[col span=\"12\"]\n<h1>Meet the artists</h1>\n<p>Every design on Inkfrog comes from an independent artist. Browse their shops and find your next favorite.</p>\n[if_artists]\n[/col]\n[/row]\n[/section]" );
+if_seed_page( 'Wishlist', 'wishlist', "[section padding=\"30px\"]\n[row]\n[col span=\"12\"]\n<h1 class=\"if-page-title\">Wishlist</h1>\n[if_wishlist]\n[/col]\n[/row]\n[/section]" );
 if_seed_page( 'Sell Your Art', 'sell-your-art', file_get_contents( dirname( __FILE__ ) . '/../ux-builder/sell-your-art.txt' ) );
 
 // Flatsome styles the classic cart/checkout templates.

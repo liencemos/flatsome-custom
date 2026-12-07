@@ -11,6 +11,8 @@ add_action(
 		wp_enqueue_style( 'inkfrog-fonts', 'https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Saira+Semi+Condensed:wght@500;600;700;800&display=swap', array(), null );
 		wp_enqueue_style( 'inkfrog-child', IF_CHILD_URL . '/assets/css/inkfrog.css', array(), (string) filemtime( IF_CHILD_DIR . '/assets/css/inkfrog.css' ) );
 		wp_enqueue_script( 'inkfrog-child', IF_CHILD_URL . '/assets/js/inkfrog.js', array( 'jquery' ), (string) filemtime( IF_CHILD_DIR . '/assets/js/inkfrog.js' ), true );
+		wp_enqueue_script( 'inkfrog-basket', IF_CHILD_URL . '/assets/js/basket.js', array( 'jquery' ), (string) filemtime( IF_CHILD_DIR . '/assets/js/basket.js' ), true );
+		wp_localize_script( 'inkfrog-basket', 'ifBasket', array( 'ajax' => class_exists( 'WC_AJAX' ) ? WC_AJAX::get_endpoint( '%%endpoint%%' ) : '' ) );
 	},
 	120
 );
