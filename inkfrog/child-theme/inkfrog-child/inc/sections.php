@@ -97,13 +97,14 @@ add_shortcode(
 		);
 		$html  = '<div class="if-tiles">';
 		$used  = array();
+		$seen  = array();
 		foreach ( array_merge( $terms, $tags ) as $term ) {
 			$image = (int) get_term_meta( $term->term_id, 'thumbnail_id', true );
 			if ( ! $image ) {
 				$ids   = wc_get_products(
 					array(
 						'status'     => 'publish',
-						'limit'      => 1,
+						'limit'      => 6,
 						'exclude'    => $used,
 						'orderby'    => 'popularity',
 						'return'     => 'ids',
@@ -115,9 +116,15 @@ add_shortcode(
 						),
 					)
 				);
-				$used  = array_merge( $used, $ids );
-				$image = $ids ? (int) get_post_thumbnail_id( $ids[0] ) : 0;
+				foreach ( $ids as $id ) {
+					$image = (int) get_post_thumbnail_id( $id );
+					if ( ! in_array( $image, $seen, true ) ) {
+						$used[] = $id;
+						break;
+					}
+				}
 			}
+			$seen[] = $image;
 			$html .= sprintf(
 				'<a class="if-tile" href="%s">%s<span>%s</span></a>',
 				esc_url( get_term_link( $term ) ),
