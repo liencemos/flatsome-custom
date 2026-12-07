@@ -18,6 +18,13 @@
 		$busy.addClass('is-busy');
 		return $.post(cfg.ajax.replace('%%endpoint%%', endpoint), payload)
 			.done(applyFragments)
+			.fail(function (xhr) {
+				var data = xhr.responseJSON && xhr.responseJSON.data;
+				$busy.find('.if-basket__error').remove();
+				$('<p class="if-basket__error" role="alert"></p>')
+					.text((data && data.message) || 'Something went wrong. Please try again.')
+					.appendTo($busy);
+			})
 			.always(function () { $busy.removeClass('is-busy'); });
 	}
 

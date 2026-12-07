@@ -302,6 +302,7 @@ input[type=text], input[type=email], input[type=search], input[type=tel], input[
 .if-qty button:disabled { opacity: .3; cursor: not-allowed; }
 .if-qty span { min-width: 26px; text-align: center; font-weight: 500; }
 .if-item.is-busy, .if-also__item.is-busy { opacity: .45; pointer-events: none; }
+.if-basket__error { grid-column: 1 / -1; margin: 0; font-size: 13px; color: #c0392b; }
 .if-basket__empty { padding: 28px 24px; text-align: center; }
 .if-also { padding: 18px 24px 24px; border-top: 1px solid var(--if-line); }
 .if-also h3 { margin: 0 0 6px; font-family: var(--if-label); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
