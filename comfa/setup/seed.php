@@ -21,10 +21,6 @@ if ( 'flatsome' !== get_template() ) {
 global $wpdb;
 $cf_uploads = wp_upload_dir();
 define( 'CF_SEED_DIR', trailingslashit( $cf_uploads['basedir'] ) . 'comfa-demo/' );
-$cf_catalog = json_decode( (string) file_get_contents( __DIR__ . '/catalog.json' ), true );
-if ( ! $cf_catalog ) {
-	WP_CLI::error( 'catalog.json is missing or invalid.' );
-}
 
 function cf_seed_asset( $filename ) {
 	static $cache = array();
@@ -154,6 +150,60 @@ function cf_seed_render( $text, $context ) {
 		},
 		$text
 	);
+}
+
+function cf_seed_home_demo( $home_id, $ux_dir ) {
+	$home = get_post( $home_id );
+	if ( ! $home || 'page' !== $home->post_type || 'publish' !== $home->post_status ) {
+		WP_CLI::error( 'Home Demo requires a published homepage.' );
+	}
+	$body = preg_replace( '~\[section\s+class="cf-hero"(?:\s[^\]]*)?\].*?\[/section\]\s*~s', '', $home->post_content, -1, $hero_count );
+	if ( 1 !== $hero_count ) {
+		WP_CLI::error( 'Home Demo requires exactly one original Comfa hero section in the homepage.' );
+	}
+	$exports = array();
+	foreach ( array( 'hero-v2' => 'Home Demo: Hero', 'footer-v2' => 'Home Demo: Footer' ) as $slug => $title ) {
+		$file = $ux_dir . 'blocks/' . $slug . '.txt';
+		if ( ! is_readable( $file ) ) {
+			WP_CLI::error( 'Missing Home Demo export: ' . $file );
+		}
+		$exports[ $slug ] = array( $title, (string) file_get_contents( $file ) );
+	}
+	foreach ( array( 'home-demo' => 'page', 'hero-v2' => 'blocks', 'footer-v2' => 'blocks' ) as $slug => $type ) {
+		$existing = get_page_by_path( $slug, OBJECT, $type );
+		if ( ( $existing && ! get_post_meta( $existing->ID, '_cf_seed_hash', true ) ) || ( ! $existing && wp_unique_post_slug( $slug, 0, 'publish', $type, 0 ) !== $slug ) ) {
+			WP_CLI::error( 'Home Demo slug is already in use: ' . $slug );
+		}
+	}
+	$blocks = array();
+	foreach ( $exports as $slug => list( $title, $content ) ) {
+		$blocks[ $slug ] = cf_seed_post( 'blocks', $slug, $title, cf_seed_render( $content, array() ) );
+	}
+	$menu_hook = has_action( 'transition_post_status', '_wp_auto_add_pages_to_menu' );
+	if ( false !== $menu_hook ) {
+		remove_action( 'transition_post_status', '_wp_auto_add_pages_to_menu', $menu_hook );
+	}
+	try {
+		$id = cf_seed_post( 'page', 'home-demo', 'Comfa Home Demo', '[block id="' . $blocks['hero-v2'] . '"]' . "\n\n" . ltrim( $body ) );
+	} finally {
+		if ( false !== $menu_hook ) {
+			add_action( 'transition_post_status', '_wp_auto_add_pages_to_menu', $menu_hook, 3 );
+		}
+	}
+	update_post_meta( $id, '_footer', 'disabled' );
+	update_post_meta( $id, '_cf_home_demo_footer', $blocks['footer-v2'] );
+	return $id;
+}
+
+if ( 'home-demo' === ( $args[0] ?? '' ) ) {
+	$cf_demo_id = cf_seed_home_demo( (int) get_option( 'page_on_front' ), trailingslashit( $args[1] ?? CF_SEED_DIR . 'ux-builder' ) );
+	WP_CLI::success( 'Home Demo ready: ' . get_permalink( $cf_demo_id ) );
+	return;
+}
+
+$cf_catalog = json_decode( (string) file_get_contents( __DIR__ . '/catalog.json' ), true );
+if ( ! $cf_catalog ) {
+	WP_CLI::error( 'catalog.json is missing or invalid.' );
 }
 
 // ---------------------------------------------------------------- Store basics.
@@ -572,6 +622,7 @@ if ( ! $cf_has_terms_page && 'publish' === get_post_status( $cf_page_ids['terms-
 	update_option( 'woocommerce_terms_page_id', $cf_page_ids['terms-of-service'] );
 }
 update_option( 'page_on_front', $cf_page_ids['home'] );
+cf_seed_home_demo( $cf_page_ids['home'], $cf_ux );
 
 // Classic cart and checkout so Flatsome's cart/checkout styling and hooks apply.
 foreach ( array( 'cart' => '[woocommerce_cart]', 'checkout' => '[woocommerce_checkout]' ) as $cf_slug => $cf_shortcode ) {
@@ -780,4 +831,4 @@ $cf_cod = get_option( 'woocommerce_cod_settings', array() );
 update_option( 'woocommerce_cod_settings', array_merge( is_array( $cf_cod ) ? $cf_cod : array(), array( 'enabled' => 'yes', 'title' => 'Cash on delivery (demo)' ) ) );
 
 flush_rewrite_rules();
-WP_CLI::success( sprintf( 'Comfa demo seeded: %d products, %d UX Blocks, %d pages.', count( $cf_ids['all'] ), count( $cf_context['blocks'] ), count( $cf_page_ids ) ) );
+WP_CLI::success( sprintf( 'Comfa demo seeded: %d products, %d UX Blocks, %d pages.', count( $cf_ids['all'] ), count( $cf_context['blocks'] ) + 2, count( $cf_page_ids ) + 1 ) );

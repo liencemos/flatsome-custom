@@ -97,7 +97,7 @@ foreach ( $cf_catalog['styles'] as $cf_slug => $cf_style ) {
 		$cf_expect( $cf_term && '' !== (string) get_term_meta( $cf_term->term_id, 'ux_color', true ), 'Colour term missing or has no swatch: ' . $cf_color );
 	}
 }
-foreach ( array( 'footer', 'mega-tees', 'mega-caps', 'pdp-story', 'page-404', 'bag-empty', 'pdp-studio' ) as $cf_slug ) {
+foreach ( array( 'footer', 'mega-tees', 'mega-caps', 'pdp-story', 'page-404', 'bag-empty', 'pdp-studio', 'hero-v2', 'footer-v2' ) as $cf_slug ) {
 	$cf_block = get_page_by_path( $cf_slug, OBJECT, 'blocks' );
 	$cf_expect( $cf_block && 'publish' === $cf_block->post_status && false === strpos( $cf_block->post_content, '{{' ), 'UX Block missing or has unresolved placeholders: ' . $cf_slug );
 }
@@ -134,6 +134,16 @@ foreach ( array( 'home', 'mission', 'help', 'shipping-returns', 'size-guide', 'c
 }
 $cf_expect( (int) get_option( 'page_on_front' ) === (int) get_page_by_path( 'home' )->ID, 'Home is not the front page.' );
 $cf_expect( (int) get_theme_mod( 'footer_block' ) === (int) get_page_by_path( 'footer', OBJECT, 'blocks' )->ID, 'Footer UX Block is not assigned.' );
+$cf_home_demo = get_page_by_path( 'home-demo', OBJECT, 'page' );
+$cf_demo_hero = get_page_by_path( 'hero-v2', OBJECT, 'blocks' );
+$cf_demo_footer = get_page_by_path( 'footer-v2', OBJECT, 'blocks' );
+$cf_expect( $cf_home_demo && 'publish' === $cf_home_demo->post_status && 'disabled' === get_post_meta( $cf_home_demo->ID, '_footer', true ) && $cf_demo_footer && $cf_demo_footer->ID === (int) get_post_meta( $cf_home_demo->ID, '_cf_home_demo_footer', true ), 'Home Demo must use its own footer without replacing the global footer.' );
+$cf_expect( $cf_home_demo && $cf_demo_hero && 0 === strpos( $cf_home_demo->post_content, '[block id="' . $cf_demo_hero->ID . '"]' ) && false === strpos( $cf_home_demo->post_content, 'class="cf-hero"' ) && false === strpos( $cf_home_demo->post_content, '{{' ), 'Home Demo must replace the original hero and resolve all placeholders.' );
+$cf_expect( $cf_demo_footer && has_shortcode( $cf_demo_footer->post_content, 'cf_newsletter' ) && has_shortcode( $cf_demo_footer->post_content, 'ux_payment_icons' ), 'Home Demo footer must retain the newsletter and payment icons.' );
+if ( $cf_home_demo ) {
+	$cf_expect( in_array( $cf_home_demo->ID, apply_filters( 'wp_list_pages_excludes', array() ), true ), 'Home Demo must be excluded from fallback page menus.' );
+	$cf_expect( in_array( $cf_home_demo->ID, apply_filters( 'wp_sitemaps_posts_query_args', array( 'post__not_in' => array( 1 ) ), 'page' )['post__not_in'], true ), 'Home Demo must be excluded from the WordPress sitemap.' );
+}
 $cf_expect( (int) get_theme_mod( '404_block' ) === (int) get_page_by_path( 'page-404', OBJECT, 'blocks' )->ID, '404 UX Block is not assigned.' );
 $cf_expect( (bool) get_theme_mod( 'smof_init' ), 'Flatsome Advanced options are not initialised; the first wp-admin visit would switch swatches and the 404 block off.' );
 $cf_expect( (bool) get_theme_mod( 'cart_auto_refresh' ) && (bool) get_theme_mod( 'cart_sticky_sidebar' ), 'Flatsome cart options are not set.' );
@@ -182,4 +192,4 @@ if ( $cf_failures ) {
 	}
 	WP_CLI::error( count( $cf_failures ) . ' check(s) failed.' );
 }
-WP_CLI::success( sprintf( 'Comfa demo verified: %d products with %d variations, %d print-to-order designs with %d variations, 7 UX Blocks, 11 pages, swatches, coupon and classic cart.', count( $cf_catalog['products'] ), $cf_variations, count( $cf_catalog['designs'] ), $cf_design_variations ) );
+WP_CLI::success( sprintf( 'Comfa demo verified: %d products with %d variations, %d print-to-order designs with %d variations, 9 UX Blocks, 12 pages, swatches, coupon and classic cart.', count( $cf_catalog['products'] ), $cf_variations, count( $cf_catalog['designs'] ), $cf_design_variations ) );
