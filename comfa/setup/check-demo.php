@@ -146,6 +146,12 @@ $cf_demo_closing = get_page_by_path( 'home-demo-closing', OBJECT, 'blocks' );
 $cf_demo_discover = get_page_by_path( 'home-demo-discover', OBJECT, 'blocks' );
 $cf_demo_discover_shortcode = $cf_demo_discover ? sprintf( '[block id="%d"]', $cf_demo_discover->ID ) : '';
 $cf_demo_closing_shortcode = $cf_demo_closing ? sprintf( '[block id="%d"]', $cf_demo_closing->ID ) : '';
+if ( $cf_demo_discover ) {
+	$cf_discover_markup = $cf_demo_discover->post_content;
+	$cf_discover_picks = explode( '[/tab]', $cf_discover_markup, 2 )[0];
+	$cf_discover_html = do_shortcode( $cf_discover_markup );
+	$cf_expect( 24 === substr_count( $cf_discover_picks, '[cf_home_demo_print ' ) && 4 === substr_count( $cf_discover_html, 'role="tab"' ) && substr_count( $cf_discover_markup, '[cf_home_demo_print ' ) === substr_count( $cf_discover_html, 'class="cf-discover-card"' ), 'Discover Prints must render four tabs and 24 cards in the default tab with valid products and images.' );
+}
 $cf_demo_mega = get_page_by_path( 'home-demo-mega', OBJECT, 'blocks' );
 $cf_demo_menu = $cf_home_demo ? (int) get_post_meta( $cf_home_demo->ID, '_cf_home_demo_menu', true ) : 0;
 $cf_demo_menu_items = $cf_demo_menu ? wp_get_nav_menu_items( $cf_demo_menu ) : array();

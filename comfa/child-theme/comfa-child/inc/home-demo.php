@@ -81,6 +81,25 @@ function cf_home_demo_promises() {
 	echo '<li>' . esc_html__( 'Printed in the US', 'comfa' ) . '</li></ul></aside>';
 }
 
+add_shortcode( 'cf_home_demo_print', function ( $attributes ) {
+	$attributes = shortcode_atts( array( 'sku' => '', 'title' => '', 'edition' => '', 'image' => 0 ), $attributes, 'cf_home_demo_print' );
+	$product_id = wc_get_product_id_by_sku( $attributes['sku'] );
+	$image_id = absint( $attributes['image'] );
+	if ( ! $image_id || ! $product_id || 'publish' !== get_post_status( $product_id ) ) {
+		return '';
+	}
+	$url = get_permalink( $product_id );
+	$wishlist = shortcode_exists( 'yith_wcwl_add_to_wishlist' )
+		? do_shortcode( sprintf( '[yith_wcwl_add_to_wishlist product_id="%d" icon="fa-heart-o" added_icon="fa-heart"]', $product_id ) )
+		: '';
+	return '<div class="cf-discover-card">'
+		. do_shortcode( sprintf( '[ux_image id="%d" image_size="medium_large" link="%s"]', $image_id, esc_url( $url ) ) )
+		. '<div class="cf-discover-caption"><div><a href="' . esc_url( $url ) . '"><strong>' . esc_html( $attributes['title'] ) . '</strong></a>'
+		. ' <span>' . esc_html__( 'by Comfa', 'comfa' ) . ' &middot; </span><a class="cf-discover-edition" href="' . esc_url( $url ) . '">' . esc_html( $attributes['edition'] ) . '</a></div>'
+		. ( $wishlist ? '<div class="cf-discover-wishlist">' . $wishlist . '</div>' : '' )
+		. '</div></div>';
+} );
+
 add_filter( 'pre_do_shortcode_tag', function ( $output, $tag, $attributes ) {
 	if ( false === $output && 'section' === $tag && in_array( 'cf-demo-closing', preg_split( '/\s+/', $attributes['class'] ?? '' ), true ) && cf_is_home_demo() && ! wc_reviews_enabled() ) {
 		return '';
