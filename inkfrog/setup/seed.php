@@ -502,25 +502,19 @@ foreach ( array( 'sample-page', 'hello-world' ) as $sample ) {
 	}
 }
 
-if_seed_menu(
-	'Primary',
-	'primary',
-	array(
-		array( 'Shop All', '/shop/' ),
-		array( 'T-Shirts', '/product-category/t-shirts/' ),
-		array( 'Long Sleeves', '/product-category/long-sleeve/' ),
-		array( 'Hoodies', '/product-category/hoodies/' ),
-		array( 'Funny', '/product-tag/funny/' ),
-		array( 'Animals', '/product-tag/animals/' ),
-		array( 'Space', '/product-tag/space/' ),
-		array( 'Artists', '/artists/' ),
-		array( 'Sell Your Art', '/sell-your-art/' ),
-	)
+$if_nav = array(
+	array( 'Shop All', '/shop/' ),
+	array( 'T-Shirts', '/product-category/t-shirts/' ),
+	array( 'Long Sleeves', '/product-category/long-sleeve/' ),
+	array( 'Hoodies', '/product-category/hoodies/' ),
+	array( 'Funny', '/product-tag/funny/' ),
+	array( 'Animals', '/product-tag/animals/' ),
+	array( 'Space', '/product-tag/space/' ),
+	array( 'Artists', '/artists/' ),
+	array( 'Sell Your Art', '/sell-your-art/' ),
 );
-$primary = wp_get_nav_menu_object( 'Primary' );
-$locations = get_theme_mod( 'nav_menu_locations', array() );
-$locations['primary_mobile'] = (int) $primary->term_id;
-set_theme_mod( 'nav_menu_locations', $locations );
+if_seed_menu( 'Primary', 'primary', $if_nav );
+if_seed_menu( 'Mobile', 'primary_mobile', array_merge( $if_nav, array( array( 'Wishlist', '/wishlist/' ), array( 'My Account', '/my-account/' ) ) ) );
 
 $footer_id = if_seed_block( 'footer', 'Store Footer', file_get_contents( dirname( __FILE__ ) . '/../ux-builder/blocks/footer.txt' ) );
 if_seed_settings();
