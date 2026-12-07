@@ -58,12 +58,21 @@
 
 	function markWishlist() {
 		var list = readList();
+		var $page = $('.if-wishlist');
+		if ($page.length) {
+			// The wishlist page lists every visible design; forget IDs that are no longer on it.
+			var listed = $page.find('.product').map(function () {
+				var match = /(?:^|\s)post-(\d+)(?:\s|$)/.exec(this.className);
+				return match ? Number(match[1]) : null;
+			}).get();
+			var kept = list.filter(function (id) { return listed.indexOf(id) !== -1; });
+			if (kept.length !== list.length) writeList(list = kept);
+		}
 		$('[data-if-wish]').each(function () {
 			var on = list.indexOf(Number($(this).data('if-wish'))) !== -1;
 			$(this).toggleClass('is-active', on).attr('aria-pressed', on ? 'true' : 'false');
 		});
 		$('.if-wish-count').text(list.length).prop('hidden', !list.length);
-		var $page = $('.if-wishlist');
 		if ($page.length) {
 			$page.find('.product').each(function () {
 				var match = /(?:^|\s)post-(\d+)(?:\s|$)/.exec(this.className);
