@@ -149,10 +149,14 @@ $cf_demo_menu_items = $cf_demo_menu ? wp_get_nav_menu_items( $cf_demo_menu ) : a
 $cf_expect( $cf_demo_mega && $cf_demo_menu_items && $cf_demo_mega->ID === (int) get_post_meta( $cf_demo_menu_items[0]->ID, '_menu_item_block', true ) && ! in_array( $cf_demo_menu, array_map( 'intval', get_nav_menu_locations() ), true ), 'Demo mega menu must be assigned only on Home Demo.' );
 $cf_expect( $cf_home_demo && $cf_demo_hero && 0 === strpos( $cf_home_demo->post_content, $cf_demo_hero_shortcode ) && false === strpos( $cf_home_demo->post_content, '{{' ), 'Home Demo must start with its own hero and resolve all placeholders.' );
 $cf_home_content = get_post_field( 'post_content', (int) get_option( 'page_on_front' ), 'raw' );
+if ( $cf_home_demo && md5( $cf_home_demo->post_content ) === get_post_meta( $cf_home_demo->ID, '_cf_seed_hash', true ) ) {
+	$cf_expect( ! has_shortcode( $cf_home_demo->post_content, 'cf_color_nav' ) && false === strpos( $cf_home_demo->post_content, 'class="cf-colors"' ), 'Home Demo must omit the Shop by Colour section.' );
+}
 if ( $cf_home_demo && 1 === preg_match_all( '~\[section\s+class="cf-hero"(?:\s[^\]]*)?\].*?\[/section\]~s', $cf_home_content ) ) {
 	$cf_expect( false === strpos( $cf_home_demo->post_content, 'class="cf-hero"' ), 'Home Demo must replace the original hero.' );
 } elseif ( $cf_home_demo && md5( $cf_home_demo->post_content ) === get_post_meta( $cf_home_demo->ID, '_cf_seed_hash', true ) ) {
-	$cf_expect( $cf_demo_collections && $cf_demo_closing && sprintf( "%s\n\n[block id=\"%d\"]\n\n%s\n\n[block id=\"%d\"]", $cf_demo_hero_shortcode, $cf_demo_collections->ID, ltrim( $cf_home_content ), $cf_demo_closing->ID ) === $cf_home_demo->post_content, 'Home Demo must keep the full homepage body when it cannot identify the original hero.' );
+	$cf_home_without_colours = preg_replace( '~\[section\s+class="cf-colors"(?:\s[^\]]*)?\].*?\[/section\]\s*~s', '', $cf_home_content );
+	$cf_expect( $cf_demo_collections && $cf_demo_closing && sprintf( "%s\n\n[block id=\"%d\"]\n\n%s\n\n[block id=\"%d\"]", $cf_demo_hero_shortcode, $cf_demo_collections->ID, ltrim( $cf_home_without_colours ), $cf_demo_closing->ID ) === $cf_home_demo->post_content, 'Home Demo must keep the rest of the homepage body when it cannot identify the original hero.' );
 }
 $cf_expect( $cf_demo_footer && has_shortcode( $cf_demo_footer->post_content, 'cf_newsletter' ) && has_shortcode( $cf_demo_footer->post_content, 'ux_payment_icons' ), 'Home Demo footer must retain the newsletter and payment icons.' );
 ob_start();

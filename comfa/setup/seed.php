@@ -179,9 +179,10 @@ function cf_seed_home_demo( $home_id, $ux_dir ) {
 	}
 	$body = preg_replace( '~\[section\s+class="cf-hero"(?:\s[^\]]*)?\].*?\[/section\]\s*~s', '', $home->post_content, -1, $hero_count );
 	if ( 1 !== $hero_count ) {
-		WP_CLI::warning( 'Home Demo could not identify a single original Comfa hero section; keeping the full homepage content below the demo hero.' );
+		WP_CLI::warning( 'Home Demo could not identify a single original Comfa hero section; keeping it below the demo hero.' );
 		$body = $home->post_content;
 	}
+	$body = preg_replace( '~\[section\s+class="cf-colors"(?:\s[^\]]*)?\].*?\[/section\]\s*~s', '', $body );
 	$exports = array();
 	foreach ( array( 'hero-v2' => 'Home Demo: Hero', 'footer-v2' => 'Home Demo: Footer', 'home-demo-collections' => 'Home Demo: Collections', 'home-demo-closing' => 'Home Demo: Reviews and CTA', 'home-demo-mega' => 'Home Demo: Shop Menu' ) as $slug => $title ) {
 		$file = $ux_dir . 'blocks/' . $slug . '.txt';
