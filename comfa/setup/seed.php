@@ -168,7 +168,8 @@ function cf_seed_home_demo( $home_id, $ux_dir ) {
 	}
 	$body = preg_replace( '~\[section\s+class="cf-hero"(?:\s[^\]]*)?\].*?\[/section\]\s*~s', '', $home->post_content, -1, $hero_count );
 	if ( 1 !== $hero_count ) {
-		WP_CLI::error( 'Home Demo requires exactly one original Comfa hero section in the homepage.' );
+		WP_CLI::warning( 'Home Demo could not identify a single original Comfa hero section; keeping the full homepage content below the demo hero.' );
+		$body = $home->post_content;
 	}
 	$exports = array();
 	foreach ( array( 'hero-v2' => 'Home Demo: Hero', 'footer-v2' => 'Home Demo: Footer' ) as $slug => $title ) {

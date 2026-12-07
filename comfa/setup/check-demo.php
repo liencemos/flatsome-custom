@@ -138,7 +138,14 @@ $cf_home_demo = get_page_by_path( 'home-demo', OBJECT, 'page' );
 $cf_demo_hero = get_page_by_path( 'hero-v2', OBJECT, 'blocks' );
 $cf_demo_footer = get_page_by_path( 'footer-v2', OBJECT, 'blocks' );
 $cf_expect( $cf_home_demo && 'publish' === $cf_home_demo->post_status && 'disabled' === get_post_meta( $cf_home_demo->ID, '_footer', true ) && $cf_demo_footer && $cf_demo_footer->ID === (int) get_post_meta( $cf_home_demo->ID, '_cf_home_demo_footer', true ), 'Home Demo must use its own footer without replacing the global footer.' );
-$cf_expect( $cf_home_demo && $cf_demo_hero && 0 === strpos( $cf_home_demo->post_content, '[block id="' . $cf_demo_hero->ID . '"]' ) && false === strpos( $cf_home_demo->post_content, 'class="cf-hero"' ) && false === strpos( $cf_home_demo->post_content, '{{' ), 'Home Demo must replace the original hero and resolve all placeholders.' );
+$cf_demo_hero_shortcode = $cf_demo_hero ? '[block id="' . $cf_demo_hero->ID . '"]' : '';
+$cf_expect( $cf_home_demo && $cf_demo_hero && 0 === strpos( $cf_home_demo->post_content, $cf_demo_hero_shortcode ) && false === strpos( $cf_home_demo->post_content, '{{' ), 'Home Demo must start with its own hero and resolve all placeholders.' );
+$cf_home_content = get_post_field( 'post_content', (int) get_option( 'page_on_front' ), 'raw' );
+if ( $cf_home_demo && 1 === preg_match_all( '~\[section\s+class="cf-hero"(?:\s[^\]]*)?\].*?\[/section\]~s', $cf_home_content ) ) {
+	$cf_expect( false === strpos( $cf_home_demo->post_content, 'class="cf-hero"' ), 'Home Demo must replace the original hero.' );
+} elseif ( $cf_home_demo && md5( $cf_home_demo->post_content ) === get_post_meta( $cf_home_demo->ID, '_cf_seed_hash', true ) ) {
+	$cf_expect( $cf_demo_hero_shortcode . "\n\n" . ltrim( $cf_home_content ) === $cf_home_demo->post_content, 'Home Demo must keep the full homepage body when it cannot identify the original hero.' );
+}
 $cf_expect( $cf_demo_footer && has_shortcode( $cf_demo_footer->post_content, 'cf_newsletter' ) && has_shortcode( $cf_demo_footer->post_content, 'ux_payment_icons' ), 'Home Demo footer must retain the newsletter and payment icons.' );
 if ( $cf_home_demo ) {
 	$cf_home_password = get_post_field( 'post_password', (int) get_option( 'page_on_front' ), 'raw' );
