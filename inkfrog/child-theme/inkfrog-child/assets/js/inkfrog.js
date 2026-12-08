@@ -86,3 +86,38 @@
 	$form.on('woocommerce_variation_has_changed found_variation reset_data', sync);
 	sync();
 })(jQuery);
+
+/* Native sticky header: give Flatsome scrolls, anchors and WooCommerce notices the pinned header's height. */
+(function ($) {
+	'use strict';
+
+	var header = document.getElementById('header');
+	if (!header) {
+		return;
+	}
+
+	function headerOffset() {
+		return header.offsetHeight + (parseFloat(getComputedStyle(header).top) || 0);
+	}
+
+	function syncOffset() {
+		// Flatsome reads stickyHeaderHeight when it configures its scroll offsets on the first interaction.
+		window.flatsomeVars = window.flatsomeVars || {};
+		window.flatsomeVars.stickyHeaderHeight = header.offsetHeight;
+		document.documentElement.style.setProperty('--flatsome--header--sticky-height', header.offsetHeight + 'px');
+		if ($.scrollTo && $.scrollTo.defaults) {
+			$.scrollTo.defaults.offset = -headerOffset();
+		}
+	}
+
+	if ($.scroll_to_notices) {
+		$.scroll_to_notices = function ($el) {
+			if ($el.length) {
+				$('html, body').animate({ scrollTop: $el.offset().top - headerOffset() - 16 }, 1000);
+			}
+		};
+	}
+
+	$(syncOffset);
+	$(window).on('load resize orientationchange', syncOffset);
+})(jQuery);
