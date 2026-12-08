@@ -64,24 +64,6 @@
 		}, 0);
 	}
 
-	// Open the Reviews accordion item for rating clicks and review/comment hashes.
-	function openReviews(hash) {
-		var $title = $('#accordion-reviews-label');
-		if (!$title.length) return false;
-		if (!$title.hasClass('active')) $title.trigger('click');
-		setTimeout(function () {
-			var $target = typeof hash === 'string' ? $(hash).filter(':visible').first() : $();
-			$('html, body').animate({ scrollTop: ($target.length ? $target : $title).offset().top - 120 }, 300);
-		}, 350);
-		return true;
-	}
-	$(document).on('click', '.if-byline__rating', function (e) {
-		if (openReviews()) e.preventDefault();
-	});
-	if (/^#(reviews|respond|comment-\d+|tab-reviews)$/.test(window.location.hash)) {
-		$(window).on('load', function () { openReviews(window.location.hash); });
-	}
-
 	$form.on('woocommerce_variation_has_changed found_variation reset_data change', 'select', sync);
 	$form.on('woocommerce_variation_has_changed found_variation reset_data', sync);
 	sync();

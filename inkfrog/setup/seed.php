@@ -393,7 +393,7 @@ function if_seed_theme_mods( $color_attr_id, $footer_block ) {
 		'product_layout'                    => 'no-sidebar',
 		'product_image_width'               => '6',
 		'product_image_style'               => 'normal',
-		'product_display'                   => 'accordian-collapsed',
+		'product_display'                   => 'accordian',
 		'product_info_meta'                 => 0,
 		'product_info_share'                => 0,
 		'product_title_divider'             => 0,

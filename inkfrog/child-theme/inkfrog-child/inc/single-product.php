@@ -15,9 +15,10 @@ add_action(
 		remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_price', 10 );
 		remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_excerpt', 20 );
 		remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_meta', 40 );
-		// Accordion sits in the summary column, under Add to cart.
+		// Compact layout: detail accordion under the gallery, reviews as a full-width section below.
 		remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_output_product_data_tabs', 10 );
-		add_action( 'woocommerce_single_product_summary', 'woocommerce_output_product_data_tabs', 45 );
+		add_action( 'woocommerce_before_single_product_summary', 'woocommerce_output_product_data_tabs', 30 );
+		add_action( 'woocommerce_after_single_product_summary', 'if_product_reviews_section', 5 );
 	}
 );
 
@@ -158,16 +159,31 @@ add_action(
 add_action(
 	'woocommerce_single_product_summary',
 	function () {
+		$returns = home_url( '/returns/' );
 		?>
-		<ul class="if-guarantees">
-			<li><strong>100% Happiness Guarantee.</strong> Wrong, damaged or not what you expected? Replaced or exchanged free.</li>
-			<li><strong>Printed on demand</strong> just for you and shipped in 3–5 business days.</li>
-			<li><strong>Artists get paid</strong> on every sale. Thanks for supporting independent art.</li>
-		</ul>
+		<p class="if-promise"><a href="<?php echo esc_url( $returns ); ?>">100% Happiness Guarantee</a>. Wrong, damaged or not what you expected? We replace or exchange it free.</p>
+		<div class="if-made">
+			<h4><?php esc_html_e( 'Printed on demand for you', 'inkfrog' ); ?></h4>
+			<ul>
+				<li><?php esc_html_e( 'Ships in 3–5 business days', 'inkfrog' ); ?></li>
+				<li><?php esc_html_e( 'Free US shipping over $75', 'inkfrog' ); ?></li>
+				<li><?php esc_html_e( 'The artist gets paid on every sale', 'inkfrog' ); ?></li>
+			</ul>
+		</div>
+		<p class="if-trustline"><a href="<?php echo esc_url( $returns ); ?>"><?php esc_html_e( 'Easy returns', 'inkfrog' ); ?></a> · <?php esc_html_e( 'Secure checkout', 'inkfrog' ); ?> · <?php esc_html_e( 'Supports the artist', 'inkfrog' ); ?></p>
 		<?php
 	},
 	35
 );
+
+/** Reviews render once, full width under the product, instead of inside the accordion. */
+function if_product_reviews_section() {
+	if ( comments_open() || get_comments_number() ) {
+		echo '<section class="if-pdp-reviews">';
+		comments_template();
+		echo '</section>';
+	}
+}
 
 add_filter(
 	'woocommerce_product_tabs',
@@ -176,7 +192,7 @@ add_filter(
 		if ( isset( $tabs['description'] ) ) {
 			$tabs['description']['title'] = __( 'Design Details', 'inkfrog' );
 		}
-		unset( $tabs['additional_information'] );
+		unset( $tabs['additional_information'], $tabs['reviews'] );
 		$tabs['if_fabric'] = array(
 			'title'    => __( 'Fit & Fabric', 'inkfrog' ),
 			'priority' => 20,
