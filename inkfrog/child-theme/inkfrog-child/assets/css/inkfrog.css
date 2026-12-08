@@ -391,3 +391,9 @@ input[type=text], input[type=email], input[type=search], input[type=tel], input[
 	.if-table { display: block; overflow-x: auto; }
 }
 .if-policy .if-policy-nav a { text-decoration: none; }
+
+/* Native sticky header (Flatsome's JS "jump down" sticky is disabled in setup): no pop-in or jank on scroll. */
+#header { position: sticky; top: 0; z-index: 1001; }
+.admin-bar #header { top: 32px; }
+@media (max-width: 782px) { .admin-bar #header { top: 46px; } }
+@media (max-width: 600px) { .admin-bar #header { top: 0; } }
