@@ -134,3 +134,11 @@ add_filter(
 		return $classes;
 	}
 );
+
+/** Discard fragments cached in the browser by an older basket template, so the drawer never shows stale markup. */
+add_filter(
+	'woocommerce_cart_fragment_name',
+	function ( $name ) {
+		return $name . '_' . substr( md5( filemtime( IF_CHILD_DIR . '/woocommerce/cart/mini-cart.php' ) . filemtime( __FILE__ ) ), 0, 8 );
+	}
+);
