@@ -1,6 +1,6 @@
 <?php
 /**
- * Mega menu panels rendered from UX Blocks: [if_mega type="shop|category|artists"].
+ * Mega menu panels rendered from UX Blocks: [if_mega type="shop|category"].
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -97,40 +97,6 @@ function if_mega_category( $slug ) {
 	return $html . '</div>';
 }
 
-function if_mega_artists() {
-	$terms = get_terms(
-		array(
-			'taxonomy'   => IF_ARTIST_TAX,
-			'hide_empty' => true,
-			'orderby'    => 'count',
-			'order'      => 'DESC',
-		)
-	);
-	if ( ! $terms || is_wp_error( $terms ) ) {
-		return '';
-	}
-	$html = '<div class="if-mega__col if-mega__col--wide"><p class="if-mega__label">Artist shops</p><ul class="if-mega__big if-mega__big--2">';
-	foreach ( $terms as $term ) {
-		$html .= '<li><a href="' . esc_url( get_term_link( $term ) ) . '">' . esc_html( $term->name ) . '</a></li>';
-	}
-	$html .= '</ul>' . if_mega_more( home_url( '/artists/' ), 'Shop all artists' ) . '</div><div class="if-mega__tiles if-mega__tiles--tall">';
-	foreach ( array_slice( $terms, 0, 3 ) as $term ) {
-		$top = if_mega_products(
-			1,
-			array(
-				'tax_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery
-					array(
-						'taxonomy' => IF_ARTIST_TAX,
-						'terms'    => $term->term_id,
-					),
-				),
-			)
-		);
-		$html .= if_mega_tile( get_term_link( $term ), $top ? $top[0]->get_image_id() : 0, $term->name );
-	}
-	return $html . '</div>';
-}
-
 add_shortcode(
 	'if_mega',
 	function ( $atts ) {
@@ -147,9 +113,6 @@ add_shortcode(
 		switch ( $atts['type'] ) {
 			case 'category':
 				$html = if_mega_category( $atts['cat'] );
-				break;
-			case 'artists':
-				$html = if_mega_artists();
 				break;
 			default:
 				$html = if_mega_shop();

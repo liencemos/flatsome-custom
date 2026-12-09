@@ -1,7 +1,7 @@
 [ux_banner height="600px" height__sm="520px" bg="{{hero}}" bg_size="original" bg_pos="62% 40%" bg_overlay="rgba(0,0,0,0.28)" class="if-hero"]
 [text_box width="42" width__sm="92" position_x="4" position_x__sm="50" position_y="70" position_y__sm="85" text_align="left" text_align__sm="center" text_color="light"]
 <p class="if-hero__eyebrow">The Cyber Deals edit</p>
-<h1>Wear art.<br>Support artists.</h1>
+<h1>Wear art.<br>Made for you.</h1>
 <p class="if-hero__lead">Original designs on tees and hoodies, printed on demand just for you.</p>
 [button text="Shop the sale" link="/shop/" color="primary" size="large"]
 [/text_box]
@@ -47,23 +47,14 @@
 [/row]
 [/section]
 
-[ux_banner height="520px" height__sm="440px" bg="{{artist_banner}}" bg_size="original" bg_pos="70% 50%" bg_overlay="rgba(0,0,0,0.3)" class="if-hero if-hero--artist"]
+[ux_banner height="520px" height__sm="440px" bg="{{studio_banner}}" bg_size="original" bg_pos="70% 50%" bg_overlay="rgba(0,0,0,0.3)" class="if-hero if-hero--studio"]
 [text_box width="40" width__sm="92" position_x="4" position_x__sm="50" position_y="50" text_align="left" text_align__sm="center" text_color="light"]
-<p class="if-hero__eyebrow">Meet the artists</p>
+<p class="if-hero__eyebrow">Printed on demand</p>
 <h2>Every design starts in a sketchbook.</h2>
-<p class="if-hero__lead">Independent illustrators earn on every piece sold. Find a favorite and follow their shop.</p>
-[button text="Meet the artists" link="/artists/" color="primary" size="large"]
+<p class="if-hero__lead">Each piece is printed just for you with water-based inks, then shipped in 3–5 business days.</p>
+[button text="Shop all designs" link="/shop/" color="primary" size="large"]
 [/text_box]
 [/ux_banner]
-
-[section padding="44px" padding__sm="28px" class="if-sec"]
-[row]
-[col span="12"]
-[if_heading title="Shop by artist" link="/artists/" more="All artists"]
-[if_artists limit="6"]
-[/col]
-[/row]
-[/section]
 
 [section padding="20px" padding__sm="16px" class="if-sec"]
 [row]

@@ -5,16 +5,6 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const IF_ARTIST_TAX = 'pa_artist';
-
-/**
- * Artist term of a product, or null.
- */
-function if_product_artist( $product_id ) {
-	$terms = taxonomy_exists( IF_ARTIST_TAX ) ? get_the_terms( $product_id, IF_ARTIST_TAX ) : false;
-	return ( $terms && ! is_wp_error( $terms ) ) ? $terms[0] : null;
-}
-
 /**
  * Singular garment label ("T-Shirt", "Hoodie"...) from the product's apparel type.
  */

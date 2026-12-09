@@ -1,6 +1,6 @@
 <?php
 /**
- * Product page: artist byline, fit pricing, color mockup swap, guarantees, tabs, "More from artist".
+ * Product page: category eyebrow, rating, fit pricing, color mockup swap, guarantees, tabs, full-width reviews.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -23,36 +23,24 @@ add_action(
 
 function if_pdp_eyebrow() {
 	global $product;
-	$artist = if_product_artist( $product->get_id() );
-	if ( $artist ) {
-		printf( '<a class="if-eyebrow" href="%s">%s</a>', esc_url( get_term_link( $artist ) ), esc_html( $artist->name ) );
+	$cats = wc_get_product_terms( $product->get_id(), 'product_cat' );
+	if ( $cats ) {
+		printf( '<a class="if-eyebrow" href="%s">%s</a>', esc_url( get_term_link( $cats[0] ) ), esc_html( if_product_type_label( $product->get_id() ) ) );
 	}
 }
 add_action( 'woocommerce_single_product_summary', 'if_pdp_eyebrow', 4 );
 
 function if_pdp_byline() {
 	global $product;
-	$artist = if_product_artist( $product->get_id() );
-	$cats   = wc_get_product_terms( $product->get_id(), 'product_cat' );
-	echo '<div class="if-byline">';
-	$label  = if_product_type_label( $product->get_id() );
-	if ( $cats ) {
-		printf( '<a href="%s">%s</a>', esc_url( get_term_link( $cats[0] ) ), esc_html( $label ) );
-	} else {
-		echo esc_html( $label );
+	if ( ! $product->get_review_count() ) {
+		return;
 	}
-	if ( $artist ) {
-		printf( ' by <a class="if-byline__artist" href="%1$s">%2$s</a> <span class="if-dot">·</span> <a class="if-follow" href="%1$s">Follow</a>', esc_url( get_term_link( $artist ) ), esc_html( $artist->name ) );
-	}
-	if ( $product->get_review_count() ) {
-		printf(
-			'<a class="if-byline__rating woocommerce-review-link" href="#reviews">%s <span>%s (%s Reviews)</span></a>',
-			wc_get_rating_html( $product->get_average_rating(), $product->get_review_count() ), // phpcs:ignore WordPress.Security.EscapeOutput
-			esc_html( number_format( (float) $product->get_average_rating(), 1 ) ),
-			esc_html( number_format_i18n( $product->get_review_count() ) )
-		);
-	}
-	echo '</div>';
+	printf(
+		'<div class="if-byline"><a class="if-byline__rating woocommerce-review-link" href="#reviews">%s <span>%s (%s Reviews)</span></a></div>',
+		wc_get_rating_html( $product->get_average_rating(), $product->get_review_count() ), // phpcs:ignore WordPress.Security.EscapeOutput
+		esc_html( number_format( (float) $product->get_average_rating(), 1 ) ),
+		esc_html( number_format_i18n( $product->get_review_count() ) )
+	);
 }
 add_action( 'woocommerce_single_product_summary', 'if_pdp_byline', 6 );
 
@@ -153,7 +141,7 @@ add_action(
 		<ul class="if-guarantees">
 			<li><strong>100% Happiness Guarantee.</strong> Wrong, damaged or not what you expected? Replaced or exchanged free.</li>
 			<li><strong>Printed on demand</strong> just for you and shipped in 3–5 business days.</li>
-			<li><strong>Artists get paid</strong> on every sale. Thanks for supporting independent art.</li>
+			<li><strong>Easy returns</strong> within 30 days, plus free size exchanges.</li>
 		</ul>
 		<?php
 	},
@@ -164,13 +152,11 @@ add_filter(
 	'woocommerce_product_tabs',
 	function ( $tabs ) {
 		global $product;
+		unset( $tabs['reviews'] ); // Reviews render full width below the product (if_pdp_reviews_html()).
 		if ( isset( $tabs['description'] ) ) {
 			$tabs['description']['title'] = __( 'Design Details', 'inkfrog' );
 		}
 		unset( $tabs['additional_information'] );
-		if ( if_pdp_compact_active( $product->get_id() ) ) {
-			unset( $tabs['reviews'] ); // The compact layout shows reviews full width via [if_pdp_reviews].
-		}
 		$tabs['if_fabric'] = array(
 			'title'    => __( 'Fit & Fabric', 'inkfrog' ),
 			'priority' => 20,
@@ -201,40 +187,22 @@ add_filter(
 	98
 );
 
-add_filter(
-	'woocommerce_related_products',
-	function ( $related, $product_id, $args ) {
-		$artist = if_product_artist( $product_id );
-		if ( ! $artist ) {
-			return $related;
-		}
-		$same_artist = wc_get_products(
-			array(
-				'status'     => 'publish',
-				'visibility' => 'catalog',
-				'limit'      => isset( $args['limit'] ) ? (int) $args['limit'] : 4,
-				'exclude'    => array( $product_id ),
-				'return'     => 'ids',
-				'tax_query'  => array(
-					array(
-						'taxonomy' => IF_ARTIST_TAX,
-						'field'    => 'term_id',
-						'terms'    => $artist->term_id,
-					),
-				),
-			)
-		);
-		$GLOBALS['if_related_same_artist'] = (bool) $same_artist;
-		return $same_artist ? $same_artist : $related;
-	},
-	10,
-	3
-);
-
-add_filter(
-	'woocommerce_product_related_products_heading',
-	function ( $heading ) {
-		$artist = is_product() && ! empty( $GLOBALS['if_related_same_artist'] ) ? if_product_artist( get_queried_object_id() ) : null;
-		return $artist ? sprintf( __( 'More from %s', 'inkfrog' ), $artist->name ) : $heading;
+/** Full-width reviews section, below the product (default layout) or via [if_pdp_reviews] (UX Block layouts). */
+function if_pdp_reviews_html() {
+	if ( ! is_singular( 'product' ) || ! ( comments_open() || get_comments_number() ) ) {
+		return '';
 	}
+	ob_start();
+	echo '<section class="if-pdp-reviews">';
+	comments_template();
+	echo '</section>';
+	return ob_get_clean();
+}
+
+add_action(
+	'woocommerce_after_single_product_summary',
+	function () {
+		echo if_pdp_reviews_html(); // phpcs:ignore WordPress.Security.EscapeOutput
+	},
+	12
 );

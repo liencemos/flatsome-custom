@@ -1,6 +1,6 @@
 <?php
 /**
- * Product cards: artist byline, single "from" price with strikethrough, "% OFF" badge.
+ * Product cards: garment type label, single "from" price with strikethrough, "% OFF" badge.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -8,10 +8,7 @@ defined( 'ABSPATH' ) || exit;
 add_action(
 	'woocommerce_shop_loop_item_title',
 	function () {
-		$artist = if_product_artist( get_the_ID() );
-		if ( $artist ) {
-			echo '<p class="if-card-artist">' . esc_html( $artist->name ) . '</p>';
-		}
+		echo '<p class="if-card-type">' . esc_html( if_product_type_label( get_the_ID() ) ) . '</p>';
 	},
 	5
 );

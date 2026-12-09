@@ -4,7 +4,7 @@
 <h2>Prices</h2>
 <p>Prices are shown in US dollars and may change without notice. The price at checkout is the price you pay.</p>
 <h2>Artwork</h2>
-<p>All designs belong to the independent artists who created them. Buying a product does not transfer any rights to the artwork.</p>
+<p>All designs are owned by Inkfrog. Buying a product does not transfer any rights to the artwork.</p>
 <h2>Shipping and returns</h2>
 <p>See our <a href="/shipping/">Shipping &amp; delivery</a> and <a href="/returns/">Returns &amp; exchanges</a> policies.</p>
 <h2>Contact</h2>

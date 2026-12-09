@@ -8,26 +8,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-/** True when the product's Flatsome custom layout renders reviews itself via [if_pdp_reviews]. */
-function if_pdp_compact_active( $product_id ) {
-	if ( ! function_exists( 'flatsome_product_block' ) ) {
-		return false;
-	}
-	$layout = flatsome_product_block( $product_id );
-	return ! empty( $layout['id'] ) && has_shortcode( (string) get_post_field( 'post_content', $layout['id'] ), 'if_pdp_reviews' );
-}
-
-add_filter(
-	'body_class',
-	function ( $classes ) {
-		if ( function_exists( 'is_product' ) && is_product() && if_pdp_compact_active( get_queried_object_id() ) ) {
-			$classes[] = 'if-pdp-compact';
-		}
-		return $classes;
-	}
-);
-
-/** Artist eyebrow, title, byline + rating, fit price. */
+/** Category eyebrow, title, rating, fit price. */
 add_shortcode(
 	'if_pdp_header',
 	function () {
@@ -56,26 +37,14 @@ add_shortcode(
 			<ul>
 				<li><?php esc_html_e( 'Ships in 3–5 business days', 'inkfrog' ); ?></li>
 				<li><?php esc_html_e( 'Free US shipping over $75', 'inkfrog' ); ?></li>
-				<li><?php esc_html_e( 'The artist gets paid on every sale', 'inkfrog' ); ?></li>
+				<li><?php esc_html_e( 'Easy 30-day returns and free size exchanges', 'inkfrog' ); ?></li>
 			</ul>
 		</div>
-		<p class="if-trustline"><a href="<?php echo esc_url( $returns ); ?>"><?php esc_html_e( 'Easy returns', 'inkfrog' ); ?></a> · <?php esc_html_e( 'Secure checkout', 'inkfrog' ); ?> · <?php esc_html_e( 'Supports the artist', 'inkfrog' ); ?></p>
+		<p class="if-trustline"><a href="<?php echo esc_url( $returns ); ?>"><?php esc_html_e( 'Easy returns', 'inkfrog' ); ?></a> · <?php esc_html_e( 'Secure checkout', 'inkfrog' ); ?> · <?php esc_html_e( 'Printed just for you', 'inkfrog' ); ?></p>
 		<?php
 		return ob_get_clean();
 	}
 );
 
 /** Full-width reviews section (the compact layout drops the Reviews accordion item). */
-add_shortcode(
-	'if_pdp_reviews',
-	function () {
-		if ( ! is_singular( 'product' ) || ! ( comments_open() || get_comments_number() ) ) {
-			return '';
-		}
-		ob_start();
-		echo '<section class="if-pdp-reviews">';
-		comments_template();
-		echo '</section>';
-		return ob_get_clean();
-	}
-);
+add_shortcode( 'if_pdp_reviews', 'if_pdp_reviews_html' );

@@ -27,7 +27,7 @@ add_shortcode(
 	function () {
 		$items = array(
 			array( 'M3 7h11v9H3zM14 10h4l3 3v3h-7zM6.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z', 'Free shipping over $75', 'Standard US shipping $5.99' ),
-			array( 'M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z', 'Artists get paid', 'On every single sale' ),
+			array( 'M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z', 'Secure checkout', 'Encrypted, safe payments' ),
 			array( 'M5 12l4 4 10-10', '100% Happiness Guarantee', 'Free exchanges and returns' ),
 			array( 'M4 4h16v16H4zM8 9h8M8 13h8M8 17h5', 'Printed on demand', 'Ships in 3–5 business days' ),
 		);
@@ -49,7 +49,7 @@ add_shortcode(
 	function () {
 		$reviews = array(
 			array( 'Abel G', 'The Premium tee is thick and the print is super crisp. Already ordered a second design.' ),
-			array( 'Ryan C', 'Love that I can follow artists and see everything they make. My hoodie arrived in four days.' ),
+			array( 'Ryan C', 'So many fun designs to choose from. My hoodie arrived in four days.' ),
 			array( 'Jess T', 'Got the size wrong and they swapped it for free, no questions asked. Great service.' ),
 			array( 'Debra M', 'Quirky, original designs you will not find anywhere else. The frog shirt gets compliments.' ),
 		);
@@ -66,7 +66,7 @@ add_shortcode(
 	function () {
 		return '<form class="if-newsletter" onsubmit="this.classList.add(\'is-done\');return false;">'
 			. '<h3>Join our community</h3>'
-			. '<p>Sign up for new drops, artist stories and 10% off your first order.</p>'
+			. '<p>Sign up for new drops, early sale access and 10% off your first order.</p>'
 			. '<label class="screen-reader-text" for="if-newsletter-email">Email</label>'
 			. '<input id="if-newsletter-email" type="email" placeholder="Email" required>'
 			. '<button type="submit" class="button primary">Sign up</button>'

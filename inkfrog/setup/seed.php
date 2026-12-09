@@ -172,7 +172,7 @@ function if_seed_reviews( $product_id, $rating, $index ) {
 		'Print quality is great and the colors are super vibrant. Already got compliments!',
 		'Soft shirt, true to size, and the design is even better in person.',
 		'Bought it as a gift and they loved it. Shipping was quick too.',
-		'The artwork held up perfectly after a few washes. Love supporting artists.',
+		'The artwork held up perfectly after a few washes.',
 		'Fun design, comfy fit. The Extra Soft blend is worth the upgrade.',
 		'Fits a little roomy, which I like. The print is crisp and centered.',
 	);
@@ -199,7 +199,6 @@ function if_seed_reviews( $product_id, $rating, $index ) {
 function if_seed_product( $design, $catalog, $attr_ids, $index ) {
 	$type_cats = array( 'tee' => 't-shirts', 'long-sleeve' => 'long-sleeve', 'hoodie' => 'hoodies' );
 	$fits      = $catalog['fits'][ $design['type'] ];
-	$artist    = get_term_by( 'slug', $design['artist'], 'pa_artist' );
 	$type_name = array( 'tee' => 'T-Shirt', 'long-sleeve' => 'Long Sleeve Tee', 'hoodie' => 'Hoodie' )[ $design['type'] ];
 
 	$post    = get_page_by_path( $design['slug'], OBJECT, 'product' );
@@ -211,15 +210,12 @@ function if_seed_product( $design, $catalog, $attr_ids, $index ) {
 	$product->set_featured( ! empty( $design['featured'] ) );
 	$product->set_description(
 		sprintf(
-			"<p><strong>%s</strong> is an original design by <a href=\"%s\">%s</a>, printed on demand on a %s.</p>\n<p>Every order is printed just for you with water-based inks, so it's soft to the touch and gentle on the planet. %s earns a commission on every sale.</p>",
+			"<p><strong>%s</strong> is an original Inkfrog design, printed on demand on a %s.</p>\n<p>Every order is printed just for you with water-based inks, so it's soft to the touch and gentle on the planet.</p>",
 			esc_html( $design['title'] ),
-			esc_url( home_url( '/artist/' . $design['artist'] . '/' ) ),
-			esc_html( $artist->name ),
-			strtolower( $type_name ),
-			esc_html( $artist->name )
+			strtolower( $type_name )
 		)
 	);
-	$product->set_short_description( sprintf( '%s by %s.', $type_name, $artist->name ) );
+	$product->set_short_description( sprintf( 'Original %s design.', strtolower( $type_name ) ) );
 	$product->set_category_ids( array( (int) get_term_by( 'slug', $type_cats[ $design['type'] ], 'product_cat' )->term_id ) );
 	$product->set_tag_ids( array_map( function ( $tag ) { return if_seed_term( 'product_tag', $tag ); }, $design['tags'] ) );
 	$product->set_reviews_allowed( true );
@@ -233,7 +229,6 @@ function if_seed_product( $design, $catalog, $attr_ids, $index ) {
 			array( 'pa_fit', $attr_ids['fit'], $fit_slugs, true ),
 			array( 'pa_color', $attr_ids['color'], $color_slugs, true ),
 			array( 'pa_size', $attr_ids['size'], array_map( 'sanitize_title', $catalog['sizes'] ), true ),
-			array( 'pa_artist', $attr_ids['artist'], array( $design['artist'] ), false ),
 		) as $position => $def
 	) {
 		$attribute = new WC_Product_Attribute();
@@ -241,7 +236,7 @@ function if_seed_product( $design, $catalog, $attr_ids, $index ) {
 		$attribute->set_name( $def[0] );
 		$attribute->set_options( array_map( function ( $slug ) use ( $def ) { return (int) get_term_by( 'slug', $slug, $def[0] )->term_id; }, $def[2] ) );
 		$attribute->set_position( $position );
-		$attribute->set_visible( 'pa_artist' === $def[0] );
+		$attribute->set_visible( false );
 		$attribute->set_variation( $def[3] );
 		$attributes[] = $attribute;
 	}
@@ -309,7 +304,7 @@ function if_seed_settings() {
 	update_option( 'woocommerce_onboarding_profile', array( 'skipped' => true ) );
 	update_option( 'woocommerce_task_list_hidden', 'yes' );
 	update_option( 'blogname', 'Inkfrog' );
-	update_option( 'blogdescription', 'Wear art. Support independent artists.' );
+	update_option( 'blogdescription', 'Original designs, printed on demand.' );
 	update_option( 'woocommerce_attribute_lookup_enabled', 'no' );
 
 	$gateway = get_option( 'woocommerce_cod_settings', array() );
@@ -358,7 +353,7 @@ function if_seed_theme_mods( $color_attr_id, $footer_block ) {
 		'header_cart_sticky_footer'         => 0,
 		'header_search_form_style'          => '',
 		'header_search_width'               => '260',
-		'search_placeholder'                => 'Search designs, artists…',
+		'search_placeholder'                => 'Search designs…',
 		'header_bottom_height'              => '40',
 		'header_bg_bottom'                  => '#f5f0e4',
 		'nav_position_bg'                   => '#f5f0e4',
@@ -378,7 +373,7 @@ function if_seed_theme_mods( $color_attr_id, $footer_block ) {
 		'header_cart_total'                 => 0,
 		'header_account_title'              => 1,
 		'cart_icon_style'                   => '',
-		'if_promo_text'                     => 'Cyber Deals: up to 50% off tees &amp; hoodies | Free US shipping on orders over $75 | Every sale supports an independent artist',
+		'if_promo_text'                     => 'Cyber Deals: up to 50% off tees &amp; hoodies | Free US shipping on orders over $75 | Every piece printed just for you',
 		'if_promo_link'                     => '/shop/',
 		'swatches'                          => 1,
 		'swatches_tooltip'                  => 0,
@@ -431,8 +426,12 @@ $attr_ids = array(
 	'fit'    => if_seed_attribute( 'Fit', 'fit', 'ux_label' ),
 	'color'  => if_seed_attribute( 'Color', 'color', 'ux_color' ),
 	'size'   => if_seed_attribute( 'Size', 'size', 'ux_label' ),
-	'artist' => if_seed_attribute( 'Artist', 'artist', 'select', true ),
 );
+// Single-seller store: drop the old artist attribute (and its /artist/ archives) if an earlier setup created it.
+$if_artist_attr = wc_attribute_taxonomy_id_by_name( 'artist' );
+if ( $if_artist_attr ) {
+	wc_delete_attribute( $if_artist_attr );
+}
 
 $order = 0;
 $fit_names = array();
@@ -451,10 +450,6 @@ foreach ( $if_catalog['colors'] as $name => $hex ) {
 }
 foreach ( $if_catalog['sizes'] as $size ) {
 	update_term_meta( if_seed_term( 'pa_size', $size ), 'order', $order++ );
-}
-foreach ( $if_catalog['artists'] as $artist ) {
-	$term_id = if_seed_term( 'pa_artist', $artist['name'], $artist['slug'], array( 'description' => $artist['bio'] ) );
-	update_term_meta( $term_id, 'if_avatar', if_seed_asset( 'artist-' . $artist['slug'] . '.jpg', $artist['name'] ) );
 }
 foreach ( $if_catalog['categories'] as $slug => $name ) {
 	if_seed_term( 'product_cat', $name, $slug );
@@ -482,12 +477,11 @@ if ( $uncategorized ) {
 // Pages.
 $hero_id   = if_seed_asset( 'hero.jpg', 'Inkfrog hero' );
 $home_html = file_get_contents( dirname( __FILE__ ) . '/../ux-builder/homepage.txt' );
-$home_id   = if_seed_page( 'Home', 'home', strtr( $home_html, array( '{{hero}}' => (string) $hero_id, '{{artist_banner}}' => (string) if_seed_asset( 'artist-banner.jpg', 'Artist studio' ) ) ) );
+$home_id   = if_seed_page( 'Home', 'home', strtr( $home_html, array( '{{hero}}' => (string) $hero_id, '{{studio_banner}}' => (string) if_seed_asset( 'studio-banner.jpg', 'Inkfrog studio' ) ) ) );
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $home_id );
 update_post_meta( $home_id, '_wp_page_template', 'page-blank.php' );
 
-if_seed_page( 'Artists', 'artists', "[section padding=\"40px\"]\n[row]\n[col span=\"12\"]\n<h1>Meet the artists</h1>\n<p>Every design on Inkfrog comes from an independent artist. Browse their shops and find your next favorite.</p>\n[if_artists]\n[/col]\n[/row]\n[/section]" );
 if_seed_page( 'Wishlist', 'wishlist', "[section padding=\"30px\"]\n[row]\n[col span=\"12\"]\n<h1 class=\"if-page-title\">Wishlist</h1>\n[if_wishlist]\n[/col]\n[/row]\n[/section]" );
 
 // Help pages share a sidebar layout; content lives in ux-builder/pages/<slug>.txt.
@@ -527,8 +521,14 @@ foreach ( array( 'sample-page', 'hello-world' ) as $sample ) {
 	}
 }
 // The retired demo page goes to the trash (recoverable) only while it still has the seeded title.
-$retired = get_page_by_path( 'sell-your-art', OBJECT, 'page' );
-if ( $retired && 'Sell Your Art' === $retired->post_title ) {
+foreach ( array( 'sell-your-art' => 'Sell Your Art', 'artists' => 'Artists' ) as $retired_slug => $retired_title ) {
+	$retired = get_page_by_path( $retired_slug, OBJECT, 'page' );
+	if ( $retired && $retired_title === $retired->post_title ) {
+		wp_trash_post( $retired->ID );
+	}
+}
+$retired = get_page_by_path( 'mega-artists', OBJECT, 'blocks' );
+if ( $retired && '[if_mega type="artists"]' === $retired->post_content ) {
 	wp_trash_post( $retired->ID );
 }
 
@@ -538,7 +538,6 @@ $mega = array(
 	'tees'    => if_seed_block( 'mega-t-shirts', 'Mega: T-Shirts', '[if_mega type="category" cat="t-shirts"]' ),
 	'long'    => if_seed_block( 'mega-long-sleeve', 'Mega: Long Sleeves', '[if_mega type="category" cat="long-sleeve"]' ),
 	'hoodies' => if_seed_block( 'mega-hoodies', 'Mega: Hoodies', '[if_mega type="category" cat="hoodies"]' ),
-	'artists' => if_seed_block( 'mega-artists', 'Mega: Artists', '[if_mega type="artists"]' ),
 );
 $if_nav = array(
 	array( 'Shop All', '/shop/', $mega['shop'] ),
@@ -548,7 +547,6 @@ $if_nav = array(
 	array( 'Funny', '/product-tag/funny/' ),
 	array( 'Animals', '/product-tag/animals/' ),
 	array( 'Space', '/product-tag/space/' ),
-	array( 'Artists', '/artists/', $mega['artists'] ),
 );
 if_seed_menu( 'Primary', 'primary', $if_nav );
 if_seed_menu(

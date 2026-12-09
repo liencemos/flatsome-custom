@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate demo artwork, apparel mockups, artist avatars and banners for the Inkfrog demo."""
+"""Generate demo artwork, apparel mockups and banners for the Inkfrog demo."""
 
 import json
 import math
@@ -297,13 +297,6 @@ def mockup(design, color_hex, kind, art_cache):
     return bg
 
 
-def avatar(artist):
-    img = Image.new("RGB", (400, 400), hex_rgb(artist["color"]))
-    d = ImageDraw.Draw(img)
-    ICONS[artist["icon"]](d, 200, 215, 62, "#1d1d1d", "")
-    return img
-
-
 def banner(designs, colors):
     img = Image.new("RGB", (1600, 640), (24, 126, 230))
     d = ImageDraw.Draw(img)
@@ -328,8 +321,6 @@ def main():
         art = artwork(design, "#1d1d1d").resize((860, 860), Image.LANCZOS)
         sheet.paste(art, (70, 70), art)
         sheet.save(OUTPUT / f"{design['slug']}-art.jpg", quality=88)
-    for artist in CATALOG["artists"]:
-        avatar(artist).save(OUTPUT / f"artist-{artist['slug']}.jpg", quality=88)
     banner(CATALOG["designs"], colors).save(OUTPUT / "hero.jpg", quality=88)
     for photo in sorted((Path(__file__).parent / "assets").glob("*.jpg")):
         shutil.copyfile(photo, OUTPUT / photo.name)
