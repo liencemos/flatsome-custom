@@ -271,6 +271,31 @@ function cf_seed_retire_variation( $variation ) {
 }
 
 function cf_seed_wall_art( $catalog ) {
+	$plans = array();
+	foreach ( $catalog['designs'] as $design ) {
+		$sku = 'CF-' . strtoupper( $design['slug'] );
+		$id = wc_get_product_id_by_sku( $sku );
+		$product = $id ? wc_get_product( $id ) : new WC_Product_Variable();
+		if ( ! $product instanceof WC_Product_Variable || ( $id && ! $product->get_meta( '_cf_seed' ) ) ) {
+			WP_CLI::error( "Wall Art SKU $sku is already in use." );
+		}
+		$rows = array();
+		foreach ( $catalog['formats'] as $medium => $format ) {
+			foreach ( $format['frames'] as $frame ) {
+				foreach ( array_keys( $catalog['sizes'] ) as $index => $size ) {
+					$variation_sku = "$sku-" . strtoupper( "$medium-$size-$frame" );
+					$variation_id = wc_get_product_id_by_sku( $variation_sku );
+					$variation = $variation_id ? wc_get_product( $variation_id ) : null;
+					if ( $variation_id && ( ! $variation instanceof WC_Product_Variation || $id !== $variation->get_parent_id() ) ) {
+						WP_CLI::error( "Wall Art variation SKU $variation_sku is already in use." );
+					}
+					$rows[ $variation_sku ] = array( $medium, $size, $frame, $format['prices'][ $index ], $variation );
+				}
+			}
+		}
+		$plans[] = array( $design, $sku, $product, $rows );
+	}
+
 	add_filter( 'product_attributes_type_selector', function ( $types ) {
 		return array_merge( array( 'ux_label' => 'Label', 'ux_color' => 'Color' ), $types );
 	} );
@@ -318,37 +343,29 @@ function cf_seed_wall_art( $catalog ) {
 	if ( $category_image ) {
 		update_term_meta( $category_id, 'thumbnail_id', $category_image );
 	}
-	foreach ( $catalog['designs'] as $design ) {
-		$sku = 'CF-' . strtoupper( $design['slug'] );
-		$id = wc_get_product_id_by_sku( $sku );
-		$product = $id ? wc_get_product( $id ) : new WC_Product_Variable();
-		if ( ! $product instanceof WC_Product_Variable || ( $id && ! $product->get_meta( '_cf_seed' ) ) ) {
-			WP_CLI::error( "Wall Art SKU $sku is already in use." );
-		}
+	foreach ( $plans as list( $design, $sku, $product, $rows ) ) {
+		$id = $product->get_id();
 		$images = array();
-		$rows = array();
 		$used_terms = array();
 		$minimum = INF;
-		foreach ( $catalog['formats'] as $medium => $format ) {
-			foreach ( $format['frames'] as $frame ) {
+		foreach ( $rows as $variation_sku => list( $medium, $size, $frame, $price, $variation ) ) {
+			$image_key = "$medium-$frame";
+			if ( ! isset( $images[ $image_key ] ) ) {
 				$image = cf_seed_asset( $design['slug'] . "-$medium-$frame.webp" );
 				if ( ! $image ) {
 					WP_CLI::error( "Missing Wall Art image for $sku ($medium / $frame)." );
 				}
-				$images[] = $image;
-				foreach ( array_keys( $catalog['sizes'] ) as $index => $size ) {
-					$choice = array_combine( $taxonomies, array( $medium, $size, $frame ) );
-					foreach ( $choice as $taxonomy => $term_slug ) {
-						$used_terms[ $taxonomy ][ $term_slug ] = true;
-					}
-					$price = $format['prices'][ $index ];
-					$rows[ "$sku-" . strtoupper( "$medium-$size-$frame" ) ] = array( $choice, $price, $image );
-					if ( $price < $minimum ) {
-						$minimum = $price;
-						$defaults = $choice;
-						$default_image = $image;
-					}
-				}
+				$images[ $image_key ] = $image;
+			}
+			$choice = array_combine( $taxonomies, array( $medium, $size, $frame ) );
+			foreach ( $choice as $taxonomy => $term_slug ) {
+				$used_terms[ $taxonomy ][ $term_slug ] = true;
+			}
+			$rows[ $variation_sku ] = array( $choice, $price, $images[ $image_key ], $variation );
+			if ( $price < $minimum ) {
+				$minimum = $price;
+				$defaults = $choice;
+				$default_image = $images[ $image_key ];
 			}
 		}
 		if ( $id ) {
@@ -408,12 +425,8 @@ function cf_seed_wall_art( $catalog ) {
 		$id = $product->save();
 
 		$position = 0;
-		foreach ( $rows as $variation_sku => list( $choice, $price, $image ) ) {
-			$variation_id = wc_get_product_id_by_sku( $variation_sku );
-			$variation = $variation_id ? wc_get_product( $variation_id ) : new WC_Product_Variation();
-			if ( ! $variation instanceof WC_Product_Variation || ( $variation_id && $id !== $variation->get_parent_id() ) ) {
-				WP_CLI::error( "Wall Art variation SKU $variation_sku is already in use." );
-			}
+		foreach ( $rows as $variation_sku => list( $choice, $price, $image, $variation ) ) {
+			$variation = $variation ?? new WC_Product_Variation();
 			$variation->set_parent_id( $id );
 			$variation->set_sku( $variation_sku );
 			$variation->set_attributes( $choice );
