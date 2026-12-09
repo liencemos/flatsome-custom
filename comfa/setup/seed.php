@@ -292,11 +292,10 @@ function cf_seed_wall_art( $catalog ) {
 		$attribute = new WC_Product_Attribute();
 		$attribute->set_id( $attribute_id );
 		$attribute->set_name( $taxonomy );
-		$attribute->set_options( array_values( $terms[ $key ] ) );
 		$attribute->set_position( $position++ );
 		$attribute->set_visible( true );
 		$attribute->set_variation( true );
-		$attributes[] = $attribute;
+		$attributes[ $key ] = $attribute;
 	}
 
 	$category_id = cf_seed_term( 'product_cat', 'Wall Art', 'wall-art', array(
@@ -315,6 +314,7 @@ function cf_seed_wall_art( $catalog ) {
 		}
 		$images = array();
 		$rows = array();
+		$used_terms = array();
 		$minimum = INF;
 		foreach ( $catalog['formats'] as $medium => $format ) {
 			foreach ( $format['frames'] as $frame ) {
@@ -325,6 +325,9 @@ function cf_seed_wall_art( $catalog ) {
 				$images[] = $image;
 				foreach ( array_keys( $catalog['sizes'] ) as $index => $size ) {
 					$choice = array_combine( $taxonomies, array( $medium, $size, $frame ) );
+					foreach ( $choice as $taxonomy => $term_slug ) {
+						$used_terms[ $taxonomy ][ $term_slug ] = true;
+					}
 					$price = $format['prices'][ $index ];
 					$rows[ "$sku-" . strtoupper( "$medium-$size-$frame" ) ] = array( $choice, $price, $image );
 					if ( $price < $minimum ) {
@@ -343,7 +346,13 @@ function cf_seed_wall_art( $catalog ) {
 		$product->set_short_description( $design['short'] );
 		$product->set_description( $design['description'] );
 		$product->set_category_ids( array( $category_id ) );
-		$product->set_attributes( $attributes );
+		$product_attributes = array();
+		foreach ( $attributes as $key => $attribute ) {
+			$attribute = clone $attribute;
+			$attribute->set_options( array_values( array_intersect_key( $terms[ $key ], $used_terms[ $attribute->get_name() ] ?? array() ) ) );
+			$product_attributes[] = $attribute;
+		}
+		$product->set_attributes( $product_attributes );
 		$product->set_default_attributes( $defaults );
 		$product->set_image_id( $default_image );
 		$product->set_gallery_image_ids( array_values( array_diff( $images, array( $default_image ) ) ) );
@@ -365,7 +374,26 @@ function cf_seed_wall_art( $catalog ) {
 			$variation->set_image_id( $image );
 			$variation->set_stock_status( 'instock' );
 			$variation->set_menu_order( $position++ );
+			if ( $variation->get_meta( '_cf_retired' ) ) {
+				$variation->set_status( 'publish' );
+				$variation->delete_meta_data( '_cf_retired' );
+			}
+			$variation->update_meta_data( '_cf_seed', 1 );
 			$variation->save();
+		}
+		foreach ( $product->get_children() as $child_id ) {
+			$child = wc_get_product( $child_id );
+			if ( ! $child instanceof WC_Product_Variation || 'publish' !== $child->get_status() || isset( $rows[ $child->get_sku() ] ) ) {
+				continue;
+			}
+			// The initial Wall Art import identified its variations by generated SKU only.
+			$choice = array_replace( array_fill_keys( $taxonomies, '' ), array_intersect_key( $child->get_attributes(), array_flip( $taxonomies ) ) );
+			if ( ! $child->get_meta( '_cf_seed' ) && ( in_array( '', $choice, true ) || $child->get_sku() !== $sku . '-' . strtoupper( implode( '-', $choice ) ) ) ) {
+				continue;
+			}
+			$child->set_status( 'private' );
+			$child->update_meta_data( '_cf_retired', 1 );
+			$child->save();
 		}
 		WC_Product_Variable::sync( $id );
 		wc_delete_product_transients( $id );

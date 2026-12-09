@@ -48,10 +48,14 @@ foreach ( $cf_wall_art['designs'] as $cf_design ) {
 	$cf_expect( $cf_default instanceof WC_Product_Variation && $cf_default->get_attributes() === $cf_product->get_default_attributes() && (float) $cf_default->get_price() === (float) $cf_product->get_variation_price( 'min' ) && (int) $cf_default->get_image_id() === (int) $cf_product->get_image_id(), 'Wall Art default variation must match the lowest price and featured image: ' . $cf_sku );
 	$cf_expected_count = 0;
 	$cf_expected_images = array();
+	$cf_expected_terms = array();
 	foreach ( $cf_wall_art['formats'] as $cf_format_slug => $cf_format ) {
 		foreach ( $cf_format['frames'] as $cf_frame_slug ) {
 			foreach ( array_keys( $cf_wall_art['sizes'] ) as $cf_index => $cf_size ) {
 				++$cf_expected_count;
+				$cf_expected_terms['pa_art-format'][ $cf_format_slug ] = true;
+				$cf_expected_terms['pa_art-size'][ $cf_size ] = true;
+				$cf_expected_terms['pa_art-frame'][ $cf_frame_slug ] = true;
 				$cf_variation_sku = $cf_sku . '-' . strtoupper( "$cf_format_slug-$cf_size-$cf_frame_slug" );
 				$cf_variation = wc_get_product( wc_get_product_id_by_sku( $cf_variation_sku ) );
 				$cf_expect( $cf_variation instanceof WC_Product_Variation && $cf_product->get_id() === $cf_variation->get_parent_id() && 'publish' === $cf_variation->get_status(), 'Missing Wall Art variation: ' . $cf_variation_sku );
@@ -64,6 +68,13 @@ foreach ( $cf_wall_art['designs'] as $cf_design ) {
 				}
 			}
 		}
+	}
+	foreach ( $cf_expected_terms as $cf_taxonomy => $cf_terms ) {
+		$cf_actual = wc_get_product_terms( $cf_product->get_id(), $cf_taxonomy, array( 'fields' => 'slugs' ) );
+		$cf_slugs = array_keys( $cf_terms );
+		sort( $cf_actual );
+		sort( $cf_slugs );
+		$cf_expect( $cf_actual === $cf_slugs, 'Wall Art product terms do not match its offered combinations: ' . $cf_sku . ' / ' . $cf_taxonomy );
 	}
 	$cf_expect( count( $cf_product->get_visible_children() ) === $cf_expected_count && array() === array_diff( $cf_expected_images, array_merge( array( $cf_product->get_image_id() ), $cf_product->get_gallery_image_ids() ) ), 'Wall Art variation count or product gallery is incorrect: ' . $cf_sku );
 }
