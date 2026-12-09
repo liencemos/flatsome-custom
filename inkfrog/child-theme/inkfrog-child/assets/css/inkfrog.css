@@ -166,6 +166,54 @@ input[type=text], input[type=email], input[type=search], input[type=tel], input[
 .related .product-section-title, .product-section-title { font-family: var(--if-label); font-weight: 700; font-size: 23px; letter-spacing: .02em; text-transform: uppercase; }
 .product-footer .related { border-top: 1px solid var(--if-line); padding-top: 26px; }
 
+/* Compact PDP ("PDP: Compact" UX Block, modelled on the Walcial Sunrise Trail page) */
+.if-compact { padding-top: 0; }
+.if-compact .product-info { border-left: 0; padding: 6px 15px 30px 30px !important; }
+.if-compact .product-title { font-size: 30px; line-height: 1.15; margin-bottom: 6px; }
+.if-compact .if-byline { font-size: 14px; margin-bottom: 12px; }
+.if-compact .if-byline__rating { margin-top: 6px; }
+.if-compact .if-price__now { font-size: 22px; }
+.if-compact .if-was { font-size: 13px; margin: 2px 0 14px; }
+.if-compact .if-was__note { display: inline; margin-left: 4px; }
+.if-compact .variations_form .variations td.value { padding-bottom: 12px; }
+.if-compact .variations_form .variations th.label { padding: 0 0 6px; }
+.if-compact .variations_form .variations label { font-size: 12px; }
+.if-compact .ux-swatches { gap: 6px; }
+.if-compact .ux-swatches[data-attribute_name="attribute_pa_fit"] { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 420px; }
+.if-compact .ux-swatches[data-attribute_name="attribute_pa_fit"] .ux-swatch { min-width: 0; padding: 7px 10px; }
+.if-compact .ux-swatches[data-attribute_name="attribute_pa_size"] { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.if-compact .ux-swatches[data-attribute_name="attribute_pa_size"] .ux-swatch { min-width: 0; min-height: 36px; padding: 0 2px; align-items: center; justify-content: center; }
+.if-compact .ux-swatches[data-attribute_name="attribute_pa_size"] .ux-swatch__text { font-size: 13px; }
+.if-compact .ux-swatches-attribute-ux_color .ux-swatch { width: 28px; height: 28px; min-width: 28px; }
+.if-compact .variations_form .single_variation_wrap { flex: 1 1 100%; width: 100%; }
+.if-compact .quantity input, .if-compact .quantity .button { height: 46px; }
+.if-compact .single_add_to_cart_button { flex: 1 1 auto !important; height: 48px; }
+.if-compact .if-wish { flex-basis: 48px; width: 48px; height: 48px; }
+.if-promise { margin: 14px 0 12px; font-size: 13px; color: var(--if-muted); }
+.if-promise a, .if-trustline a { color: var(--if-ink); text-decoration: underline; text-underline-offset: 3px; }
+.if-made { padding: 14px 16px; background: var(--if-card); font-size: 13px; }
+.if-made h4 { margin: 0 0 6px; font-family: var(--if-label); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.if-made ul { margin: 0; list-style: none; }
+.if-made li { position: relative; margin: 0 0 2px; padding-left: 18px; }
+.if-made li::before { content: "✓"; position: absolute; left: 0; color: var(--if-orange); font-weight: 700; }
+.if-trustline { margin: 12px 0 0; font-size: 12px; color: var(--if-muted); text-align: center; }
+.if-compact .product-gallery .product-page-accordian { margin-top: 16px; }
+.if-compact .product-page-accordian .accordion-title { padding: 14px 40px 14px 0; font-size: 14px; }
+.if-compact .product-page-accordian .accordion-title .toggle { right: 4px; }
+.if-compact .product-page-accordian .accordion-inner { padding: 0 0 16px; font-size: 14px; }
+.if-pdp-reviews { padding: 30px 0 10px; border-top: 1px solid var(--if-line); }
+.if-pdp-reviews .woocommerce-Reviews-title { font-family: var(--if-label); font-weight: 700; font-size: 23px; text-transform: uppercase; }
+.if-compact-below .related { border-top: 1px solid var(--if-line); padding-top: 26px; }
+@media (max-width: 549px) {
+	/* Gallery, summary, then the detail accordion. */
+	.if-compact > .if-compact__gallery, .if-compact > .if-compact__gallery > .col-inner { display: contents; }
+	.if-compact > .if-compact__gallery > .col-inner > * { flex: 0 0 100%; max-width: 100%; padding-inline: 15px; }
+	.if-compact > .if-compact__summary { order: 1; }
+	.if-compact .product-info { padding: 14px 15px 8px !important; }
+	.if-compact > .if-compact__gallery > .col-inner > .product-page-accordian { order: 2; margin-top: 4px; }
+	.if-compact .product-title { font-size: 24px; }
+}
+
 /* Category tiles */
 .if-tiles { display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; }
 .if-tile { display: block; color: var(--if-ink); }

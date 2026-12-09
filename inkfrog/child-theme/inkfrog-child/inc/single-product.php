@@ -21,71 +21,62 @@ add_action(
 	}
 );
 
-add_action(
-	'woocommerce_single_product_summary',
-	function () {
-		global $product;
-		$artist = if_product_artist( $product->get_id() );
-		if ( $artist ) {
-			printf( '<a class="if-eyebrow" href="%s">%s</a>', esc_url( get_term_link( $artist ) ), esc_html( $artist->name ) );
-		}
-	},
-	4
-);
+function if_pdp_eyebrow() {
+	global $product;
+	$artist = if_product_artist( $product->get_id() );
+	if ( $artist ) {
+		printf( '<a class="if-eyebrow" href="%s">%s</a>', esc_url( get_term_link( $artist ) ), esc_html( $artist->name ) );
+	}
+}
+add_action( 'woocommerce_single_product_summary', 'if_pdp_eyebrow', 4 );
 
-add_action(
-	'woocommerce_single_product_summary',
-	function () {
-		global $product;
-		$artist = if_product_artist( $product->get_id() );
-		$cats   = wc_get_product_terms( $product->get_id(), 'product_cat' );
-		echo '<div class="if-byline">';
-		$label  = if_product_type_label( $product->get_id() );
-		if ( $cats ) {
-			printf( '<a href="%s">%s</a>', esc_url( get_term_link( $cats[0] ) ), esc_html( $label ) );
-		} else {
-			echo esc_html( $label );
-		}
-		if ( $artist ) {
-			printf( ' by <a class="if-byline__artist" href="%1$s">%2$s</a> <span class="if-dot">·</span> <a class="if-follow" href="%1$s">Follow</a>', esc_url( get_term_link( $artist ) ), esc_html( $artist->name ) );
-		}
-		if ( $product->get_review_count() ) {
-			printf(
-				'<a class="if-byline__rating woocommerce-review-link" href="#reviews">%s <span>%s (%s Reviews)</span></a>',
-				wc_get_rating_html( $product->get_average_rating(), $product->get_review_count() ), // phpcs:ignore WordPress.Security.EscapeOutput
-				esc_html( number_format( (float) $product->get_average_rating(), 1 ) ),
-				esc_html( number_format_i18n( $product->get_review_count() ) )
-			);
-		}
-		echo '</div>';
-	},
-	6
-);
+function if_pdp_byline() {
+	global $product;
+	$artist = if_product_artist( $product->get_id() );
+	$cats   = wc_get_product_terms( $product->get_id(), 'product_cat' );
+	echo '<div class="if-byline">';
+	$label  = if_product_type_label( $product->get_id() );
+	if ( $cats ) {
+		printf( '<a href="%s">%s</a>', esc_url( get_term_link( $cats[0] ) ), esc_html( $label ) );
+	} else {
+		echo esc_html( $label );
+	}
+	if ( $artist ) {
+		printf( ' by <a class="if-byline__artist" href="%1$s">%2$s</a> <span class="if-dot">·</span> <a class="if-follow" href="%1$s">Follow</a>', esc_url( get_term_link( $artist ) ), esc_html( $artist->name ) );
+	}
+	if ( $product->get_review_count() ) {
+		printf(
+			'<a class="if-byline__rating woocommerce-review-link" href="#reviews">%s <span>%s (%s Reviews)</span></a>',
+			wc_get_rating_html( $product->get_average_rating(), $product->get_review_count() ), // phpcs:ignore WordPress.Security.EscapeOutput
+			esc_html( number_format( (float) $product->get_average_rating(), 1 ) ),
+			esc_html( number_format_i18n( $product->get_review_count() ) )
+		);
+	}
+	echo '</div>';
+}
+add_action( 'woocommerce_single_product_summary', 'if_pdp_byline', 6 );
 
-add_action(
-	'woocommerce_single_product_summary',
-	function () {
-		global $product;
-		$fits = if_product_fits( $product );
-		if ( ! $fits ) {
-			woocommerce_template_single_price();
-			return;
-		}
-		$fit = reset( $fits );
-		$off = $fit['regular'] > $fit['price'] ? round( ( $fit['regular'] - $fit['price'] ) / $fit['regular'] * 100 ) : 0;
-		?>
-		<div class="if-price" data-if-price>
-			<span class="if-price__now"><?php echo wp_kses_post( wc_price( $fit['price'] ) ); ?></span>
-			<span class="if-badge"<?php echo $off ? '' : ' hidden'; ?>><span data-if-off><?php echo esc_html( $off ); ?></span>% OFF</span>
-		</div>
-		<p class="if-was"<?php echo $off ? '' : ' hidden'; ?>>
-			Was <del><?php echo wp_kses_post( wc_price( $fit['regular'] ) ); ?></del> <span class="if-save">You save <span data-if-save><?php echo wp_kses_post( wc_price( $fit['regular'] - $fit['price'] ) ); ?></span></span>
-			<span class="if-was__note">* Comparison pricing</span>
-		</p>
-		<?php
-	},
-	11
-);
+function if_pdp_price() {
+	global $product;
+	$fits = if_product_fits( $product );
+	if ( ! $fits ) {
+		woocommerce_template_single_price();
+		return;
+	}
+	$fit = reset( $fits );
+	$off = $fit['regular'] > $fit['price'] ? round( ( $fit['regular'] - $fit['price'] ) / $fit['regular'] * 100 ) : 0;
+	?>
+	<div class="if-price" data-if-price>
+		<span class="if-price__now"><?php echo wp_kses_post( wc_price( $fit['price'] ) ); ?></span>
+		<span class="if-badge"<?php echo $off ? '' : ' hidden'; ?>><span data-if-off><?php echo esc_html( $off ); ?></span>% OFF</span>
+	</div>
+	<p class="if-was"<?php echo $off ? '' : ' hidden'; ?>>
+		Was <del><?php echo wp_kses_post( wc_price( $fit['regular'] ) ); ?></del> <span class="if-save">You save <span data-if-save><?php echo wp_kses_post( wc_price( $fit['regular'] - $fit['price'] ) ); ?></span></span>
+		<span class="if-was__note">* Comparison pricing</span>
+	</p>
+	<?php
+}
+add_action( 'woocommerce_single_product_summary', 'if_pdp_price', 11 );
 
 /** Show each fit's price inside its swatch. */
 add_filter(
@@ -177,6 +168,9 @@ add_filter(
 			$tabs['description']['title'] = __( 'Design Details', 'inkfrog' );
 		}
 		unset( $tabs['additional_information'] );
+		if ( if_pdp_compact_active( $product->get_id() ) ) {
+			unset( $tabs['reviews'] ); // The compact layout shows reviews full width via [if_pdp_reviews].
+		}
 		$tabs['if_fabric'] = array(
 			'title'    => __( 'Fit & Fabric', 'inkfrog' ),
 			'priority' => 20,

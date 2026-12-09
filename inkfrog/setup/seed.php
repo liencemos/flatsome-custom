@@ -565,6 +565,9 @@ if_seed_menu(
 	)
 );
 
+// Compact product layout, ready to assign per product or shop-wide (not assigned by default).
+if_seed_block( 'pdp-compact', 'PDP: Compact', file_get_contents( dirname( __FILE__ ) . '/../ux-builder/blocks/pdp-compact.txt' ) );
+
 $footer_id = if_seed_block( 'footer', 'Store Footer', file_get_contents( dirname( __FILE__ ) . '/../ux-builder/blocks/footer.txt' ) );
 if_seed_settings();
 if_seed_theme_mods( $attr_ids['color'], $footer_id );
