@@ -73,7 +73,13 @@ foreach ( $cf_wall_art['designs'] as $cf_design ) {
 	$cf_expect( $cf_default instanceof WC_Product_Variation && $cf_default->get_attributes() === $cf_product->get_default_attributes() && (float) $cf_default->get_price() === (float) $cf_minimum && (int) $cf_default->get_image_id() === (int) $cf_product->get_image_id(), 'Wall Art default variation must match the lowest seeded price and featured image: ' . $cf_sku );
 	foreach ( $cf_product->get_children() as $cf_child_id ) {
 		$cf_child = wc_get_product( $cf_child_id );
-		if ( ! $cf_child instanceof WC_Product_Variation || 'publish' !== $cf_child->get_status() ) {
+		if ( ! $cf_child instanceof WC_Product_Variation ) {
+			continue;
+		}
+		if ( $cf_child->get_meta( '_cf_retired' ) ) {
+			$cf_expect( 'private' === $cf_child->get_status() && 'outofstock' === $cf_child->get_stock_status(), 'Retired Wall Art variation must be private and out of stock: ' . $cf_child->get_sku() );
+		}
+		if ( 'publish' !== $cf_child->get_status() ) {
 			continue;
 		}
 		foreach ( array_intersect_key( $cf_child->get_attributes(), $cf_expected_terms ) as $cf_taxonomy => $cf_slug ) {

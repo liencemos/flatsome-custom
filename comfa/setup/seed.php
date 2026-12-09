@@ -257,6 +257,19 @@ function cf_seed_studio_size_guide( $ux_dir ) {
 	return cf_seed_post( 'blocks', $slug, 'Studio Size Guide', (string) file_get_contents( $file ) );
 }
 
+function cf_seed_retire_variation( $variation ) {
+	if ( ! $variation instanceof WC_Product_Variation ) {
+		return;
+	}
+	if ( 'private' === $variation->get_status() && ( ! $variation->get_meta( '_cf_retired' ) || 'outofstock' === $variation->get_stock_status() ) ) {
+		return;
+	}
+	$variation->set_status( 'private' );
+	$variation->set_stock_status( 'outofstock' );
+	$variation->update_meta_data( '_cf_retired', 1 );
+	$variation->save();
+}
+
 function cf_seed_wall_art( $catalog ) {
 	add_filter( 'product_attributes_type_selector', function ( $types ) {
 		return array_merge( array( 'ux_label' => 'Label', 'ux_color' => 'Color' ), $types );
@@ -341,15 +354,19 @@ function cf_seed_wall_art( $catalog ) {
 		if ( $id ) {
 			foreach ( $product->get_children() as $child_id ) {
 				$child = wc_get_product( $child_id );
-				if ( ! $child instanceof WC_Product_Variation || 'publish' !== $child->get_status() || isset( $rows[ $child->get_sku() ] ) ) {
+				if ( ! $child instanceof WC_Product_Variation || isset( $rows[ $child->get_sku() ] ) ) {
+					continue;
+				}
+				if ( 'publish' !== $child->get_status() ) {
+					if ( 'private' === $child->get_status() && $child->get_meta( '_cf_retired' ) ) {
+						cf_seed_retire_variation( $child );
+					}
 					continue;
 				}
 				// The initial Wall Art import identified its variations by generated SKU only.
 				$choice = array_replace( array_fill_keys( $taxonomies, '' ), array_intersect_key( $child->get_attributes(), array_flip( $taxonomies ) ) );
 				if ( $child->get_meta( '_cf_seed' ) || ( ! in_array( '', $choice, true ) && $child->get_sku() === $sku . '-' . strtoupper( implode( '-', $choice ) ) ) ) {
-					$child->set_status( 'private' );
-					$child->update_meta_data( '_cf_retired', 1 );
-					$child->save();
+					cf_seed_retire_variation( $child );
 					continue;
 				}
 				foreach ( $taxonomies as $key => $taxonomy ) {
@@ -780,9 +797,8 @@ foreach ( $cf_catalog['designs'] as $cf_index => $cf_item ) {
 	// Combinations dropped from the catalog stop being sold: the variations this script created are disabled, not deleted,
 	// so past orders keep their SKU and photo. Variations added by hand are left alone.
 	foreach ( array_diff_key( $cf_existing, $cf_wanted ) as $cf_stale ) {
-		if ( get_post_meta( $cf_stale, '_cf_seed', true ) && 'private' !== get_post_status( $cf_stale ) ) {
-			wp_update_post( array( 'ID' => $cf_stale, 'post_status' => 'private' ) );
-			update_post_meta( $cf_stale, '_cf_retired', 1 );
+		if ( get_post_meta( $cf_stale, '_cf_seed', true ) ) {
+			cf_seed_retire_variation( wc_get_product( $cf_stale ) );
 		}
 	}
 	WC_Product_Variable::sync( $cf_id );
