@@ -1,0 +1,54 @@
+[section class="cf-demo-footer cf-demo-footer__signup" bg_color="#ecebdc" padding="40px" padding__sm="26px"]
+[row v_align="middle"]
+[col span="6" span__sm="12"]
+<p class="cf-demo-kicker">The Comfa List</p>
+<h2 class="cf-display">Good mail.<br>Good tees.</h2>
+<p>Get 10% off your first order, plus news about new prints.</p>
+[/col]
+[col span="6" span__sm="12"]
+[cf_newsletter]
+<p class="cf-demo-footer__note">By signing up, you agree to receive Comfa emails. Unsubscribe any time.</p>
+[/col]
+[/row]
+[/section]
+[section class="cf-demo-footer cf-demo-footer__links" bg_color="#fdfcf8" padding="36px" padding__sm="24px"]
+[row]
+[col span="3" span__sm="12"]
+<p class="cf-demo-footer__brand cf-display">Comfa</p>
+<p>Original prints.<br>Everyday favorites.</p>
+[/col]
+[col span="3" span__sm="6"]
+<h3>Shop</h3>
+<ul>
+<li><a href="{{url:/product-category/t-shirts/}}">T-Shirts</a></li>
+<li><a href="{{url:/product-category/caps/}}">Caps &amp; Hats</a></li>
+<li><a href="{{url:/product-category/hoodies/}}">Hoodies</a></li>
+<li><a href="{{url:/shop/}}">Shop All</a></li>
+</ul>
+[/col]
+[col span="3" span__sm="6"]
+<h3>Help</h3>
+<ul>
+<li><a href="{{url:/size-guide/}}">Size Guide</a></li>
+<li><a href="{{url:/shipping-returns/}}">Shipping</a></li>
+<li><a href="{{url:/return-refund-policy/}}">Returns &amp; Refunds</a></li>
+<li><a href="{{url:/help/}}">Help &amp; FAQ</a></li>
+</ul>
+[/col]
+[col span="3" span__sm="12"]
+<h3>About Comfa</h3>
+<ul>
+<li><a href="{{url:/mission/}}">Our Mission</a></li>
+<li><a href="{{url:/contact/}}">Contact</a></li>
+</ul>
+[/col]
+[/row]
+[row class="cf-demo-footer__legal" v_align="middle"]
+[col span="8" span__sm="12"]
+<p>© [cf_year] Comfa.[cf_privacy_link] <a href="{{url:/terms-of-service/}}">Terms</a> <a href="{{url:/dmca/}}">DMCA</a></p>
+[/col]
+[col span="4" span__sm="12" align="right"]
+[ux_payment_icons icons="visa,mastercard"]
+[/col]
+[/row]
+[/section]

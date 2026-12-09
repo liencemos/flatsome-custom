@@ -1,0 +1,30 @@
+[section class="cf-demo-hero" bg_color="#ecebdc" padding="44px" padding__sm="24px"]
+[row v_align="middle"]
+[col span="6" span__sm="12" class="cf-demo-hero__copy"]
+<p class="cf-demo-kicker">The Comfa Print Shop</p>
+<h1 class="cf-display">Good days.<br>Better tees.</h1>
+<p class="cf-demo-hero__description">Find your new favorite tee. Soft cotton, original prints and colors made for everyday wear.</p>
+[button text="Shop T-Shirts" radius="12" link="{{url:/product-category/t-shirts/}}" class="cf-btn-cta"]
+[/col]
+[col span="6" span__sm="12" class="cf-demo-hero__media"]
+[ux_image id="{{img:sunrise-trail-unisex-t-shirt-navy.webp}}" image_size="large" class="cf-demo-hero__image"]
+<p class="cf-demo-hero__caption">Shown: Sunrise Trail &middot; Navy</p>
+[/col]
+[/row]
+[/section]
+[section class="cf-demo-benefits" bg_color="#fdfcf8" padding="0px"]
+[row style="collapse"]
+[col span="4" span__sm="12"]
+<h2>Original prints</h2>
+<p>Comfa designs made to stand out.</p>
+[/col]
+[col span="4" span__sm="12"]
+<h2>Find your fit</h2>
+<p>Check measurements in our <a href="{{url:/size-guide/}}">Size Guide</a>.</p>
+[/col]
+[col span="4" span__sm="12"]
+<h2>Easy returns</h2>
+<p>See our <a href="{{url:/return-refund-policy/}}">return and refund policy</a>.</p>
+[/col]
+[/row]
+[/section]

@@ -1,0 +1,19 @@
+[section class="cf-demo-closing" padding="40px" padding__sm="24px"]
+[row]
+[col span="12"]
+<h2>Customer reviews</h2>
+[cf_home_demo_reviews]
+[/col]
+[/row]
+[/section]
+[section class="cf-demo-fit" bg_color="#ecebdc" padding="32px" padding__sm="20px"]
+[row v_align="middle"]
+[col span="8" span__sm="12" padding="0px"]
+<h2>Find your fit</h2>
+<p>Compare our measurements with a tee you already love.</p>
+[/col]
+[col span="4" span__sm="12" padding="0px"]
+[button text="Open Size Guide" link="{{url:/size-guide/}}" radius="12" class="cf-btn-cta"]
+[/col]
+[/row]
+[/section]

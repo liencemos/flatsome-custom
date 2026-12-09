@@ -1,0 +1,51 @@
+[section class="cf-demo-collections" padding="40px" padding__sm="24px"]
+[row]
+[col span="12" padding="0px"]
+<p class="cf-demo-kicker">Start with a staple</p>
+<h2>Shop by style</h2>
+[/col]
+[/row]
+[row]
+[col span="3" span__sm="6"]
+[ux_image id="{{img:everyday-crew-tee-navy.webp}}" image_size="medium_large" link="{{cat:t-shirts}}"]
+<h3><a href="{{cat:t-shirts}}">T-Shirts <span aria-hidden="true">→</span></a></h3>
+[/col]
+[col span="3" span__sm="6"]
+[ux_image id="{{img:heavyweight-hoodie-heather.webp}}" image_size="medium_large" link="{{cat:hoodies}}"]
+<h3><a href="{{cat:hoodies}}">Hoodies <span aria-hidden="true">→</span></a></h3>
+[/col]
+[col span="3" span__sm="6"]
+[ux_image id="{{img:classic-dad-cap-cream.webp}}" image_size="medium_large" link="{{cat:caps}}"]
+<h3><a href="{{cat:caps}}">Caps <span aria-hidden="true">→</span></a></h3>
+[/col]
+[col span="3" span__sm="6"]
+[ux_image id="{{img:long-sleeve-tee-navy.webp}}" image_size="medium_large" link="{{cat:long-sleeve}}"]
+<h3><a href="{{cat:long-sleeve}}">Long Sleeves <span aria-hidden="true">→</span></a></h3>
+[/col]
+[/row]
+[/section]
+[section class="cf-demo-themes" bg_color="#ecebdc" padding="40px" padding__sm="24px"]
+[row]
+[col span="12" padding="0px"]
+<p class="cf-demo-kicker">Prints with personality</p>
+<h2>Shop by theme</h2>
+[/col]
+[/row]
+[row]
+[col span="4" span__sm="12"]
+[ux_image id="{{img:sunrise-trail-unisex-t-shirt-navy.webp}}" image_size="medium_large"]
+<h3>Outdoor</h3>
+[button text="Shop Outdoor" radius="12" class="cf-btn-cta" link="{{product:CF-SUNRISE-TRAIL}}"]
+[/col]
+[col span="4" span__sm="12"]
+[ux_image id="{{img:good-dog-walking-club-unisex-t-shirt-charcoal.webp}}" image_size="medium_large"]
+<h3>Pets</h3>
+[button text="Shop Pets" radius="12" class="cf-btn-cta" link="{{product:CF-GOOD-DOG-WALKING-CLUB}}"]
+[/col]
+[col span="4" span__sm="12"]
+[ux_image id="{{img:snow-day-club-hoodie-navy.webp}}" image_size="medium_large"]
+<h3>Winter</h3>
+[button text="Shop Winter" radius="12" class="cf-btn-cta" link="{{product:CF-SNOW-DAY-CLUB}}"]
+[/col]
+[/row]
+[/section]
