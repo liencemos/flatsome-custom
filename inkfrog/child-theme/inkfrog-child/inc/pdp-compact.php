@@ -8,13 +8,13 @@
 
 defined( 'ABSPATH' ) || exit;
 
-/** True when the product's Flatsome custom layout is the compact PDP block. */
+/** True when the product's Flatsome custom layout renders reviews itself via [if_pdp_reviews]. */
 function if_pdp_compact_active( $product_id ) {
 	if ( ! function_exists( 'flatsome_product_block' ) ) {
 		return false;
 	}
 	$layout = flatsome_product_block( $product_id );
-	return ! empty( $layout['id'] ) && has_shortcode( (string) get_post_field( 'post_content', $layout['id'] ), 'if_pdp_promise' );
+	return ! empty( $layout['id'] ) && has_shortcode( (string) get_post_field( 'post_content', $layout['id'] ), 'if_pdp_reviews' );
 }
 
 add_filter(
