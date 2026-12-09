@@ -257,6 +257,144 @@ function cf_seed_studio_size_guide( $ux_dir ) {
 	return cf_seed_post( 'blocks', $slug, 'Studio Size Guide', (string) file_get_contents( $file ) );
 }
 
+function cf_seed_wall_art( $catalog ) {
+	add_filter( 'product_attributes_type_selector', function ( $types ) {
+		return array_merge( array( 'ux_label' => 'Label', 'ux_color' => 'Color' ), $types );
+	} );
+	$taxonomies = array(
+		'format' => cf_seed_attribute( 'Format', 'art-format', 'ux_label' ),
+		'size'   => cf_seed_attribute( 'Size', 'art-size', 'ux_label' ),
+		'frame'  => cf_seed_attribute( 'Frame', 'art-frame', 'ux_color' ),
+	);
+	$terms = array();
+	foreach ( $catalog['formats'] as $slug => $format ) {
+		$terms['format'][ $slug ] = cf_seed_term( $taxonomies['format'], $format['name'], $slug );
+	}
+	foreach ( $catalog['sizes'] as $slug => $label ) {
+		$terms['size'][ $slug ] = cf_seed_term( $taxonomies['size'], $label, $slug );
+	}
+	foreach ( $catalog['frames'] as $slug => $frame ) {
+		$terms['frame'][ $slug ] = cf_seed_term( $taxonomies['frame'], $frame[0], $slug );
+		update_term_meta( $terms['frame'][ $slug ], 'ux_color', $frame[1] );
+	}
+	$position = 0;
+	$attributes = array();
+	foreach ( $taxonomies as $key => $taxonomy ) {
+		foreach ( array_values( $terms[ $key ] ) as $order => $term_id ) {
+			update_term_meta( $term_id, 'order', $order );
+		}
+		$attribute_id = wc_attribute_taxonomy_id_by_name( $taxonomy );
+		update_option( 'flatsome_product_attribute-' . $attribute_id, array(
+			'swatch_size' => 'large',
+			'swatch_shape' => 'frame' === $key ? 'circle' : 'rounded',
+			'swatch_variation_images' => '',
+		) );
+		$attribute = new WC_Product_Attribute();
+		$attribute->set_id( $attribute_id );
+		$attribute->set_name( $taxonomy );
+		$attribute->set_options( array_values( $terms[ $key ] ) );
+		$attribute->set_position( $position++ );
+		$attribute->set_visible( true );
+		$attribute->set_variation( true );
+		$attributes[] = $attribute;
+	}
+
+	$category_id = cf_seed_term( 'product_cat', 'Wall Art', 'wall-art', array(
+		'description' => 'Original Comfa graphics for your walls. Find your design as an art print, wrapped canvas or framed print.',
+	) );
+	$category_image = cf_seed_asset( $catalog['designs'][0]['slug'] . '-framed-print-natural.webp' );
+	if ( $category_image ) {
+		update_term_meta( $category_id, 'thumbnail_id', $category_image );
+	}
+	foreach ( $catalog['designs'] as $design ) {
+		$sku = 'CF-' . strtoupper( $design['slug'] );
+		$id = wc_get_product_id_by_sku( $sku );
+		$product = $id ? wc_get_product( $id ) : new WC_Product_Variable();
+		if ( ! $product instanceof WC_Product_Variable || ( $id && ! $product->get_meta( '_cf_seed' ) ) ) {
+			WP_CLI::error( "Wall Art SKU $sku is already in use." );
+		}
+		$images = array();
+		$rows = array();
+		$minimum = INF;
+		foreach ( $catalog['formats'] as $medium => $format ) {
+			foreach ( $format['frames'] as $frame ) {
+				$image = cf_seed_asset( $design['slug'] . "-$medium-$frame.webp" );
+				if ( ! $image ) {
+					WP_CLI::error( "Missing Wall Art image for $sku ($medium / $frame)." );
+				}
+				$images[] = $image;
+				foreach ( array_keys( $catalog['sizes'] ) as $index => $size ) {
+					$choice = array_combine( $taxonomies, array( $medium, $size, $frame ) );
+					$price = $format['prices'][ $index ];
+					$rows[ "$sku-" . strtoupper( "$medium-$size-$frame" ) ] = array( $choice, $price, $image );
+					if ( $price < $minimum ) {
+						$minimum = $price;
+						$defaults = $choice;
+						$default_image = $image;
+					}
+				}
+			}
+		}
+		$product->set_name( $design['name'] );
+		$product->set_slug( $design['slug'] );
+		$product->set_sku( $sku );
+		$product->set_status( 'publish' );
+		$product->set_catalog_visibility( 'visible' );
+		$product->set_short_description( $design['short'] );
+		$product->set_description( $design['description'] );
+		$product->set_category_ids( array( $category_id ) );
+		$product->set_attributes( $attributes );
+		$product->set_default_attributes( $defaults );
+		$product->set_image_id( $default_image );
+		$product->set_gallery_image_ids( array_values( array_diff( $images, array( $default_image ) ) ) );
+		$product->update_meta_data( '_cf_seed', 1 );
+		$product->update_meta_data( '_cf_wall_art_specifications', $catalog['specifications'] );
+		$id = $product->save();
+
+		$position = 0;
+		foreach ( $rows as $variation_sku => list( $choice, $price, $image ) ) {
+			$variation_id = wc_get_product_id_by_sku( $variation_sku );
+			$variation = $variation_id ? wc_get_product( $variation_id ) : new WC_Product_Variation();
+			if ( ! $variation instanceof WC_Product_Variation || ( $variation_id && $id !== $variation->get_parent_id() ) ) {
+				WP_CLI::error( "Wall Art variation SKU $variation_sku is already in use." );
+			}
+			$variation->set_parent_id( $id );
+			$variation->set_sku( $variation_sku );
+			$variation->set_attributes( $choice );
+			$variation->set_regular_price( wc_format_decimal( $price, 2 ) );
+			$variation->set_image_id( $image );
+			$variation->set_stock_status( 'instock' );
+			$variation->set_menu_order( $position++ );
+			$variation->save();
+		}
+		WC_Product_Variable::sync( $id );
+		wc_delete_product_transients( $id );
+		WP_CLI::log( sprintf( '%s: %d variations', $design['name'], count( $rows ) ) );
+	}
+
+	$widgets = get_option( 'widget_woocommerce_layered_nav', array() );
+	$sidebars = get_option( 'sidebars_widgets', array() );
+	$sidebar = $sidebars['shop-sidebar'] ?? array();
+	$next = max( array_merge( array( 1 ), array_filter( array_keys( $widgets ), 'is_int' ) ) ) + 1;
+	foreach ( array( 'art-format' => 'Format', 'art-size' => 'Size', 'art-frame' => 'Frame' ) as $slug => $label ) {
+		$found = false;
+		foreach ( $sidebar as $widget_id ) {
+			if ( preg_match( '/^woocommerce_layered_nav-(\d+)$/', $widget_id, $matches ) && $slug === ( $widgets[ $matches[1] ]['attribute'] ?? '' ) ) {
+				$found = true;
+				break;
+			}
+		}
+		if ( ! $found ) {
+			$widgets[ $next ] = array( 'title' => $label, 'attribute' => $slug, 'display_type' => 'list', 'query_type' => 'or' );
+			$sidebar[] = 'woocommerce_layered_nav-' . $next++;
+		}
+	}
+	$widgets['_multiwidget'] = 1;
+	update_option( 'widget_woocommerce_layered_nav', $widgets );
+	$sidebars['shop-sidebar'] = array_values( array_unique( $sidebar ) );
+	wp_set_sidebars_widgets( $sidebars );
+}
+
 if ( 'home-demo' === ( $args[0] ?? '' ) ) {
 	$cf_demo_id = cf_seed_home_demo( (int) get_option( 'page_on_front' ), trailingslashit( $args[1] ?? CF_SEED_DIR . 'ux-builder' ) );
 	WP_CLI::success( 'Home Demo ready: ' . get_permalink( $cf_demo_id ) );
@@ -271,6 +409,11 @@ if ( 'studio-size-guide' === ( $args[0] ?? '' ) ) {
 $cf_catalog = json_decode( (string) file_get_contents( __DIR__ . '/catalog.json' ), true );
 if ( ! $cf_catalog ) {
 	WP_CLI::error( 'catalog.json is missing or invalid.' );
+}
+if ( 'wall-art' === ( $args[0] ?? '' ) ) {
+	cf_seed_wall_art( $cf_catalog['wall_art'] );
+	WP_CLI::success( 'Comfa Wall Art catalog seeded.' );
+	return;
 }
 
 // ---------------------------------------------------------------- Store basics.
@@ -864,6 +1007,7 @@ update_option( 'widget_woocommerce_price_filter', array( 2 => array( 'title' => 
 $cf_sidebars = get_option( 'sidebars_widgets', array() );
 $cf_sidebars['shop-sidebar'] = array( 'woocommerce_layered_nav-2', 'woocommerce_layered_nav-3', 'woocommerce_layered_nav-4', 'woocommerce_layered_nav-5', 'woocommerce_layered_nav-6', 'woocommerce_price_filter-2' );
 update_option( 'sidebars_widgets', $cf_sidebars );
+cf_seed_wall_art( $cf_catalog['wall_art'] );
 
 // ---------------------------------------------------------------- Shipping, coupon, demo payment.
 $cf_zone = null;
@@ -899,4 +1043,4 @@ $cf_cod = get_option( 'woocommerce_cod_settings', array() );
 update_option( 'woocommerce_cod_settings', array_merge( is_array( $cf_cod ) ? $cf_cod : array(), array( 'enabled' => 'yes', 'title' => 'Cash on delivery (demo)' ) ) );
 
 flush_rewrite_rules();
-WP_CLI::success( sprintf( 'Comfa demo seeded: %d products, %d UX Blocks, %d pages.', count( $cf_ids['all'] ), count( $cf_context['blocks'] ) + 5, count( $cf_page_ids ) + 1 ) );
+WP_CLI::success( sprintf( 'Comfa demo seeded: %d products, %d UX Blocks, %d pages.', count( $cf_ids['all'] ) + count( $cf_catalog['wall_art']['designs'] ), count( $cf_context['blocks'] ) + 5, count( $cf_page_ids ) + 1 ) );

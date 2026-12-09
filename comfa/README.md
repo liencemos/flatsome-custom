@@ -40,6 +40,7 @@ Script chép child theme, ảnh và nội dung UX Builder vào site, kích hoạ
 - **Ngưỡng freeship, mã chào mừng, dòng chữ trên thanh khuyến mãi:** filter `cf_settings` (xem `inc/setup.php`).
 - **Thêm thiết kế in mẫu:** thêm ảnh thiết kế một màu (nền đen, nét trắng) vào `setup/art-src/print/`, khai báo trong `designs` của `setup/catalog.json`, rồi chạy `make-art.py` và `setup.sh`.
 - **Thêm màu sản phẩm mẫu:** sửa `setup/catalog.json`, chạy `python3 comfa/setup/make-art.py` (cần Pillow và numpy) rồi chạy lại `setup.sh`.
+- **Wall Art:** danh mục WooCommerce riêng với ba thiết kế Comfa, mỗi thiết kế có 15 biến thể. Format (`pa_art-format`) và Size (`pa_art-size`) dùng nhãn Flatsome; Frame (`pa_art-frame`) dùng chấm màu. Các thuộc tính này cũng lọc được trong sidebar Shop. Kích thước 12 × 16, 18 × 24, 24 × 32 in; giá USD theo thứ tự đó: Art Print $24/$34/$46, Wrapped Canvas $39/$54/$72, Framed Print (đen, trắng hoặc gỗ tự nhiên) $49/$66/$89. Các trang Wall Art giữ bố cục sản phẩm mặc định và dùng hai mục mở rộng **Description** và **Specifications**. Sửa dữ liệu mẫu trong `wall_art` của `setup/catalog.json`; dựng lại mockup từ nét in Comfa bằng `python3 comfa/setup/make-wall-art.py` (Pillow). Để chỉ nhập Wall Art vào site Comfa đã cài, chép các ảnh mockup vào thư mục uploads `comfa-demo/`, đặt `catalog.json` cùng thư mục với `seed.php`, rồi chạy `wp eval-file seed.php wall-art`. Lệnh này không cài lại nội dung, menu hay tùy chọn toàn site.
 
 ## Trước khi mở bán
 

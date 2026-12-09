@@ -41,6 +41,12 @@ function cf_collection_banner() {
 			$children = array();
 		}
 	}
+	if ( is_shop() && ! in_array( 'wall-art', wp_list_pluck( $children, 'slug' ), true ) ) {
+		$wall_art = get_term_by( 'slug', 'wall-art', 'product_cat' );
+		if ( $wall_art && $wall_art->count ) {
+			$children[] = $wall_art;
+		}
+	}
 	echo '<div class="cf-collection-banner"><div class="container">';
 	echo '<nav class="cf-crumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'comfa' ) . '">';
 	echo '<a href="' . esc_url( wc_get_page_permalink( 'shop' ) ) . '">' . esc_html__( 'Shop', 'comfa' ) . '</a>';
@@ -58,7 +64,7 @@ function cf_collection_banner() {
 		echo '<div class="cf-collection-intro">' . wp_kses_post( wpautop( $term->description ) ) . '</div>';
 	}
 	if ( $children ) {
-		echo '<ul class="cf-subcollections">';
+		echo '<ul class="cf-subcollections' . ( count( $children ) > 4 ? ' cf-subcollections--five' : '' ) . '">';
 		foreach ( $children as $child ) {
 			$image_id = (int) get_term_meta( $child->term_id, 'thumbnail_id', true );
 			echo '<li><a href="' . esc_url( get_term_link( $child ) ) . '">';

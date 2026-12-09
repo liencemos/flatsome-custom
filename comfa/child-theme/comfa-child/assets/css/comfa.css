@@ -156,11 +156,23 @@
 .cf-collection-intro { max-width: 560px; font-size: 15px; }
 .cf-collection-intro p { margin: 0; }
 .cf-subcollections { list-style: none; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 200px)); gap: 22px; }
+.cf-subcollections--five { grid-template-columns: repeat(5, minmax(0, 200px)); }
 .cf-subcollections li { margin: 0; }
 .cf-subcollections a { display: block; color: var(--cf-ink); }
 .cf-subcollections img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 12px; }
 .cf-subcollections strong { display: block; font-family: var(--cf-serif); font-weight: 300; font-size: 17px; }
 .cf-subcollections span { display: block; font-size: 13px; line-height: 1.35; margin-top: 4px; }
+
+.single-product .product_cat-wall-art .product-page-accordian .accordion-title {
+	padding-inline: 0 2rem;
+	font-weight: 700;
+}
+.single-product .product_cat-wall-art .product-page-accordian .accordion-title .toggle {
+	right: 0;
+	left: auto;
+}
+.single-product .product_cat-wall-art .product-page-accordian .accordion-inner { padding-inline: 0; }
+.single-product .product_cat-wall-art .woocommerce-product-attributes th { width: 36%; }
 .cf-toolbar { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
 .cf-toolbar__count { margin: 0; font-size: 13px; flex: 1; }
 .cf-toolbar .category-filtering { margin: 0; }
@@ -644,6 +656,7 @@
 /* ---------- Small screens ---------- */
 @media (max-width: 849px) {
 	.cf-subcollections { grid-template-columns: repeat(4, 150px); overflow-x: auto; gap: 14px; padding-bottom: 6px; }
+	.cf-subcollections--five { grid-template-columns: repeat(5, 150px); }
 	.single-product .product-main > .row { flex-direction: column; }
 	.cf-rail__intro .button { display: inline-block; margin-right: 8px; }
 }

@@ -54,6 +54,27 @@
     "hoodies": {"name": "Hoodies & Sweats", "image": "tile-hoodies.webp", "blurb": "Heavyweight fleece that feels like a hug.", "children": {}},
     "socks": {"name": "Socks", "image": "tile-socks.webp", "blurb": "Cushioned ribbed socks that stay up all day.", "children": {}}
   },
+  "wall_art": {
+    "sizes": {"12x16-in": "12 × 16 in", "18x24-in": "18 × 24 in", "24x32-in": "24 × 32 in"},
+    "frames": {"unframed": ["Unframed", "#e5ddd0"], "black": ["Black", "#242424"], "white": ["White", "#f6f4ed"], "natural": ["Natural", "#b98656"]},
+    "formats": {
+      "art-print": {"name": "Art Print", "frames": ["unframed"], "prices": [24, 34, 46]},
+      "canvas": {"name": "Wrapped Canvas", "frames": ["unframed"], "prices": [39, 54, 72]},
+      "framed-print": {"name": "Framed Print", "frames": ["black", "white", "natural"], "prices": [49, 66, 89]}
+    },
+    "specifications": {
+      "material": "Paper for art prints and framed prints; canvas for wrapped canvas.",
+      "orientation": "Portrait, one piece.",
+      "hardware": "Art print: not included. Wrapped canvas and framed print: hanging hardware included.",
+      "care": "Dust with a soft, dry cloth. Keep out of direct sunlight and away from moisture.",
+      "origin": "Printed in the USA."
+    },
+    "designs": [
+      {"slug": "sunrise-trail-wall-art", "name": "Sunrise Trail Wall Art", "art": "sunrise-trail", "paper": "#eee2c7", "ink": "#243a3f", "short": "A rising sun over a mountain trail, drawn for mornings that start outside.", "description": "A winding trail leads toward a sun just clearing the ridgeline. Deep pine-green ink on a warm, sandy ground echoes the two-color graphics on old trail maps. Hang it near the door where you lace up your boots."},
+      {"slug": "good-dog-walking-club-wall-art", "name": "Good Dog Walking Club Wall Art", "art": "good-dog", "paper": "#eddfcd", "ink": "#56352c", "short": "A club badge for good dogs and the people who never miss a walk.", "description": "Every good walk starts with the sound of a leash. This Comfa club badge pairs cocoa-brown lettering with a warm cream background. Give it the spot above the leash hook or a little space in your gallery wall."},
+      {"slug": "snow-day-club-wall-art", "name": "Snow Day Club Wall Art", "art": "snow-day-club", "paper": "#e3e9e6", "ink": "#283f50", "short": "An alpine lodge graphic for the ones who spend all winter hoping for snow.", "description": "Slate-blue ink and a cool, pale background give this winter club graphic the feel of a vintage lodge sign. Keep a little of that first-snow feeling on the wall long after the snow melts."}
+    ]
+  },
   "products": [
     {"slug": "everyday-crew-tee", "name": "Everyday Crew Tee", "base": "tee-crew", "cat": "t-shirts", "sub": "crew-neck", "style": "casual", "colors": ["navy", "white", "black", "heather", "sage"], "packs": "tee", "default_pack": "Single", "sizes": "apparel", "price": 28, "weight": "Midweight", "badge": "In Demand", "print": false, "featured": true,
      "short": "The tee you reach for first. Combed ringspun cotton, a collar that keeps its shape and a fit that sits just right.", "highlight": "Just enough weight to drape well without feeling heavy."},

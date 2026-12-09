@@ -11,6 +11,14 @@ add_action(
 		if ( ! function_exists( 'is_product' ) || ! is_product() ) {
 			return;
 		}
+		if ( has_term( 'wall-art', 'product_cat', get_queried_object_id() ) ) {
+			add_filter( 'theme_mod_product_display', function () { return 'accordian-collapsed'; } );
+			add_filter( 'woocommerce_product_tabs', 'cf_wall_art_tabs', 98 );
+			add_filter( 'woocommerce_display_product_attributes', 'cf_wall_art_specifications', 10, 2 );
+			add_filter( 'woocommerce_product_description_heading', '__return_empty_string' );
+			add_filter( 'woocommerce_product_additional_information_heading', '__return_empty_string' );
+			return;
+		}
 		remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_rating', 10 );
 		remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_excerpt', 20 );
 		remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_meta', 40 );
@@ -24,6 +32,33 @@ add_action(
 		add_action( 'wp_footer', 'cf_size_guide_lightbox', 5 );
 	}
 );
+
+function cf_wall_art_tabs( $tabs ) {
+	$tabs = array_intersect_key( $tabs, array( 'description' => true, 'additional_information' => true ) );
+	if ( isset( $tabs['additional_information'] ) ) {
+		$tabs['additional_information']['title'] = __( 'Specifications', 'comfa' );
+	}
+	return $tabs;
+}
+
+function cf_wall_art_specifications( $attributes, $product ) {
+	$specifications = $product->get_meta( '_cf_wall_art_specifications' );
+	foreach ( array(
+		'material'    => __( 'Material', 'comfa' ),
+		'orientation' => __( 'Orientation and piece count', 'comfa' ),
+		'hardware'    => __( 'Hanging hardware', 'comfa' ),
+		'care'        => __( 'Care', 'comfa' ),
+		'origin'      => __( 'Print origin', 'comfa' ),
+	) as $key => $label ) {
+		if ( ! empty( $specifications[ $key ] ) ) {
+			$attributes[ 'cf_wall_art_' . $key ] = array(
+				'label' => $label,
+				'value' => esc_html( $specifications[ $key ] ),
+			);
+		}
+	}
+	return $attributes;
+}
 
 // Quick view and the product page share the same price line.
 add_filter(
@@ -204,7 +239,7 @@ function cf_size_guide_lightbox() {
 
 function cf_product_give_line() {
 	global $product;
-	if ( ! $product instanceof WC_Product ) {
+	if ( ! $product instanceof WC_Product || has_term( 'wall-art', 'product_cat', $product->get_id() ) ) {
 		return;
 	}
 	$variation = cf_default_variation( $product );

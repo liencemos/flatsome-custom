@@ -16,6 +16,60 @@ $cf_expect   = function ( $condition, $message ) use ( &$cf_failures ) {
 };
 
 $cf_expect( 'comfa-child' === get_stylesheet() && 'flatsome' === get_template(), 'Comfa Child (parent Flatsome) is not the active theme.' );
+$cf_wall_art = $cf_catalog['wall_art'];
+$cf_art_category = get_term_by( 'slug', 'wall-art', 'product_cat' );
+$cf_expect( $cf_art_category && wp_attachment_is_image( get_term_meta( $cf_art_category->term_id, 'thumbnail_id', true ) ), 'Wall Art category or cover image is missing.' );
+$cf_wall_filters = array();
+$cf_layered = get_option( 'widget_woocommerce_layered_nav', array() );
+foreach ( wp_get_sidebars_widgets()['shop-sidebar'] ?? array() as $cf_widget_id ) {
+	if ( preg_match( '/^woocommerce_layered_nav-(\d+)$/', $cf_widget_id, $cf_widget_match ) ) {
+		$cf_wall_filters[] = $cf_layered[ $cf_widget_match[1] ]['attribute'] ?? '';
+	}
+}
+foreach ( array( 'art-format' => 'ux_label', 'art-size' => 'ux_label', 'art-frame' => 'ux_color' ) as $cf_slug => $cf_type ) {
+	$cf_art_attribute = wc_get_attribute( wc_attribute_taxonomy_id_by_name( $cf_slug ) );
+	$cf_expect( $cf_art_attribute && $cf_type === $cf_art_attribute->type, 'Wall Art swatch type is incorrect: ' . $cf_slug );
+	$cf_expect( 1 === count( array_keys( $cf_wall_filters, $cf_slug, true ) ), 'Expected one active Wall Art filter: ' . $cf_slug );
+}
+foreach ( $cf_wall_art['frames'] as $cf_slug => $cf_frame ) {
+	$cf_frame_term = get_term_by( 'slug', $cf_slug, 'pa_art-frame' );
+	$cf_expect( $cf_frame_term && $cf_frame[1] === get_term_meta( $cf_frame_term->term_id, 'ux_color', true ), 'Missing Wall Art swatch color: ' . $cf_slug );
+}
+$cf_art_variations = 0;
+foreach ( $cf_wall_art['designs'] as $cf_design ) {
+	$cf_sku = 'CF-' . strtoupper( $cf_design['slug'] );
+	$cf_product = wc_get_product( wc_get_product_id_by_sku( $cf_sku ) );
+	$cf_expect( $cf_product instanceof WC_Product_Variable && 'publish' === $cf_product->get_status() && has_term( 'wall-art', 'product_cat', $cf_product->get_id() ), 'Wall Art variable product is missing: ' . $cf_sku );
+	if ( ! $cf_product instanceof WC_Product_Variable ) {
+		continue;
+	}
+	$cf_expect( $cf_design['description'] === $cf_product->get_description() && $cf_wall_art['specifications'] === $cf_product->get_meta( '_cf_wall_art_specifications' ) && ! cf_studio_active( $cf_product->get_id() ), 'Wall Art description, specifications or default layout is incorrect: ' . $cf_sku );
+	$cf_default = cf_default_variation( $cf_product );
+	$cf_expect( $cf_default instanceof WC_Product_Variation && $cf_default->get_attributes() === $cf_product->get_default_attributes() && (float) $cf_default->get_price() === (float) $cf_product->get_variation_price( 'min' ) && (int) $cf_default->get_image_id() === (int) $cf_product->get_image_id(), 'Wall Art default variation must match the lowest price and featured image: ' . $cf_sku );
+	$cf_expected_count = 0;
+	$cf_expected_images = array();
+	foreach ( $cf_wall_art['formats'] as $cf_format_slug => $cf_format ) {
+		foreach ( $cf_format['frames'] as $cf_frame_slug ) {
+			foreach ( array_keys( $cf_wall_art['sizes'] ) as $cf_index => $cf_size ) {
+				++$cf_expected_count;
+				$cf_variation_sku = $cf_sku . '-' . strtoupper( "$cf_format_slug-$cf_size-$cf_frame_slug" );
+				$cf_variation = wc_get_product( wc_get_product_id_by_sku( $cf_variation_sku ) );
+				$cf_expect( $cf_variation instanceof WC_Product_Variation && $cf_product->get_id() === $cf_variation->get_parent_id() && 'publish' === $cf_variation->get_status(), 'Missing Wall Art variation: ' . $cf_variation_sku );
+				if ( $cf_variation instanceof WC_Product_Variation ) {
+					++$cf_art_variations;
+					$cf_expect( $cf_variation->get_attributes() === array( 'pa_art-format' => $cf_format_slug, 'pa_art-size' => $cf_size, 'pa_art-frame' => $cf_frame_slug ) && (float) $cf_variation->get_price() === (float) $cf_format['prices'][ $cf_index ], 'Wall Art attributes or price are incorrect: ' . $cf_variation_sku );
+					$cf_image_id = $cf_variation->get_image_id( 'edit' );
+					$cf_expected_images[] = $cf_image_id;
+					$cf_expect( wp_attachment_is_image( $cf_image_id ) && $cf_design['slug'] . "-$cf_format_slug-$cf_frame_slug.webp" === get_post_meta( $cf_image_id, '_cf_seed_asset', true ), 'Wall Art variation image is incorrect: ' . $cf_variation_sku );
+				}
+			}
+		}
+	}
+	$cf_expect( count( $cf_product->get_visible_children() ) === $cf_expected_count && array() === array_diff( $cf_expected_images, array_merge( array( $cf_product->get_image_id() ), $cf_product->get_gallery_image_ids() ) ), 'Wall Art variation count or product gallery is incorrect: ' . $cf_sku );
+}
+$cf_wall_tabs = cf_wall_art_tabs( array( 'description' => array( 'title' => 'Description' ), 'additional_information' => array( 'title' => 'Additional information' ), 'reviews' => array( 'title' => 'Reviews' ) ) );
+$cf_expect( array( 'description', 'additional_information' ) === array_keys( $cf_wall_tabs ) && __( 'Specifications', 'comfa' ) === $cf_wall_tabs['additional_information']['title'], 'Wall Art accordion should contain the Description and Specifications tabs only.' );
+
 $cf_variations = 0;
 foreach ( $cf_catalog['products'] as $cf_item ) {
 	$cf_product = wc_get_product( wc_get_product_id_by_sku( 'CF-' . strtoupper( $cf_item['slug'] ) ) );
@@ -306,3 +360,4 @@ if ( $cf_failures ) {
 	WP_CLI::error( count( $cf_failures ) . ' check(s) failed.' );
 }
 WP_CLI::success( sprintf( 'Comfa demo verified: %d products with %d variations, %d print-to-order designs with %d variations, 13 UX Blocks, 12 pages, swatches, coupon and classic cart.', count( $cf_catalog['products'] ), $cf_variations, count( $cf_catalog['designs'] ), $cf_design_variations ) );
+WP_CLI::success( sprintf( 'Comfa Wall Art verified: %d products, %d variations, artwork, specifications, swatches and filters.', count( $cf_wall_art['designs'] ), $cf_art_variations ) );
