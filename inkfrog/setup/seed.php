@@ -427,11 +427,6 @@ $attr_ids = array(
 	'color'  => if_seed_attribute( 'Color', 'color', 'ux_color' ),
 	'size'   => if_seed_attribute( 'Size', 'size', 'ux_label' ),
 );
-// Single-seller store: drop the old artist attribute (and its /artist/ archives) if an earlier setup created it.
-$if_artist_attr = wc_attribute_taxonomy_id_by_name( 'artist' );
-if ( $if_artist_attr ) {
-	wc_delete_attribute( $if_artist_attr );
-}
 
 $order = 0;
 $fit_names = array();
