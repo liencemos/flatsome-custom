@@ -61,16 +61,106 @@ add_shortcode(
 	}
 );
 
+/** Newsletter sign-ups, listed in wp-admin under Subscribers. */
+add_action(
+	'init',
+	function () {
+		register_post_type(
+			'if_subscriber',
+			array(
+				'labels'       => array(
+					'name'          => 'Subscribers',
+					'singular_name' => 'Subscriber',
+				),
+				'public'       => false,
+				'show_ui'      => true,
+				'menu_icon'    => 'dashicons-groups',
+				'supports'     => array( 'title', 'custom-fields' ),
+				'capabilities' => array( 'create_posts' => 'do_not_allow' ),
+				'map_meta_cap' => true,
+			)
+		);
+	}
+);
+
+function if_newsletter_message( $status ) {
+	$code = get_theme_mod( 'if_newsletter_coupon', 'WELCOME10' );
+	$text = array(
+		/* translators: %s: coupon code */
+		'ok'      => sprintf( __( 'Thanks for joining! Use code %s for 10%% off your first order.', 'inkfrog' ), $code ),
+		/* translators: %s: coupon code */
+		'already' => sprintf( __( 'You are already on the list. Your code is %s.', 'inkfrog' ), $code ),
+		'invalid' => __( 'Please enter a valid email address.', 'inkfrog' ),
+		'limit'   => __( 'Too many sign-ups from your connection. Please try again in a few minutes.', 'inkfrog' ),
+	);
+	return $text[ $status ] ?? $text['invalid'];
+}
+
+function if_newsletter_subscribe() {
+	$status = 'invalid';
+	$email  = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+	$valid  = isset( $_POST['_ifnonce'] ) && wp_verify_nonce( sanitize_key( $_POST['_ifnonce'] ), 'if_subscribe' ) && empty( $_POST['website'] );
+	if ( $valid && is_email( $email ) ) {
+		$email    = strtolower( $email );
+		$existing = get_posts(
+			array(
+				'post_type'      => 'if_subscriber',
+				'post_status'    => 'any',
+				'title'          => $email,
+				'fields'         => 'ids',
+				'posts_per_page' => 1,
+			)
+		);
+		$ip_key   = 'if_sub_' . md5( isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '' );
+		$count    = (int) get_transient( $ip_key );
+		if ( $existing ) {
+			$status = 'already';
+		} elseif ( $count >= 5 ) {
+			$status = 'limit';
+		} else {
+			$id = wp_insert_post(
+				array(
+					'post_type'   => 'if_subscriber',
+					'post_status' => 'private',
+					'post_title'  => $email,
+				)
+			);
+			if ( $id && ! is_wp_error( $id ) ) {
+				update_post_meta( $id, '_if_source', esc_url_raw( wp_get_referer() ) );
+				set_transient( $ip_key, $count + 1, 10 * MINUTE_IN_SECONDS );
+				$status = 'ok';
+			}
+		}
+	}
+	if ( ! empty( $_POST['ajax'] ) ) {
+		wp_send_json(
+			array(
+				'success' => in_array( $status, array( 'ok', 'already' ), true ),
+				'message' => if_newsletter_message( $status ),
+			)
+		);
+	}
+	wp_safe_redirect( add_query_arg( 'if_subscribed', $status, wp_get_referer() ? wp_get_referer() : home_url( '/' ) ) . '#if-newsletter' );
+	exit;
+}
+add_action( 'admin_post_nopriv_if_subscribe', 'if_newsletter_subscribe' );
+add_action( 'admin_post_if_subscribe', 'if_newsletter_subscribe' );
+
 add_shortcode(
 	'if_newsletter',
 	function () {
-		return '<form class="if-newsletter" onsubmit="this.classList.add(\'is-done\');return false;">'
+		$status = isset( $_GET['if_subscribed'] ) ? sanitize_key( wp_unslash( $_GET['if_subscribed'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		$done   = in_array( $status, array( 'ok', 'already' ), true );
+		return '<form class="if-newsletter' . ( $done ? ' is-done' : '' ) . '" id="if-newsletter" method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '">'
 			. '<h3>Join our community</h3>'
 			. '<p>Sign up for new drops, early sale access and 10% off your first order.</p>'
+			. '<input type="hidden" name="action" value="if_subscribe">'
+			. '<input type="hidden" name="_ifnonce" value="' . esc_attr( wp_create_nonce( 'if_subscribe' ) ) . '">'
+			. '<input type="text" name="website" class="if-hp" tabindex="-1" autocomplete="off" aria-hidden="true">'
 			. '<label class="screen-reader-text" for="if-newsletter-email">Email</label>'
-			. '<input id="if-newsletter-email" type="email" placeholder="Email" required>'
-			. '<button type="submit" class="button primary">Sign up</button>'
-			. '<p class="if-newsletter__done">Thanks! (Demo store: no email is sent.)</p>'
+			. '<div class="if-newsletter__row"><input id="if-newsletter-email" name="email" type="email" placeholder="Email" autocomplete="email" required>'
+			. '<button type="submit" class="button primary">Sign up</button></div>'
+			. '<p class="if-newsletter__done" role="status" aria-live="polite">' . ( $status ? esc_html( if_newsletter_message( $status ) ) : '' ) . '</p>'
 			. '</form>';
 	}
 );

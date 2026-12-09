@@ -61,8 +61,8 @@ function if_basket_suggestions( $limit = 3 ) {
 	);
 }
 
-/** In-stock variation for the cheapest fit and chosen size, preferring the default color. */
-function if_quick_add_variation( $product, $size ) {
+/** In-stock variation for the cheapest fit and chosen size, preferring $color, then the default color. */
+function if_quick_add_variation( $product, $size, $color = '' ) {
 	$fits = if_product_fits( $product );
 	if ( ! $fits ) {
 		return null;
@@ -71,6 +71,9 @@ function if_quick_add_variation( $product, $size ) {
 	$colors   = wc_get_product_terms( $product->get_id(), 'pa_color', array( 'fields' => 'slugs' ) );
 	if ( ! empty( $defaults['pa_color'] ) ) {
 		array_unshift( $colors, $defaults['pa_color'] );
+	}
+	if ( $color && in_array( $color, $colors, true ) ) {
+		array_unshift( $colors, $color );
 	}
 	$store = new WC_Product_Data_Store_CPT();
 	foreach ( array_unique( $colors ) as $color ) {
@@ -106,7 +109,8 @@ add_action(
 	function () {
 		$product = wc_get_product( isset( $_POST['product_id'] ) ? absint( $_POST['product_id'] ) : 0 ); // phpcs:ignore WordPress.Security.NonceVerification
 		$size    = isset( $_POST['size'] ) ? sanitize_title( wp_unslash( $_POST['size'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
-		$match   = ( $product && $product->is_type( 'variable' ) && $size ) ? if_quick_add_variation( $product, $size ) : null;
+		$color   = isset( $_POST['color'] ) ? sanitize_title( wp_unslash( $_POST['color'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification
+		$match   = ( $product && $product->is_type( 'variable' ) && $size ) ? if_quick_add_variation( $product, $size, $color ) : null;
 		if ( ! $match || ! WC()->cart->add_to_cart( $product->get_id(), 1, $match[0], $match[1] ) ) {
 			wp_send_json_error( array( 'message' => __( 'This design is sold out in that size.', 'inkfrog' ) ), 400 );
 		}

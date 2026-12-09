@@ -39,6 +39,19 @@
 		post('if_quick_add', { product_id: $form.data('product'), size: $form.find('select').val() }, $form.closest('.if-also__item'));
 	});
 
+	$(document).on('submit', '.if-look__card', function (e) {
+		e.preventDefault();
+		var $form = $(this);
+		var size = $form.find('input[name="size"]:checked').val();
+		var req = size && post('if_quick_add', { product_id: $form.data('product'), size: size, color: $form.data('color') }, $form);
+		if (!req) return;
+		req.done(function (data) {
+			if (!data || !data.fragments) return;
+			$form.trigger('if:look-close');
+			$('.header-cart-link').filter(':visible').first().trigger('click');
+		});
+	});
+
 	$(function () {
 		if ($('body').hasClass('if-open-basket')) {
 			setTimeout(function () { $('.header-cart-link').filter(':visible').first().trigger('click'); }, 400);

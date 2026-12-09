@@ -346,14 +346,15 @@ function if_seed_theme_mods( $color_attr_id, $footer_block ) {
 		'header_height'                     => '70',
 		'header_bg'                         => '#f5f0e4',
 		'header_elements_left'              => array( 'search-form' ),
-		'header_elements_right'             => array( 'account', 'html-4', 'cart' ),
+		'header_elements_right'             => array( 'html-5', 'account', 'html-4', 'cart' ),
+		'nav_position_text'                 => '[if_currency]',
 		'top_right_text'                    => '',
 		'dropdown_arrow'                    => 0,
 		'nav_position_text_top'             => '[if_wishlist_link]',
 		'header_cart_sticky_footer'         => 0,
 		'header_search_form_style'          => '',
 		'header_search_width'               => '260',
-		'search_placeholder'                => 'Search designs…',
+		'search_placeholder'                => 'Search frog, hoodie, cat…',
 		'header_bottom_height'              => '40',
 		'header_bg_bottom'                  => '#f5f0e4',
 		'nav_position_bg'                   => '#f5f0e4',
@@ -363,7 +364,7 @@ function if_seed_theme_mods( $color_attr_id, $footer_block ) {
 		'nav_uppercase_bottom'              => 1,
 		'header_elements_bottom_right'      => array(),
 		'header_mobile_elements_left'       => array( 'menu-icon', 'search' ),
-		'header_mobile_elements_right'      => array( 'cart' ),
+		'header_mobile_elements_right'      => array( 'html-5', 'cart' ),
 		'header_mobile_elements_bottom'     => array(),
 		'header_sticky'                     => 0,
 		'bottombar_sticky'                  => 0,
@@ -411,6 +412,7 @@ function if_seed_theme_mods( $color_attr_id, $footer_block ) {
 		'footer_bottom_color'               => '#f5f0e4',
 		'footer_bottom_text'                => 'light',
 		'back_to_top'                       => 1,
+		'back_to_top_mobile'                => 1,
 	);
 	// Text logo (styled in CSS) instead of an image.
 	$mods['site_logo']        = '';
@@ -472,7 +474,32 @@ if ( $uncategorized ) {
 // Pages.
 $hero_id   = if_seed_asset( 'hero.jpg', 'Inkfrog hero' );
 $home_html = file_get_contents( dirname( __FILE__ ) . '/../ux-builder/homepage.txt' );
-$home_id   = if_seed_page( 'Home', 'home', strtr( $home_html, array( '{{hero}}' => (string) $hero_id, '{{studio_banner}}' => (string) if_seed_asset( 'studio-banner.jpg', 'Inkfrog studio' ) ) ) );
+$home_id   = if_seed_page(
+	'Home',
+	'home',
+	strtr(
+		$home_html,
+		array(
+			'{{hero}}'          => (string) $hero_id,
+			'{{studio_banner}}' => (string) if_seed_asset( 'studio-banner.jpg', 'Inkfrog studio' ),
+			'{{look}}'          => (string) if_seed_asset( 'look.jpg', 'Friends wearing Boo Crew and Good Vibes Sun' ),
+			'{{look_tee}}'      => (string) $product_ids['boo-crew'],
+			'{{look_hoodie}}'   => (string) $product_ids['good-vibes-sun'],
+		)
+	)
+);
+
+// Newsletter welcome code.
+if ( ! wc_get_coupon_id_by_code( 'welcome10' ) ) {
+	$if_coupon = new WC_Coupon();
+	$if_coupon->set_code( 'welcome10' );
+	$if_coupon->set_description( 'Newsletter sign-up: 10% off the first order.' );
+	$if_coupon->set_discount_type( 'percent' );
+	$if_coupon->set_amount( 10 );
+	$if_coupon->set_individual_use( true );
+	$if_coupon->set_usage_limit_per_user( 1 );
+	$if_coupon->save();
+}
 update_option( 'show_on_front', 'page' );
 update_option( 'page_on_front', $home_id );
 update_post_meta( $home_id, '_wp_page_template', 'page-blank.php' );
@@ -482,6 +509,7 @@ if_seed_page( 'Wishlist', 'wishlist', "[section padding=\"30px\"]\n[row]\n[col s
 // Help pages share a sidebar layout; content lives in ux-builder/pages/<slug>.txt.
 $help_ids = array();
 foreach ( array(
+	'faq'            => 'FAQ',
 	'shipping'       => 'Shipping & Delivery',
 	'returns'        => 'Returns & Exchanges',
 	'size-guide'     => 'Size Guide',

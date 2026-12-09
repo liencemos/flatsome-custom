@@ -2,7 +2,7 @@
 [row]
 [col span="2" span__sm="6"]
 <h4>Help</h4>
-<ul class="if-footer__links"><li><a href="/contact/">Contact us</a></li><li><a href="/shipping/">Shipping &amp; delivery</a></li><li><a href="/returns/">Returns &amp; exchanges</a></li><li><a href="/size-guide/">Size guide</a></li><li><a href="/my-account/">My account</a></li></ul>
+<ul class="if-footer__links"><li><a href="/contact/">Contact us</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/shipping/">Shipping &amp; delivery</a></li><li><a href="/returns/">Returns &amp; exchanges</a></li><li><a href="/size-guide/">Size guide</a></li><li><a href="/my-account/">My account</a></li></ul>
 [/col]
 [col span="2" span__sm="6"]
 <h4>Discover</h4>

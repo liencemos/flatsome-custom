@@ -110,6 +110,7 @@ add_action(
 		};
 		foreach ( if_product_fits( $product ) as $slug => $fit ) {
 			$fits[ $slug ] = array(
+				'amount'  => (float) $fit['price'],
 				'price'   => $plain( $fit['price'] ),
 				'regular' => $plain( $fit['regular'] ),
 				'save'    => $plain( $fit['regular'] - $fit['price'] ),
@@ -131,6 +132,40 @@ add_action(
 			}
 		}
 		printf( '<script type="application/json" id="if-product-data">%s</script>', wp_json_encode( array( 'fits' => $fits, 'colors' => $colors ) ) );
+	}
+);
+
+/** Date $days business days (Mon–Fri) after $from. */
+function if_add_business_days( DateTimeImmutable $from, $days ) {
+	while ( $days > 0 ) {
+		$from = $from->modify( '+1 day' );
+		if ( (int) $from->format( 'N' ) < 6 ) {
+			--$days;
+		}
+	}
+	return $from;
+}
+
+/** "Get it by Mon, Dec 14 – Wed, Dec 16": print + ship window counted in business days from today. */
+function if_delivery_estimate() {
+	$today = new DateTimeImmutable( 'now', wp_timezone() );
+	$min   = (int) apply_filters( 'if_delivery_min_days', 3 );
+	$max   = (int) apply_filters( 'if_delivery_max_days', 5 );
+	$from  = if_add_business_days( $today, $min );
+	$to    = if_add_business_days( $today, $max );
+	printf(
+		'<p class="if-delivery"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.6" d="M2 6h11v10H2zM13 9h4l4 4v3h-8zM6.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17.5 19a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg><span>%1$s <strong>%2$s – %3$s</strong></span></p>',
+		esc_html__( 'Order today, get it', 'inkfrog' ),
+		esc_html( wp_date( 'D, M j', $from->getTimestamp() ) ),
+		esc_html( wp_date( 'D, M j', $to->getTimestamp() ) )
+	);
+}
+add_action( 'woocommerce_after_add_to_cart_form', 'if_delivery_estimate' );
+
+add_filter(
+	'woocommerce_product_single_add_to_cart_text',
+	function () {
+		return __( 'Add to basket', 'inkfrog' );
 	}
 );
 

@@ -7,6 +7,7 @@ defined( 'ABSPATH' ) || exit;
 
 function if_help_pages() {
 	return array(
+		'faq'            => 'FAQ',
 		'shipping'       => 'Shipping & delivery',
 		'returns'        => 'Returns & exchanges',
 		'size-guide'     => 'Size guide',
@@ -147,3 +148,80 @@ function if_handle_contact() {
 }
 add_action( 'admin_post_if_contact', 'if_handle_contact' );
 add_action( 'admin_post_nopriv_if_contact', 'if_handle_contact' );
+
+/** Frequently asked questions, grouped by topic. Answers may contain links. */
+function if_faq_items() {
+	return apply_filters(
+		'if_faq_items',
+		array(
+			'Printing'           => array(
+				array( 'How are the designs printed?', 'Every order is printed on demand with water-based inks using direct-to-garment (DTG) printing. The ink soaks into the fabric, so prints stay soft and breathable.' ),
+				array( 'Will the print fade or crack?', 'Not with normal care. Wash cold and inside out, tumble dry low and avoid ironing directly on the print.' ),
+				array( 'Why does my shirt look slightly different from the photo?', 'Mockups are digital previews. Real fabric and screens vary, so colors can look a little lighter or darker in person.' ),
+			),
+			'Sizing & fit'       => array(
+				array( 'How do I choose my size?', 'Measure a T-shirt you love flat across the chest and compare it with our <a href="/size-guide/">size guide</a>. Each product also lists fit details under Fit &amp; Fabric.' ),
+				array( 'What is the difference between Classic, Extra Soft and Premium?', 'Classic is a regular-fit everyday cotton tee. Extra Soft is lighter ring-spun cotton with a slimmer retail fit. Premium is heavyweight cotton with a relaxed, boxy fit.' ),
+				array( 'Can I exchange for a different size?', 'Yes. Size exchanges are free within 30 days of delivery. See <a href="/returns/">Returns &amp; exchanges</a>.' ),
+			),
+			'Returns'            => array(
+				array( 'What is your return policy?', 'You can return or exchange items within 30 days of delivery. Wrong, damaged or misprinted items are replaced free under our 100% Happiness Guarantee.' ),
+				array( 'How do I start a return?', 'Send us your order number through the <a href="/contact/">contact form</a> and we will reply with the next steps within one business day.' ),
+			),
+			'Shipping & delivery' => array(
+				array( 'How long does delivery take?', 'Each piece is printed just for you, then shipped in 3–5 business days. The product page shows your estimated delivery date.' ),
+				array( 'How much is shipping?', 'Shipping is free on orders over $75. Other rates are shown at checkout. See <a href="/shipping/">Shipping &amp; delivery</a>.' ),
+				array( 'Do you ship internationally?', 'Yes, we ship to most countries. Delivery times and any import duties depend on your country.' ),
+			),
+			'Payment'            => array(
+				array( 'Which payment methods do you accept?', 'All major credit and debit cards. Payment is processed securely at checkout.' ),
+				array( 'Which currency will I be charged in?', 'You can browse prices in USD, EUR, GBP or VND, but orders are charged in US dollars. Your bank converts the amount at its own rate.' ),
+			),
+		)
+	);
+}
+
+/**
+ * [if_faq] renders every topic (with FAQPage structured data); [if_faq limit="5"] shows the first questions only.
+ */
+add_shortcode(
+	'if_faq',
+	function ( $atts ) {
+		$atts  = shortcode_atts( array( 'limit' => 0 ), $atts );
+		$limit = (int) $atts['limit'];
+		$html  = '';
+		$shown = 0;
+		$data  = array();
+		foreach ( if_faq_items() as $topic => $items ) {
+			$group = '';
+			foreach ( $items as $item ) {
+				if ( $limit && $shown >= $limit ) {
+					break;
+				}
+				++$shown;
+				$group .= '[accordion-item title="' . esc_attr( $item[0] ) . '"]' . wp_kses_post( $item[1] ) . '[/accordion-item]';
+				$data[] = array(
+					'@type'          => 'Question',
+					'name'           => $item[0],
+					'acceptedAnswer' => array(
+						'@type' => 'Answer',
+						'text'  => $item[1],
+					),
+				);
+			}
+			if ( $group ) {
+				$html .= ( $limit ? '' : '<h2 class="if-faq__topic">' . esc_html( $topic ) . '</h2>' ) . do_shortcode( '[accordion class="if-faq__list"]' . $group . '[/accordion]' );
+			}
+		}
+		if ( ! $limit ) {
+			$html .= '<script type="application/ld+json">' . wp_json_encode(
+				array(
+					'@context'   => 'https://schema.org',
+					'@type'      => 'FAQPage',
+					'mainEntity' => $data,
+				)
+			) . '</script>';
+		}
+		return '<div class="if-faq">' . $html . '</div>';
+	}
+);
