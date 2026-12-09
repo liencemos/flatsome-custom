@@ -338,6 +338,36 @@ function cf_seed_wall_art( $catalog ) {
 				}
 			}
 		}
+		if ( $id ) {
+			foreach ( $product->get_children() as $child_id ) {
+				$child = wc_get_product( $child_id );
+				if ( ! $child instanceof WC_Product_Variation || 'publish' !== $child->get_status() || isset( $rows[ $child->get_sku() ] ) ) {
+					continue;
+				}
+				// The initial Wall Art import identified its variations by generated SKU only.
+				$choice = array_replace( array_fill_keys( $taxonomies, '' ), array_intersect_key( $child->get_attributes(), array_flip( $taxonomies ) ) );
+				if ( $child->get_meta( '_cf_seed' ) || ( ! in_array( '', $choice, true ) && $child->get_sku() === $sku . '-' . strtoupper( implode( '-', $choice ) ) ) ) {
+					$child->set_status( 'private' );
+					$child->update_meta_data( '_cf_retired', 1 );
+					$child->save();
+					continue;
+				}
+				foreach ( $taxonomies as $key => $taxonomy ) {
+					$slug = $choice[ $taxonomy ];
+					if ( '' === $slug ) {
+						continue;
+					}
+					if ( ! isset( $terms[ $key ][ $slug ] ) ) {
+						$term = get_term_by( 'slug', $slug, $taxonomy );
+						if ( ! $term ) {
+							continue;
+						}
+						$terms[ $key ][ $slug ] = $term->term_id;
+					}
+					$used_terms[ $taxonomy ][ $slug ] = true;
+				}
+			}
+		}
 		$product->set_name( $design['name'] );
 		$product->set_slug( $design['slug'] );
 		$product->set_sku( $sku );
@@ -380,20 +410,6 @@ function cf_seed_wall_art( $catalog ) {
 			}
 			$variation->update_meta_data( '_cf_seed', 1 );
 			$variation->save();
-		}
-		foreach ( $product->get_children() as $child_id ) {
-			$child = wc_get_product( $child_id );
-			if ( ! $child instanceof WC_Product_Variation || 'publish' !== $child->get_status() || isset( $rows[ $child->get_sku() ] ) ) {
-				continue;
-			}
-			// The initial Wall Art import identified its variations by generated SKU only.
-			$choice = array_replace( array_fill_keys( $taxonomies, '' ), array_intersect_key( $child->get_attributes(), array_flip( $taxonomies ) ) );
-			if ( ! $child->get_meta( '_cf_seed' ) && ( in_array( '', $choice, true ) || $child->get_sku() !== $sku . '-' . strtoupper( implode( '-', $choice ) ) ) ) {
-				continue;
-			}
-			$child->set_status( 'private' );
-			$child->update_meta_data( '_cf_retired', 1 );
-			$child->save();
 		}
 		WC_Product_Variable::sync( $id );
 		wc_delete_product_transients( $id );
