@@ -139,10 +139,11 @@ add_filter(
 	}
 );
 
-/** Discard fragments cached in the browser by an older basket template, so the drawer never shows stale markup. */
+/** Discard fragments cached in the browser by an older basket template or another display currency, so the drawer never shows stale markup. */
 add_filter(
 	'woocommerce_cart_fragment_name',
 	function ( $name ) {
-		return $name . '_' . substr( md5( filemtime( IF_CHILD_DIR . '/woocommerce/cart/mini-cart.php' ) . filemtime( __FILE__ ) ), 0, 8 );
+		$currency = function_exists( 'if_currency_code' ) ? if_currency_code() : '';
+		return $name . '_' . substr( md5( filemtime( IF_CHILD_DIR . '/woocommerce/cart/mini-cart.php' ) . filemtime( __FILE__ ) . $currency ), 0, 8 );
 	}
 );
