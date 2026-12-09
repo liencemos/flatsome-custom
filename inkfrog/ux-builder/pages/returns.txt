@@ -1,0 +1,13 @@
+<p class="if-policy__lead">100% Happiness Guarantee. If you don't love it, we will make it right.</p>
+<h2>Exchanges and returns</h2>
+<p>You can request an exchange or a refund within 30 days of delivery. Items must be unworn, unwashed and in their original condition.</p>
+<h2>Misprints and defects</h2>
+<p>If your item arrives with a printing error or a defect, send us a photo within 30 days. We reprint it for free and you don't need to send anything back.</p>
+<h2>How to start a return</h2>
+<ol>
+<li>Send your order number and the item you want to return through our <a href="/contact/">contact form</a>.</li>
+<li>We reply within one business day with a prepaid return label or a replacement.</li>
+<li>Refunds go back to your original payment method within 5–10 business days after we receive the item.</li>
+</ol>
+<h2>Non-returnable items</h2>
+<p>Gift cards and items that have been worn or washed can't be returned. Wrong-size orders can be exchanged once for free.</p>

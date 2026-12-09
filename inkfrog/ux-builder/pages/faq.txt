@@ -1,0 +1,2 @@
+<p>Quick answers about printing, sizing, returns, delivery and payment. Still stuck? <a href="/contact/">Contact us</a>.</p>
+[if_faq]
