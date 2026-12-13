@@ -308,6 +308,11 @@ if ( in_array( wp_parse_url( home_url(), PHP_URL_HOST ), array( 'localhost', '12
 	sort( $gl_tee_sample_ratings );
 	gl_demo_expect( array( 1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5, 5 ) === $gl_tee_sample_ratings, 'Tee previews must have twelve approved WooCommerce sample reviews.' );
 	gl_demo_expect( wc_get_product( $gl_demo_tee->ID )->get_review_count() >= 12, 'WooCommerce must count the seeded Tee reviews.' );
+	$gl_review_lock = static fn() => true;
+	add_filter( 'post_password_required', $gl_review_lock );
+	$gl_locked_review_count = gl_review_numbers( $gl_demo_tee->ID )['count'];
+	remove_filter( 'post_password_required', $gl_review_lock );
+	gl_demo_expect( 0 === $gl_locked_review_count && gl_review_numbers( $gl_demo_tee->ID )['count'] >= 12, 'Product review totals must respect the current password access check.' );
 	$gl_insights = gl_product_review_insights( $gl_tee_samples );
 	gl_demo_expect( 11 === $gl_insights['answered'] && 8 === $gl_insights['recommend'], 'Tee recommendations must count both answers and skip the unanswered fixture.' );
 	gl_demo_expect( $gl_insights['favorable']['rating'] >= 4 && $gl_insights['critical']['rating'] <= 3, 'Helpful cards must select from their respective rating groups.' );

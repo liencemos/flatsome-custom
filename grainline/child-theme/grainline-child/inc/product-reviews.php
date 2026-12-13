@@ -29,7 +29,7 @@ function gl_product_review_vote() {
 		|| ! in_array( $review->comment_type, array( 'review', 'comment', '' ), true )
 		|| 'product' !== get_post_type( $review->comment_post_ID )
 		|| 'publish' !== get_post_status( $review->comment_post_ID )
-		|| get_post_field( 'post_password', $review->comment_post_ID ) ) {
+		|| post_password_required( $review->comment_post_ID ) ) {
 		wp_send_json_error( null, 404 );
 	}
 	if ( ! is_string( $_POST['_ajax_nonce'] ?? null ) || ! check_ajax_referer( 'gl_review_vote_' . $review->comment_post_ID, false, false ) ) {

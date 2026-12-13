@@ -18,13 +18,16 @@ foreach ( array( 'added_comment_meta', 'updated_comment_meta', 'deleted_comment_
 
 function gl_review_scope( $product_id = 0 ) {
 	global $wpdb;
-	return "FROM {$wpdb->comments} c JOIN {$wpdb->posts} p ON p.ID = c.comment_post_ID
+	$scope = "FROM {$wpdb->comments} c JOIN {$wpdb->posts} p ON p.ID = c.comment_post_ID
 		WHERE c.comment_approved = '1' AND c.comment_parent = 0 AND c.comment_type IN ('review', '', 'comment')
-		  AND p.post_type = 'product' AND p.post_status = 'publish' AND p.post_password = ''"
-		. ( $product_id ? $wpdb->prepare( ' AND p.ID = %d', $product_id ) : " AND NOT EXISTS (
-			SELECT 1 FROM {$wpdb->commentmeta} sample
-			WHERE sample.comment_id = c.comment_ID AND sample.meta_key = '_gl_tee_demo_review'
-		)" );
+		  AND p.post_type = 'product' AND p.post_status = 'publish'";
+	if ( $product_id ) {
+		return $scope . ( post_password_required( $product_id ) ? ' AND 1 = 0' : $wpdb->prepare( ' AND p.ID = %d', $product_id ) );
+	}
+	return $scope . " AND p.post_password = '' AND NOT EXISTS (
+		SELECT 1 FROM {$wpdb->commentmeta} sample
+		WHERE sample.comment_id = c.comment_ID AND sample.meta_key = '_gl_tee_demo_review'
+	)";
 }
 
 function gl_review_numbers( $product_id = 0 ) {
