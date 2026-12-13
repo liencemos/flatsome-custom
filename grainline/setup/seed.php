@@ -385,6 +385,9 @@ foreach ( $gl_catalog['designs'] as $gl_index => $gl_item ) {
 	if ( array( 'artwork' ) === array_values( array_unique( $gl_options['color'] ) ) ) {
 		$gl_dimensions = array( 'style', 'size' );
 	}
+	if ( 'tee-layout' === ( $gl_item['layout'] ?? '' ) && 1 === count( $gl_style_slugs ) ) {
+		$gl_dimensions = array( 'color', 'size' );
+	}
 	$gl_variation_keys = array_intersect_key( $gl_tax, array_flip( $gl_dimensions ) );
 	$gl_attributes = array();
 	foreach ( $gl_dimensions as $gl_position => $gl_key ) {
@@ -504,7 +507,7 @@ if ( function_exists( 'swatches' ) ) {
 // ---------------------------------------------------------------- UX Blocks and pages.
 $gl_ux      = GL_SEED_DIR . 'ux-builder/';
 $gl_context = array( 'ids' => $gl_ids, 'blocks' => array(), 'urls' => $gl_theme_urls, 'brand' => $gl_brand, 'contact_domain' => $gl_contact_domain );
-$gl_blocks  = array( 'footer' => 'Footer', 'mega-apparel' => 'Mega Menu: Apparel', 'mega-wall-art' => 'Mega Menu: Wall Art', 'pdp-story' => 'Product Story', 'pdp-layout' => 'Grainline Product Layout', 'marketplace-layout' => 'Marketplace Product Layout', 'page-404' => '404 Page', 'bag-empty' => 'Empty Bag' );
+$gl_blocks  = array( 'footer' => 'Footer', 'mega-apparel' => 'Mega Menu: Apparel', 'mega-wall-art' => 'Mega Menu: Wall Art', 'pdp-story' => 'Product Story', 'pdp-layout' => 'Grainline Product Layout', 'marketplace-layout' => 'Marketplace Product Layout', 'tee-layout' => 'Tee Product Layout', 'page-404' => '404 Page', 'bag-empty' => 'Empty Bag' );
 foreach ( $gl_blocks as $gl_slug => $gl_title ) {
 	$gl_context['blocks'][ $gl_slug ] = gl_seed_post( 'blocks', $gl_slug, $gl_title, gl_seed_render( (string) file_get_contents( $gl_ux . 'blocks/' . $gl_slug . '.txt' ), $gl_context ) );
 }
@@ -517,6 +520,11 @@ $gl_hats = get_posts( array(
 	'tax_query' => array( array( 'taxonomy' => 'product_cat', 'field' => 'slug', 'terms' => 'hats' ) ),
 ) );
 $gl_assignments = array( 'switchback-tee' => 'pdp-layout', 'high-desert-print' => 'pdp-layout', 'market-loop-tote' => 'marketplace-layout' );
+foreach ( $gl_catalog['designs'] as $gl_design ) {
+	if ( ! empty( $gl_design['layout'] ) ) {
+		$gl_assignments[ $gl_design['slug'] ] = $gl_design['layout'];
+	}
+}
 if ( $gl_hats ) {
 	$gl_assignments[ $gl_hats[0]->post_name ] = 'marketplace-layout';
 }

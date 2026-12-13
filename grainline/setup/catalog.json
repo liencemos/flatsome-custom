@@ -760,6 +760,7 @@
     {
       "slug": "little-orbit-tee",
       "name": "Little Orbit Kids Tee",
+      "layout": "tee-layout",
       "cats": [
         "apparel",
         "kids"
@@ -773,7 +774,7 @@
         "M"
       ],
       "short": "A bright planet graphic for small explorers.",
-      "highlight": "A bright planet graphic for small explorers.",
+      "highlight": "An easy everyday tee with a classic fit and a bright planet print. Compare the measurements in the Size Guide with a favorite tee before choosing a size.",
       "tag": "graphic",
       "badge": "",
       "featured": false

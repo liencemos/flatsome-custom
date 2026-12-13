@@ -10,6 +10,7 @@ $gl_templates = array(
 	'pdp-layout'         => array( 'blocks', 'Grainline Product Layout', 'blocks/pdp-layout.txt' ),
 	'footer'             => array( 'blocks', 'Footer', 'blocks/footer.txt' ),
 	'marketplace-layout' => array( 'blocks', 'Marketplace Product Layout', 'blocks/marketplace-layout.txt' ),
+	'tee-layout'         => array( 'blocks', 'Tee Product Layout', 'blocks/tee-layout.txt' ),
 	'home'               => array( 'page', 'Home', 'home.txt' ),
 );
 $gl_sources = array();
@@ -45,7 +46,7 @@ foreach ( array_keys( $gl_catalog['home_themes'] ) as $gl_slug ) {
 
 foreach ( $gl_templates as $gl_slug => list( $gl_type, $gl_title ) ) {
 	$gl_post = get_page_by_path( $gl_slug, OBJECT, $gl_type );
-	if ( ( ! $gl_post && 'marketplace-layout' !== $gl_slug ) ||
+	if ( ( ! $gl_post && ! in_array( $gl_slug, array( 'marketplace-layout', 'tee-layout' ), true ) ) ||
 		( 'home' === $gl_slug && (int) get_option( 'page_on_front' ) !== (int) $gl_post->ID ) ||
 		( 'pdp-layout' === $gl_slug && empty( $gl_context['blocks']['pdp-story'] ) ) ) {
 		WP_CLI::warning( "Skipped $gl_type $gl_slug: missing target or prerequisite." );

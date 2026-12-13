@@ -130,13 +130,17 @@ foreach ( $gl_catalog['designs'] as $gl_design ) {
 	gl_demo_expect( $gl_product instanceof WC_Product_Variable && 'publish' === $gl_product->get_status(), 'Missing variable product: ' . $gl_design['slug'] );
 	gl_demo_expect( wp_attachment_is_image( $gl_product->get_image_id() ) && $gl_product->get_gallery_image_ids(), 'Missing product image or gallery: ' . $gl_design['slug'] );
 	$gl_expected = array();
+	$gl_tee = 'tee-layout' === ( $gl_design['layout'] ?? '' );
+	if ( $gl_tee ) {
+		gl_demo_expect( array( 'pa_color', 'pa_size' ) === array_keys( $gl_product->get_variation_attributes() ), 'Tee demo must offer only Color and Size.' );
+	}
 	foreach ( $gl_design['styles'] as $gl_style ) {
 		$gl_spec = $gl_catalog['styles'][ $gl_style ];
 		$gl_term = get_term_by( 'slug', $gl_style, 'pa_style' );
 		gl_demo_expect( $gl_term && wp_attachment_is_image( (int) get_term_meta( $gl_term->term_id, 'ux_image', true ) ), 'Missing style image: ' . $gl_style );
 		foreach ( $gl_spec['colors'] as $gl_color ) {
 			foreach ( $gl_spec['size_limits'][ $gl_color ] ?? $gl_spec['sizes'] as $gl_size ) {
-				$gl_key = implode( '/', array( $gl_style, $gl_color, sanitize_title( $gl_size ) ) );
+				$gl_key = implode( '/', array( $gl_tee ? '' : $gl_style, $gl_color, sanitize_title( $gl_size ) ) );
 				$gl_expected[ $gl_key ] = wc_format_decimal( $gl_spec['price'] + ( $gl_spec['size_extra'][ $gl_size ] ?? 0 ), 2 );
 			}
 		}
@@ -149,6 +153,9 @@ foreach ( $gl_catalog['designs'] as $gl_design ) {
 			continue;
 		}
 		$gl_options = $gl_variation->get_attributes();
+		if ( $gl_tee ) {
+			gl_demo_expect( 2 === count( $gl_options ) && isset( $gl_options['pa_color'], $gl_options['pa_size'] ), 'Tee variations must match the two visible options.' );
+		}
 		$gl_key = implode( '/', array( $gl_options['pa_style'] ?? '', $gl_options['pa_color'] ?? 'artwork', $gl_options['pa_size'] ?? '' ) );
 		gl_demo_expect( isset( $gl_expected[ $gl_key ] ) && ! isset( $gl_seen[ $gl_key ] ), 'Invalid or duplicate variation: ' . $gl_key );
 		gl_demo_expect( $gl_expected[ $gl_key ] === wc_format_decimal( $gl_variation->get_regular_price(), 2 ) && wp_attachment_is_image( $gl_variation->get_image_id() ), 'Wrong price or image: ' . $gl_key );
@@ -226,7 +233,7 @@ gl_demo_expect(
 );
 WP_CLI::log( 'Details & Care rendered the product description gallery exactly once.' );
 
-foreach ( array( 'footer', 'mega-apparel', 'mega-wall-art', 'pdp-story', 'pdp-layout', 'marketplace-layout', 'page-404', 'bag-empty' ) as $gl_slug ) {
+foreach ( array( 'footer', 'mega-apparel', 'mega-wall-art', 'pdp-story', 'pdp-layout', 'marketplace-layout', 'tee-layout', 'page-404', 'bag-empty' ) as $gl_slug ) {
 	$gl_block = get_page_by_path( $gl_slug, OBJECT, 'blocks' );
 	gl_demo_expect( $gl_block && 'publish' === $gl_block->post_status && str_contains( $gl_block->post_content, '[section' ) && ! str_contains( $gl_block->post_content, '{{' ), 'Invalid UX Block: ' . $gl_slug );
 	if ( in_array( $gl_slug, array( 'footer', 'page-404' ), true ) ) {
@@ -252,7 +259,35 @@ foreach ( array( 'footer', 'mega-apparel', 'mega-wall-art', 'pdp-story', 'pdp-la
 			}
 		}
 	}
+	if ( 'tee-layout' === $gl_slug ) {
+		$gl_tee_id = $gl_block->ID;
+		if ( get_post_meta( $gl_tee_id, '_gl_seed_hash', true ) === md5( $gl_block->post_content ) ) {
+			$gl_cursor = -1;
+			foreach ( array( 'ux_product_gallery', 'ux_product_title', 'ux_product_price', 'ux_product_add_to_cart', 'gl_tee_shipping', 'gl_tee_description', 'gl_tee_share', 'gl_tee_trust' ) as $gl_tag ) {
+				$gl_index = strpos( $gl_block->post_content, '[' . $gl_tag );
+				gl_demo_expect( shortcode_exists( $gl_tag ) && false !== $gl_index && $gl_index > $gl_cursor, 'Missing or misplaced Tee layout element: ' . $gl_tag );
+				$gl_cursor = $gl_index;
+			}
+		}
+	}
 }
+$gl_demo_tee = get_page_by_path( 'little-orbit-tee', OBJECT, 'product' );
+gl_demo_expect( $gl_demo_tee && metadata_exists( 'post', $gl_demo_tee->ID, '_gl_pdp_layout_seeded' ), 'Missing Tee layout seed state.' );
+$gl_old_product = $GLOBALS['product'] ?? null;
+$GLOBALS['product'] = wc_get_product( $gl_demo_tee->ID );
+if ( $gl_tee_id === (int) flatsome_get_single_product_block( $GLOBALS['product'] ) ) {
+	gl_demo_expect( $gl_tee_id === (int) ( flatsome_product_block( $gl_demo_tee->ID )['id'] ?? 0 ), 'Flatsome did not resolve the Tee product layout.' );
+}
+gl_demo_expect( str_contains( gl_tee_description(), 'bright planet' ), 'Tee description must display product copy.' );
+$gl_share = new WP_HTML_Tag_Processor( gl_tee_share() );
+foreach ( array( 'https://www.facebook.com/', 'https://pinterest.com/', 'https://www.reddit.com/', 'https://bsky.app/', 'https://www.threads.net/', 'mailto:' ) as $gl_share_prefix ) {
+	gl_demo_expect( $gl_share->next_tag( 'A' ) && str_starts_with( $gl_share->get_attribute( 'href' ), $gl_share_prefix ) && $gl_share->get_attribute( 'aria-label' ), 'Missing accessible Tee share destination: ' . $gl_share_prefix );
+}
+gl_demo_expect( $gl_share->next_tag( 'BUTTON' ) && get_permalink( $gl_demo_tee->ID ) === $gl_share->get_attribute( 'data-copy-link' ), 'Copy link needs the canonical product URL.' );
+gl_demo_expect( str_contains( gl_tee_region_text( 'CA' ), 'Canada' ) && '' === gl_tee_region_text( '' ) && '' === gl_tee_region_text( 'ZZ' ), 'Region labels require a known country name.' );
+$GLOBALS['product'] = new WC_Product_Simple();
+gl_demo_expect( '' === gl_tee_description() && '' === gl_tee_share(), 'Empty product content must not render Tee description or share wrappers.' );
+$GLOBALS['product'] = $gl_old_product;
 $gl_tote = get_page_by_path( 'market-loop-tote', OBJECT, 'product' );
 gl_demo_expect( $gl_tote && metadata_exists( 'post', $gl_tote->ID, '_gl_pdp_layout_seeded' ), 'Missing Marketplace layout seed state: market-loop-tote' );
 $gl_previous_product = $GLOBALS['product'] ?? null;
