@@ -199,7 +199,7 @@ function gl_market_elements() {
 }
 
 foreach ( gl_market_elements() as $gl_market_tag => $gl_market_label ) {
-	add_shortcode( $gl_market_tag, $gl_market_tag );
+	add_shortcode( $gl_market_tag, 'gl_market_reviews' === $gl_market_tag ? 'gl_pdp_reviews' : $gl_market_tag );
 }
 add_action( 'ux_builder_setup', static function () {
 	foreach ( gl_market_elements() as $tag => $label ) {

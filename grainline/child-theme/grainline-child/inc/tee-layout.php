@@ -173,14 +173,6 @@ function gl_tee_related( $atts ) {
 	}
 }
 
-function gl_tee_reviews() {
-	global $product;
-	if ( ! $product instanceof WC_Product || ! comments_open( $product->get_id() ) || post_password_required( $product->get_id() ) ) {
-		return '';
-	}
-	return gl_pdp_reviews();
-}
-
 function gl_tee_elements() {
 	return array(
 		'gl_tee_shipping'    => array( __( 'Tee Shipping & Guarantee', 'grainline' ), gl_tee_shipping_copy() ),
@@ -193,7 +185,7 @@ function gl_tee_elements() {
 }
 
 foreach ( gl_tee_elements() as $gl_tee_tag => $gl_tee_element ) {
-	add_shortcode( $gl_tee_tag, $gl_tee_tag );
+	add_shortcode( $gl_tee_tag, 'gl_tee_reviews' === $gl_tee_tag ? 'gl_pdp_reviews' : $gl_tee_tag );
 }
 
 add_action(

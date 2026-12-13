@@ -299,19 +299,24 @@ gl_demo_expect( $gl_share->next_tag( 'BUTTON' ) && get_permalink( $gl_demo_tee->
 gl_demo_expect( str_contains( gl_tee_region_text( 'CA' ), 'Canada' ) && '' === gl_tee_region_text( '' ) && '' === gl_tee_region_text( 'ZZ' ), 'Region labels require a known country name.' );
 $GLOBALS['product'] = new WC_Product_Simple();
 gl_demo_expect( '' === gl_tee_description() && '' === gl_tee_share(), 'Empty product content must not render Tee description or share wrappers.' );
-gl_demo_expect( '' === gl_tee_reviews() && '' === gl_tee_related( array() ), 'Tee reviews and recommendations must not render outside a product.' );
+gl_demo_expect( '' === do_shortcode( '[gl_tee_reviews]' ) && '' === do_shortcode( '[gl_market_reviews]' ) && '' === gl_tee_related( array() ), 'Product reviews and Tee recommendations must not render outside a product.' );
 $GLOBALS['product'] = $gl_old_product;
 $gl_tee_samples = get_comments( array( 'post_id' => $gl_demo_tee->ID, 'type' => 'review', 'status' => 'approve', 'meta_key' => '_gl_tee_demo_review' ) );
 gl_demo_expect( '' === gl_sample_review_list( $gl_demo_tee->ID ), 'Tee demo reviews should not be duplicated in the separate sample panel.' );
 if ( in_array( wp_parse_url( home_url(), PHP_URL_HOST ), array( 'localhost', '127.0.0.1', '[::1]' ), true ) ) {
 	$gl_tee_sample_ratings = array_map( static fn( $review ) => (int) get_comment_meta( $review->comment_ID, 'rating', true ), $gl_tee_samples );
 	sort( $gl_tee_sample_ratings );
-	gl_demo_expect( array( 3, 3, 4, 4, 5, 5, 5, 5 ) === $gl_tee_sample_ratings, 'Tee previews must have eight approved WooCommerce sample reviews.' );
-	gl_demo_expect( wc_get_product( $gl_demo_tee->ID )->get_review_count() >= 8, 'WooCommerce must count the seeded Tee reviews.' );
-	WP_CLI::log( 'Tee demo has eight approved native reviews with mixed ratings.' );
+	gl_demo_expect( array( 1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5, 5 ) === $gl_tee_sample_ratings, 'Tee previews must have twelve approved WooCommerce sample reviews.' );
+	gl_demo_expect( wc_get_product( $gl_demo_tee->ID )->get_review_count() >= 12, 'WooCommerce must count the seeded Tee reviews.' );
+	$gl_insights = gl_product_review_insights( $gl_tee_samples );
+	gl_demo_expect( 11 === $gl_insights['answered'] && 8 === $gl_insights['recommend'], 'Tee recommendations must count both answers and skip the unanswered fixture.' );
+	gl_demo_expect( $gl_insights['favorable']['rating'] >= 4 && $gl_insights['critical']['rating'] <= 3, 'Helpful cards must select from their respective rating groups.' );
+	WP_CLI::log( 'Tee demo has twelve native reviews, recommendations and helpful fixtures.' );
 } else {
 	gl_demo_expect( ! $gl_tee_samples, 'Tee sample reviews must never be seeded on the public storefront.' );
 }
+$gl_review_empty = gl_product_review_insights( array() );
+gl_demo_expect( 0 === $gl_review_empty['answered'] && ! $gl_review_empty['favorable'] && ! $gl_review_empty['critical'], 'No reviews must not generate recommendations or helpful cards.' );
 $gl_tote = get_page_by_path( 'market-loop-tote', OBJECT, 'product' );
 gl_demo_expect( $gl_tote && metadata_exists( 'post', $gl_tote->ID, '_gl_pdp_layout_seeded' ), 'Missing Marketplace layout seed state: market-loop-tote' );
 $gl_previous_product = $GLOBALS['product'] ?? null;

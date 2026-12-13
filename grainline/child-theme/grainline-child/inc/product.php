@@ -296,20 +296,3 @@ function gl_product_story() {
 		echo '<div class="gl-product-story">' . do_shortcode( '[block id="' . (int) $block->ID . '"]' ) . '</div>';
 	}
 }
-
-function gl_product_reviews() {
-	global $product;
-	if ( ! $product instanceof WC_Product || ! comments_open() ) {
-		return;
-	}
-	$rating  = (float) $product->get_average_rating();
-	$reviews = (int) $product->get_review_count();
-	echo '<section class="gl-reviews" id="gl-reviews">';
-	echo '<header class="gl-reviews__summary"><h2>' . esc_html__( 'Reviews', 'grainline' ) . '</h2>';
-	if ( $reviews ) {
-		echo '<div class="gl-reviews__score"><strong>' . esc_html( number_format_i18n( $rating, 1 ) ) . '</strong><div>' . wc_get_rating_html( $rating, $reviews ) . '<span>' . esc_html( sprintf( /* translators: %s: review count. */ _n( '%s review', '%s reviews', $reviews, 'grainline' ), number_format_i18n( $reviews ) ) ) . '</span></div></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-	}
-	echo '</header>';
-	comments_template();
-	echo '</section>';
-}

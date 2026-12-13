@@ -566,19 +566,30 @@ if ( in_array( wp_parse_url( home_url(), PHP_URL_HOST ), array( 'localhost', '12
 		WP_CLI::error( 'Missing the Little Orbit Kids Tee for demo reviews.' );
 	}
 	$gl_tee_reviews = array(
-		array( 'Casey M.', 5, 'Bright print and a soft feel.', '2026-11-24' ),
-		array( 'Jordan P.', 4, 'The size guide helped us pick the right fit. There is a little room to grow without the tee looking oversized.', '2026-11-20' ),
-		array( 'Ellis R.', 5, 'The planet print is a big hit in our house.', '2026-11-18' ),
-		array( 'Avery K.', 3, 'Nice design, but the sleeves fit closer than we expected.', '2026-11-12' ),
-		array( 'Sam D.', 5, 'We picked this as a birthday gift for a space fan. The colors look cheerful in person, and the tee was comfortable enough to wear the rest of the day.', '2026-11-06' ),
-		array( 'Taylor L.', 4, 'The print looks sharp. I would go up a size for a looser fit.', '2026-10-30' ),
-		array( 'Riley B.', 3, 'Good everyday tee; the fabric is lighter than I expected.', '2026-10-23' ),
-		array( 'Morgan S.', 5, 'Easy to pair with jeans, and the print still looks bright after a wash.', '2026-10-15' ),
+		array( 'Casey M.', 5, 'Bright print and a soft feel.', '2026-11-24', 'Soft everyday tee', 'yes', 3 ),
+		array( 'Jordan P.', 4, 'The size guide helped us pick the right fit. There is a little room to grow without the tee looking oversized.', '2026-11-20', 'A little room to grow', 'yes', 5 ),
+		array( 'Ellis R.', 5, 'The planet print is a big hit in our house.', '2026-11-18', 'A favorite print', 'yes', 2 ),
+		array( 'Avery K.', 3, 'Nice design, but the sleeves fit closer than we expected.', '2026-11-12', 'Close-fitting sleeves', 'no', 4 ),
+		array( 'Sam D.', 5, 'We picked this as a birthday gift for a space fan. The colors look cheerful in person, and the tee was comfortable enough to wear the rest of the day.', '2026-11-06', 'A hit with our space fan', 'yes', 8 ),
+		array( 'Taylor L.', 4, 'The print looks sharp. I would go up a size for a looser fit.', '2026-10-30', 'Sharp print', 'yes', 2 ),
+		array( 'Riley B.', 3, 'Good everyday tee; the fabric is lighter than I expected.', '2026-10-23', 'Lighter than expected', 'yes', 1 ),
+		array( 'Morgan S.', 5, 'Easy to pair with jeans, and the print still looks bright after a wash.', '2026-10-15', 'Bright after washing', 'yes', 3 ),
+		array( 'Drew C.', 2, 'The print looked great in the package, but the fit was shorter than we expected. We compared it with another tee after trying it on and would choose a different size next time.', '2026-10-09', 'Shorter than expected', 'no', 7 ),
+		array( 'Blair J.', 1, 'The fit did not work for us even after trying it with a different outfit.', '2026-10-04', 'Not the right fit', 'no', 3 ),
+		array( 'Devon H.', 4, 'The tee was comfortable for a full day at the museum.', '2026-09-29', 'Good for all-day wear', 'yes', 2 ),
+		array( 'Alex T.', 2, 'We liked the drawing but found the fabric too light for cooler days.', '2026-09-21', 'Too light for cool weather', '', 1 ),
 	);
 	$gl_seeded_reviews = get_comments( array( 'post_id' => $gl_tee_id, 'type' => 'review', 'status' => 'all', 'meta_key' => '_gl_tee_demo_review' ) );
-	$gl_seeded_dates = array_map( static fn( $review ) => get_comment_meta( $review->comment_ID, '_gl_tee_demo_review', true ), $gl_seeded_reviews );
-	foreach ( $gl_tee_reviews as list( $gl_author, $gl_rating, $gl_body, $gl_date ) ) {
-		if ( in_array( $gl_date, $gl_seeded_dates, true ) ) {
+	$gl_reviews_by_date = array();
+	foreach ( $gl_seeded_reviews as $gl_review ) {
+		$gl_reviews_by_date[ get_comment_meta( $gl_review->comment_ID, '_gl_tee_demo_review', true ) ] = $gl_review->comment_ID;
+	}
+	foreach ( $gl_tee_reviews as list( $gl_author, $gl_rating, $gl_body, $gl_date, $gl_title, $gl_recommend, $gl_helpful ) ) {
+		$gl_review_meta = array( '_gl_review_title' => $gl_title, '_gl_review_recommend' => $gl_recommend, '_gl_review_helpful' => $gl_helpful );
+		if ( isset( $gl_reviews_by_date[ $gl_date ] ) ) {
+			foreach ( $gl_review_meta as $gl_key => $gl_value ) {
+				add_comment_meta( $gl_reviews_by_date[ $gl_date ], $gl_key, wp_slash( $gl_value ), true );
+			}
 			continue;
 		}
 		$gl_datetime = $gl_date . ' 12:00:00';
@@ -590,7 +601,7 @@ if ( in_array( wp_parse_url( home_url(), PHP_URL_HOST ), array( 'localhost', '12
 			'comment_date_gmt' => get_gmt_from_date( $gl_datetime ),
 			'comment_type'     => 'review',
 			'comment_approved' => 1,
-			'comment_meta'     => array( 'rating' => $gl_rating, '_gl_tee_demo_review' => $gl_date ),
+			'comment_meta'     => array( 'rating' => $gl_rating, '_gl_tee_demo_review' => $gl_date ) + $gl_review_meta,
 		) ) ) ) {
 			WP_CLI::error( 'Could not seed the Tee demo review for ' . $gl_date );
 		}
