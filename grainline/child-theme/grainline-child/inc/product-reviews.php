@@ -2,7 +2,7 @@
 defined( 'ABSPATH' ) || exit;
 
 add_action( 'wp_enqueue_scripts', static function () {
-	if ( ! is_product() ) {
+	if ( ! function_exists( 'is_product' ) || ! is_product() ) {
 		return;
 	}
 	$style = '/assets/css/product-reviews.css';
@@ -20,6 +20,9 @@ function gl_product_review_helpful_count( $id ) {
 }
 
 function gl_product_review_vote() {
+	if ( ! class_exists( 'WooCommerce' ) ) {
+		wp_send_json_error( null, 404 );
+	}
 	$id = absint( is_scalar( $_POST['review'] ?? null ) ? $_POST['review'] : 0 );
 	$review = get_comment( $id );
 	if ( ! $id || ! $review || '1' !== $review->comment_approved || (int) $review->comment_parent
@@ -160,6 +163,9 @@ function gl_product_review_card( $item, $heading, $filter, $label ) {
 }
 
 function gl_product_review_summary( $product, $data, $insights ) {
+	if ( ! class_exists( 'WooCommerce' ) ) {
+		return;
+	}
 	$rating_enabled = wc_review_ratings_enabled();
 	$can_review = 'yes' !== get_option( 'woocommerce_review_rating_verification_required' ) || wc_customer_bought_product( '', get_current_user_id(), $product->get_id() );
 	$can_rate = $can_review && ( ! get_option( 'comment_registration' ) || is_user_logged_in() );
@@ -215,7 +221,7 @@ function gl_product_review_summary( $product, $data, $insights ) {
 function gl_product_reviews() {
 	global $product;
 	static $shown = array();
-	if ( ! $product instanceof WC_Product || ! $product->get_id() || ! wc_reviews_enabled() ) {
+	if ( ! class_exists( 'WooCommerce' ) || ! $product instanceof WC_Product || ! $product->get_id() || ! wc_reviews_enabled() ) {
 		return;
 	}
 	$id = $product->get_id();
