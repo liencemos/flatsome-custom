@@ -1,0 +1,7 @@
+[section class="gl-home-section gl-empty" padding="0px"]
+[row style="small" v_align="middle"]
+[col span="12" span__sm="12"]
+<p class="gl-kicker">404 / OFF THE TRAIL</p><h1>We couldn’t find that page.</h1><p>Get back on track and browse the first drop.</p>[button text="Back to the shop" link="{{url:/shop/}}" class="gl-action"]
+[/col]
+[/row]
+[/section]

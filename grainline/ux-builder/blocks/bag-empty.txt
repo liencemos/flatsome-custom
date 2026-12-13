@@ -1,0 +1,7 @@
+[section class="gl-home-section gl-empty" padding="0px"]
+[row style="small" v_align="middle"]
+[col span="12" span__sm="12"]
+<h2>Your bag is empty.</h2><p>Find a design you’d like to take home.</p>[button text="Browse the shop" link="{{url:/shop/}}" class="gl-action"]
+[/col]
+[/row]
+[/section]
