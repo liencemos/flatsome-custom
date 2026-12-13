@@ -28,7 +28,7 @@
 		if (jump && active) panel.querySelector('.gl-review-feedback').focus();
 	}
 
-	const storageKey = button => 'gl_review_vote_' + button.dataset.reviewVote;
+	const storageKey = button => 'gl_review_vote_' + (panel.dataset.reviewVoter || 'guest') + '_' + button.dataset.reviewVote;
 	for (const button of panel.querySelectorAll('[data-review-vote]')) {
 		try {
 			if (localStorage.getItem(storageKey(button))) button.setAttribute('aria-pressed', 'true');
