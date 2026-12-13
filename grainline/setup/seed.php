@@ -385,10 +385,10 @@ foreach ( $gl_catalog['designs'] as $gl_index => $gl_item ) {
 	if ( array( 'artwork' ) === array_values( array_unique( $gl_options['color'] ) ) ) {
 		$gl_dimensions = array( 'style', 'size' );
 	}
-	if ( 'tee-layout' === ( $gl_item['layout'] ?? '' ) && 1 === count( $gl_style_slugs ) ) {
-		$gl_dimensions = array( 'color', 'size' );
-	}
 	$gl_variation_keys = array_intersect_key( $gl_tax, array_flip( $gl_dimensions ) );
+	if ( 'tee-layout' === ( $gl_item['layout'] ?? '' ) && 1 === count( $gl_style_slugs ) ) {
+		unset( $gl_variation_keys['style'] );
+	}
 	$gl_attributes = array();
 	foreach ( $gl_dimensions as $gl_position => $gl_key ) {
 		$gl_attribute = new WC_Product_Attribute();
@@ -397,7 +397,7 @@ foreach ( $gl_catalog['designs'] as $gl_index => $gl_item ) {
 		$gl_attribute->set_options( array_map( function ( $slug ) use ( $gl_tax, $gl_key ) { return (int) get_term_by( 'slug', $slug, $gl_tax[ $gl_key ] )->term_id; }, array_values( array_unique( $gl_options[ $gl_key ] ) ) ) );
 		$gl_attribute->set_position( $gl_position );
 		$gl_attribute->set_visible( true );
-		$gl_attribute->set_variation( true );
+		$gl_attribute->set_variation( isset( $gl_variation_keys[ $gl_key ] ) );
 		$gl_attributes[] = $gl_attribute;
 	}
 	$gl_default = $gl_item['slug'] . '-' . $gl_item['default'][0] . '-' . $gl_item['default'][1] . '.webp';

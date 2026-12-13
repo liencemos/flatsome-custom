@@ -133,6 +133,8 @@ foreach ( $gl_catalog['designs'] as $gl_design ) {
 	$gl_tee = 'tee-layout' === ( $gl_design['layout'] ?? '' );
 	if ( $gl_tee ) {
 		gl_demo_expect( array( 'pa_color', 'pa_size' ) === array_keys( $gl_product->get_variation_attributes() ), 'Tee demo must offer only Color and Size.' );
+		$gl_style_terms = wp_get_object_terms( $gl_product->get_id(), 'pa_style', array( 'fields' => 'slugs' ) );
+		gl_demo_expect( $gl_design['styles'] === $gl_style_terms, 'Tee demo must keep its Style taxonomy terms for layered navigation.' );
 	}
 	foreach ( $gl_design['styles'] as $gl_style ) {
 		$gl_spec = $gl_catalog['styles'][ $gl_style ];
