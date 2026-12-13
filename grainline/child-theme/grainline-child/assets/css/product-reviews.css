@@ -17,8 +17,8 @@
 .gl-review-stars--actions button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; cursor: pointer; }
 .gl-review-stars--actions button:is(:hover, :has(~ button:hover)),
 .gl-review-stars--actions:not(:has(button:hover)) button:is(:focus-visible, :has(~ button:focus-visible)) {
-	color: var(--gl-blue);
-	background: var(--gl-cream);
+	color: white;
+	background: var(--gl-blue);
 	border-color: var(--gl-blue);
 }
 .gl-review-stars--actions button:is(:hover, :has(~ button:hover)) svg,
