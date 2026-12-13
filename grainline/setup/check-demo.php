@@ -301,11 +301,16 @@ $GLOBALS['product'] = new WC_Product_Simple();
 gl_demo_expect( '' === gl_tee_description() && '' === gl_tee_share(), 'Empty product content must not render Tee description or share wrappers.' );
 gl_demo_expect( '' === gl_tee_reviews() && '' === gl_tee_related( array() ), 'Tee reviews and recommendations must not render outside a product.' );
 $GLOBALS['product'] = $gl_old_product;
+$gl_tee_samples = get_comments( array( 'post_id' => $gl_demo_tee->ID, 'type' => 'review', 'status' => 'approve', 'meta_key' => '_gl_tee_demo_review' ) );
+gl_demo_expect( '' === gl_sample_review_list( $gl_demo_tee->ID ), 'Tee demo reviews should not be duplicated in the separate sample panel.' );
 if ( in_array( wp_parse_url( home_url(), PHP_URL_HOST ), array( 'localhost', '127.0.0.1', '[::1]' ), true ) ) {
-	$gl_tee_samples = gl_sample_review_list( $gl_demo_tee->ID );
-	gl_demo_expect( 8 === substr_count( $gl_tee_samples, '<time ' ) && str_contains( $gl_tee_samples, 'not customer feedback' ), 'Tee previews must have eight dated and labeled sample reviews.' );
+	$gl_tee_sample_ratings = array_map( static fn( $review ) => (int) get_comment_meta( $review->comment_ID, 'rating', true ), $gl_tee_samples );
+	sort( $gl_tee_sample_ratings );
+	gl_demo_expect( array( 3, 3, 4, 4, 5, 5, 5, 5 ) === $gl_tee_sample_ratings, 'Tee previews must have eight approved WooCommerce sample reviews.' );
+	gl_demo_expect( wc_get_product( $gl_demo_tee->ID )->get_review_count() >= 8, 'WooCommerce must count the seeded Tee reviews.' );
+	WP_CLI::log( 'Tee demo has eight approved native reviews with mixed ratings.' );
 } else {
-	gl_demo_expect( empty( get_option( 'gl_demo_reviews' )[ $gl_demo_tee->ID ] ), 'Tee sample reviews must never be seeded on the public storefront.' );
+	gl_demo_expect( ! $gl_tee_samples, 'Tee sample reviews must never be seeded on the public storefront.' );
 }
 $gl_tote = get_page_by_path( 'market-loop-tote', OBJECT, 'product' );
 gl_demo_expect( $gl_tote && metadata_exists( 'post', $gl_tote->ID, '_gl_pdp_layout_seeded' ), 'Missing Marketplace layout seed state: market-loop-tote' );

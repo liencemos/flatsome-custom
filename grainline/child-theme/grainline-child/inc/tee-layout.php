@@ -178,7 +178,7 @@ function gl_tee_reviews() {
 	if ( ! $product instanceof WC_Product || ! comments_open( $product->get_id() ) || post_password_required( $product->get_id() ) ) {
 		return '';
 	}
-	return gl_pdp_reviews() . gl_sample_review_list( $product->get_id() );
+	return gl_pdp_reviews();
 }
 
 function gl_tee_elements() {

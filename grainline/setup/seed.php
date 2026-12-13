@@ -561,7 +561,11 @@ $gl_review_fixtures = array(
 	'soft-signal-pillow' => array( array( 'Taylor F.', 4, 'The cover adds a nice color accent to the sofa.' ), array( 'Noel A.', 5, 'The stitching looks neat, even around the zipper.' ), array( 'Devon I.', 3, 'Good color, but I prefer a firmer pillow.' ) ),
 );
 if ( in_array( wp_parse_url( home_url(), PHP_URL_HOST ), array( 'localhost', '127.0.0.1', '[::1]' ), true ) ) {
-	$gl_review_fixtures['little-orbit-tee'] = array(
+	$gl_tee_id = wc_get_product_id_by_sku( 'GL-LITTLE-ORBIT-TEE' );
+	if ( ! $gl_tee_id ) {
+		WP_CLI::error( 'Missing the Little Orbit Kids Tee for demo reviews.' );
+	}
+	$gl_tee_reviews = array(
 		array( 'Casey M.', 5, 'Bright print and a soft feel.', '2026-11-24' ),
 		array( 'Jordan P.', 4, 'The size guide helped us pick the right fit. There is a little room to grow without the tee looking oversized.', '2026-11-20' ),
 		array( 'Ellis R.', 5, 'The planet print is a big hit in our house.', '2026-11-18' ),
@@ -571,6 +575,27 @@ if ( in_array( wp_parse_url( home_url(), PHP_URL_HOST ), array( 'localhost', '12
 		array( 'Riley B.', 3, 'Good everyday tee; the fabric is lighter than I expected.', '2026-10-23' ),
 		array( 'Morgan S.', 5, 'Easy to pair with jeans, and the print still looks bright after a wash.', '2026-10-15' ),
 	);
+	$gl_seeded_reviews = get_comments( array( 'post_id' => $gl_tee_id, 'type' => 'review', 'status' => 'all', 'meta_key' => '_gl_tee_demo_review' ) );
+	$gl_seeded_dates = array_map( static fn( $review ) => get_comment_meta( $review->comment_ID, '_gl_tee_demo_review', true ), $gl_seeded_reviews );
+	foreach ( $gl_tee_reviews as list( $gl_author, $gl_rating, $gl_body, $gl_date ) ) {
+		if ( in_array( $gl_date, $gl_seeded_dates, true ) ) {
+			continue;
+		}
+		$gl_datetime = $gl_date . ' 12:00:00';
+		if ( ! wp_insert_comment( wp_slash( array(
+			'comment_post_ID'  => $gl_tee_id,
+			'comment_author'   => $gl_author,
+			'comment_content'  => $gl_body,
+			'comment_date'     => $gl_datetime,
+			'comment_date_gmt' => get_gmt_from_date( $gl_datetime ),
+			'comment_type'     => 'review',
+			'comment_approved' => 1,
+			'comment_meta'     => array( 'rating' => $gl_rating, '_gl_tee_demo_review' => $gl_date ),
+		) ) ) ) {
+			WP_CLI::error( 'Could not seed the Tee demo review for ' . $gl_date );
+		}
+	}
+	WC_Comments::clear_transients( $gl_tee_id );
 }
 $gl_hat_reviews = array(
 	array( array( 'Adrian T.', 5, 'The cap adjusts easily and the lettering is tidy.' ), array( 'Reese O.', 4, 'Nice stitching; the crown sits a little high on me.' ), array( 'Parker Z.', 3, 'The brim was stiffer than I expected.' ) ),
