@@ -2,7 +2,7 @@
 defined( 'ABSPATH' ) || exit;
 
 function gl_clear_store_reviews() {
-	delete_transient( 'gl_store_reviews' );
+	delete_transient( 'gl_store_reviews_v2' );
 }
 
 foreach ( array( 'wp_insert_comment', 'edit_comment', 'transition_comment_status', 'deleted_comment', 'transition_post_status', 'deleted_post' ) as $gl_review_hook ) {
@@ -10,7 +10,7 @@ foreach ( array( 'wp_insert_comment', 'edit_comment', 'transition_comment_status
 }
 foreach ( array( 'added_comment_meta', 'updated_comment_meta', 'deleted_comment_meta' ) as $gl_review_hook ) {
 	add_action( $gl_review_hook, static function ( $meta_id, $comment_id, $key ) {
-		if ( 'rating' === $key ) {
+		if ( 'rating' === $key || '_gl_tee_demo_review' === $key ) {
 			gl_clear_store_reviews();
 		}
 	}, 10, 3 );
@@ -21,7 +21,10 @@ function gl_review_scope( $product_id = 0 ) {
 	return "FROM {$wpdb->comments} c JOIN {$wpdb->posts} p ON p.ID = c.comment_post_ID
 		WHERE c.comment_approved = '1' AND c.comment_parent = 0 AND c.comment_type IN ('review', '', 'comment')
 		  AND p.post_type = 'product' AND p.post_status = 'publish' AND p.post_password = ''"
-		. ( $product_id ? $wpdb->prepare( ' AND p.ID = %d', $product_id ) : '' );
+		. ( $product_id ? $wpdb->prepare( ' AND p.ID = %d', $product_id ) : " AND NOT EXISTS (
+			SELECT 1 FROM {$wpdb->commentmeta} sample
+			WHERE sample.comment_id = c.comment_ID AND sample.meta_key = '_gl_tee_demo_review'
+		)" );
 }
 
 function gl_review_numbers( $product_id = 0 ) {
@@ -58,11 +61,11 @@ function gl_review_ids( $product_id, $sort, $limit, $offset = 0 ) {
 }
 
 function gl_store_review_data() {
-	$data = get_transient( 'gl_store_reviews' );
+	$data = get_transient( 'gl_store_reviews_v2' );
 	if ( false === $data ) {
 		$data = gl_review_numbers();
 		$data['latest'] = gl_review_ids( 0, 'newest', 5 );
-		set_transient( 'gl_store_reviews', $data, HOUR_IN_SECONDS );
+		set_transient( 'gl_store_reviews_v2', $data, HOUR_IN_SECONDS );
 	}
 	return $data;
 }

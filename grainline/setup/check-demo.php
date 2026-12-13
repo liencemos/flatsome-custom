@@ -337,6 +337,12 @@ if ( $gl_market_id === (int) $gl_saved ) {
 }
 $gl_metrics = gl_store_review_data();
 gl_demo_expect( 5 === count( $gl_metrics['histogram'] ) && $gl_metrics['rated'] === array_sum( $gl_metrics['histogram'] ), 'Storewide review histogram does not reconcile.' );
+if ( $gl_tee_samples ) {
+	$gl_sample_ids = wp_list_pluck( $gl_tee_samples, 'comment_ID' );
+	$gl_store_ids = gl_review_ids( 0, 'newest', $gl_metrics['count'] + count( $gl_sample_ids ) );
+	gl_demo_expect( count( $gl_store_ids ) === $gl_metrics['count'] && ! array_intersect( $gl_sample_ids, $gl_store_ids ), 'Storewide review totals must exclude the native Tee samples.' );
+	gl_demo_expect( ! array_intersect( $gl_sample_ids, $gl_metrics['latest'] ), 'Storewide latest reviews must exclude the native Tee samples.' );
+}
 gl_demo_expect( ! empty( get_option( 'gl_demo_reviews' )[ $gl_tote->ID ] ) && str_contains( gl_sample_review_list( $gl_tote->ID ), 'not customer feedback' ), 'Sample review fixtures must be separate and labeled.' );
 gl_demo_expect( '' === gl_sample_review_list( PHP_INT_MAX ), 'Products without sample reviews should not show a sample panel.' );
 WP_CLI::log( 'Marketplace elements, review statistics and sample review labels verified.' );
