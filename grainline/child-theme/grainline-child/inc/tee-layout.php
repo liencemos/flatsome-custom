@@ -152,12 +152,43 @@ function gl_tee_trust( $atts ) {
 	return $html ? '<ul class="gl-tee-trust">' . $html . '</ul>' : '';
 }
 
+function gl_tee_related_options() {
+	return array( 'heading' => __( 'YOU MAY ALSO LIKE', 'grainline' ) );
+}
+
+function gl_tee_related( $atts ) {
+	if ( ! is_product() ) {
+		return '';
+	}
+	$atts = shortcode_atts( gl_tee_related_options(), $atts, 'gl_tee_related' );
+	$heading = static fn() => $atts['heading'];
+	$style = static fn() => 'slider';
+	add_filter( 'woocommerce_product_related_products_heading', $heading );
+	add_filter( 'theme_mod_related_products', $style );
+	try {
+		return gl_pdp_capture( 'woocommerce_output_related_products' );
+	} finally {
+		remove_filter( 'woocommerce_product_related_products_heading', $heading );
+		remove_filter( 'theme_mod_related_products', $style );
+	}
+}
+
+function gl_tee_reviews() {
+	global $product;
+	if ( ! $product instanceof WC_Product || ! comments_open( $product->get_id() ) || post_password_required( $product->get_id() ) ) {
+		return '';
+	}
+	return gl_pdp_reviews() . gl_sample_review_list( $product->get_id() );
+}
+
 function gl_tee_elements() {
 	return array(
 		'gl_tee_shipping'    => array( __( 'Tee Shipping & Guarantee', 'grainline' ), gl_tee_shipping_copy() ),
 		'gl_tee_description' => array( __( 'Tee Product Description', 'grainline' ), array() ),
 		'gl_tee_share'       => array( __( 'Tee Product Share', 'grainline' ), array() ),
 		'gl_tee_trust'       => array( __( 'Tee Trust Badges', 'grainline' ), array( 'returns' => __( 'Easy returns', 'grainline' ), 'shield' => __( 'Secure checkout', 'grainline' ) ) ),
+		'gl_tee_related'     => array( __( 'Tee Related Products', 'grainline' ), gl_tee_related_options() ),
+		'gl_tee_reviews'     => array( __( 'Tee Product Reviews', 'grainline' ), array() ),
 	);
 }
 

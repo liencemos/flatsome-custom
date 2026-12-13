@@ -265,7 +265,7 @@ foreach ( array( 'footer', 'mega-apparel', 'mega-wall-art', 'pdp-story', 'pdp-la
 		$gl_tee_id = $gl_block->ID;
 		if ( get_post_meta( $gl_tee_id, '_gl_seed_hash', true ) === md5( $gl_block->post_content ) ) {
 			$gl_cursor = -1;
-			foreach ( array( 'ux_product_gallery', 'ux_product_title', 'ux_product_price', 'ux_product_add_to_cart', 'gl_tee_shipping', 'gl_tee_description', 'gl_tee_share', 'gl_tee_trust' ) as $gl_tag ) {
+			foreach ( array( 'ux_product_gallery', 'ux_product_title', 'ux_product_price', 'ux_product_add_to_cart', 'gl_tee_shipping', 'gl_tee_description', 'gl_tee_share', 'gl_tee_trust', 'gl_tee_related', 'gl_tee_reviews' ) as $gl_tag ) {
 				$gl_index = strpos( $gl_block->post_content, '[' . $gl_tag );
 				gl_demo_expect( shortcode_exists( $gl_tag ) && false !== $gl_index && $gl_index > $gl_cursor, 'Missing or misplaced Tee layout element: ' . $gl_tag );
 				$gl_cursor = $gl_index;
@@ -299,7 +299,14 @@ gl_demo_expect( $gl_share->next_tag( 'BUTTON' ) && get_permalink( $gl_demo_tee->
 gl_demo_expect( str_contains( gl_tee_region_text( 'CA' ), 'Canada' ) && '' === gl_tee_region_text( '' ) && '' === gl_tee_region_text( 'ZZ' ), 'Region labels require a known country name.' );
 $GLOBALS['product'] = new WC_Product_Simple();
 gl_demo_expect( '' === gl_tee_description() && '' === gl_tee_share(), 'Empty product content must not render Tee description or share wrappers.' );
+gl_demo_expect( '' === gl_tee_reviews() && '' === gl_tee_related( array() ), 'Tee reviews and recommendations must not render outside a product.' );
 $GLOBALS['product'] = $gl_old_product;
+if ( in_array( wp_parse_url( home_url(), PHP_URL_HOST ), array( 'localhost', '127.0.0.1', '[::1]' ), true ) ) {
+	$gl_tee_samples = gl_sample_review_list( $gl_demo_tee->ID );
+	gl_demo_expect( 8 === substr_count( $gl_tee_samples, '<time ' ) && str_contains( $gl_tee_samples, 'not customer feedback' ), 'Tee previews must have eight dated and labeled sample reviews.' );
+} else {
+	gl_demo_expect( empty( get_option( 'gl_demo_reviews' )[ $gl_demo_tee->ID ] ), 'Tee sample reviews must never be seeded on the public storefront.' );
+}
 $gl_tote = get_page_by_path( 'market-loop-tote', OBJECT, 'product' );
 gl_demo_expect( $gl_tote && metadata_exists( 'post', $gl_tote->ID, '_gl_pdp_layout_seeded' ), 'Missing Marketplace layout seed state: market-loop-tote' );
 $gl_previous_product = $GLOBALS['product'] ?? null;

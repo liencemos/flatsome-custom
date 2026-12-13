@@ -154,8 +154,13 @@ function gl_sample_review_list( $product_id = 0 ) {
 		return '';
 	}
 	$html = '<details class="gl-sample-reviews"><summary>' . esc_html__( 'Sample reviews · not customer feedback', 'grainline' ) . '</summary><ul class="gl-review-list">';
-	foreach ( $samples as list( $author, $rating, $body ) ) {
-		$html .= '<li>' . wc_get_rating_html( $rating ) . '<strong>' . esc_html( $author ) . '</strong><p>' . esc_html( $body ) . '</p></li>';
+	foreach ( $samples as $sample ) {
+		list( $author, $rating, $body ) = $sample;
+		$html .= '<li>' . wc_get_rating_html( $rating ) . '<strong>' . esc_html( $author ) . '</strong>';
+		if ( isset( $sample[3] ) ) {
+			$html .= ' <time datetime="' . esc_attr( $sample[3] ) . '">' . esc_html( mysql2date( get_option( 'date_format' ), $sample[3] ) ) . '</time>';
+		}
+		$html .= '<p>' . esc_html( $body ) . '</p></li>';
 	}
 	return $html . '</ul></details>';
 }

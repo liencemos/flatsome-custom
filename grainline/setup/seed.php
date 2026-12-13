@@ -560,6 +560,18 @@ $gl_review_fixtures = array(
 	'high-desert-print' => array( array( 'Morgan S.', 5, 'The colors suit a room with warm light.' ), array( 'Marin V.', 4, 'The paper feels nice; check your frame size before ordering.' ), array( 'Quinn J.', 2, 'The colors did not suit the wall I had in mind.' ) ),
 	'soft-signal-pillow' => array( array( 'Taylor F.', 4, 'The cover adds a nice color accent to the sofa.' ), array( 'Noel A.', 5, 'The stitching looks neat, even around the zipper.' ), array( 'Devon I.', 3, 'Good color, but I prefer a firmer pillow.' ) ),
 );
+if ( in_array( wp_parse_url( home_url(), PHP_URL_HOST ), array( 'localhost', '127.0.0.1', '[::1]' ), true ) ) {
+	$gl_review_fixtures['little-orbit-tee'] = array(
+		array( 'Casey M.', 5, 'Bright print and a soft feel.', '2026-11-24' ),
+		array( 'Jordan P.', 4, 'The size guide helped us pick the right fit. There is a little room to grow without the tee looking oversized.', '2026-11-20' ),
+		array( 'Ellis R.', 5, 'The planet print is a big hit in our house.', '2026-11-18' ),
+		array( 'Avery K.', 3, 'Nice design, but the sleeves fit closer than we expected.', '2026-11-12' ),
+		array( 'Sam D.', 5, 'We picked this as a birthday gift for a space fan. The colors look cheerful in person, and the tee was comfortable enough to wear the rest of the day.', '2026-11-06' ),
+		array( 'Taylor L.', 4, 'The print looks sharp. I would go up a size for a looser fit.', '2026-10-30' ),
+		array( 'Riley B.', 3, 'Good everyday tee; the fabric is lighter than I expected.', '2026-10-23' ),
+		array( 'Morgan S.', 5, 'Easy to pair with jeans, and the print still looks bright after a wash.', '2026-10-15' ),
+	);
+}
 $gl_hat_reviews = array(
 	array( array( 'Adrian T.', 5, 'The cap adjusts easily and the lettering is tidy.' ), array( 'Reese O.', 4, 'Nice stitching; the crown sits a little high on me.' ), array( 'Parker Z.', 3, 'The brim was stiffer than I expected.' ) ),
 	array( array( 'Blair E.', 5, 'The two-tone cap looks even better outdoors.' ), array( 'Hayden U.', 4, 'The adjustable strap was simple to use.' ), array( 'Sage Y.', 5, 'A good fit and a clear design.' ) ),
