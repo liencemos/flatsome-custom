@@ -107,8 +107,11 @@ function gl_tee_description() {
 	}
 	$short = trim( $product->get_short_description() );
 	$long = trim( $product->get_description() );
-	$paragraphs = array_filter( array_unique( array( $short, $long ) ), 'strlen' );
-	return $paragraphs ? '<div class="gl-tee-description">' . implode( '', array_map( static fn( $text ) => wpautop( wp_kses_post( $text ) ), $paragraphs ) ) . '</div>' : '';
+	$body = '' !== $short ? wp_kses_post( wpautop( $short ) ) : '';
+	if ( '' !== $long && $long !== $short ) {
+		$body .= apply_filters( 'the_content', $long );
+	}
+	return '' !== trim( $body ) ? '<div class="gl-tee-description">' . $body . '</div>' : '';
 }
 
 function gl_tee_share() {

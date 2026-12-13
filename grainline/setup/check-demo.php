@@ -281,6 +281,16 @@ if ( $gl_tee_id === (int) flatsome_get_single_product_block( $GLOBALS['product']
 	gl_demo_expect( $gl_tee_id === (int) ( flatsome_product_block( $gl_demo_tee->ID )['id'] ?? 0 ), 'Flatsome did not resolve the Tee product layout.' );
 }
 gl_demo_expect( str_contains( gl_tee_description(), 'bright planet' ), 'Tee description must display product copy.' );
+$gl_tee_product = $GLOBALS['product'];
+$GLOBALS['product'] = clone $gl_tee_product;
+$GLOBALS['product']->set_description( '[gallery ids="' . (int) $gl_tee_product->get_image_id() . '"]' );
+$gl_tee_copy = gl_tee_description();
+$GLOBALS['product'] = $gl_tee_product;
+gl_demo_expect(
+	1 === preg_match_all( '/class=[\'"]gallery\s/', $gl_tee_copy ) && ! str_contains( $gl_tee_copy, '[gallery' ) && str_contains( $gl_tee_copy, 'bright planet' ),
+	'Tee description must render the long-description gallery once alongside the short description.'
+);
+WP_CLI::log( 'Tee description rendered the product gallery exactly once.' );
 $gl_share = new WP_HTML_Tag_Processor( gl_tee_share() );
 foreach ( array( 'https://www.facebook.com/', 'https://pinterest.com/', 'https://www.reddit.com/', 'https://bsky.app/', 'https://www.threads.net/', 'mailto:' ) as $gl_share_prefix ) {
 	gl_demo_expect( $gl_share->next_tag( 'A' ) && str_starts_with( $gl_share->get_attribute( 'href' ), $gl_share_prefix ) && $gl_share->get_attribute( 'aria-label' ), 'Missing accessible Tee share destination: ' . $gl_share_prefix );
