@@ -142,6 +142,20 @@
 		updateSummaryCard();
 	});
 
+	$form.on('checkout_place_order', function () {
+		if (currentStep() !== 'payment') {
+			$wrap.find('[data-step-pane="' + currentStep() + '"] .if-co-next-btn').first().trigger('click');
+			return false;
+		}
+	});
+
+	$form.on('keydown', 'input:not([type="submit"])', function (e) {
+		if (e.key === 'Enter' && currentStep() !== 'payment') {
+			e.preventDefault();
+			$wrap.find('[data-step-pane="' + currentStep() + '"] .if-co-next-btn').first().trigger('click');
+		}
+	});
+
 	// Inline Coupon Toggle & Apply
 	$(document.body).on('click', '.if-co-coupon-toggle', function () {
 		var $box = $('.if-co-coupon-box');
@@ -165,7 +179,8 @@
 			url: window.wc_checkout_params.wc_ajax_url.toString().replace('%%endpoint%%', 'apply_coupon'),
 			data: {
 				security: window.wc_checkout_params.apply_coupon_nonce,
-				coupon_code: code
+				coupon_code: code,
+				billing_email: $form.find('input[name="billing_email"]').val()
 			}
 		}).done(function (res) {
 			$notices.html(res);

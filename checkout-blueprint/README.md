@@ -61,3 +61,5 @@ See the complete working implementation in `inkfrog-shoptimizer/child-theme/inkf
 - `assets/css/inkfrog.css` (section `/* Modern Split-Screen Multi-Step Checkout */`)
 
 To adapt to a new storefront theme, copy these 4 files + the CSS section and remap the theme's CSS custom properties (background, tinted surface, ink, muted, border, accent CTA, body/label fonts, border-radius).
+
+Flatsome implementation: `inkfrog/child-theme/inkfrog-child/` (same 4 files, CSS section `Modern Split-Screen Multi-Step Checkout` in `assets/css/inkfrog.css`, which also hides Flatsome's `#header`, `#footer` and `.checkout-page-title`).
