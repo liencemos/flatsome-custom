@@ -43,6 +43,20 @@ body.if-palette-varsity .if-wish--card { background: rgba(255, 255, 255, .92); }
 body.if-palette-varsity .if-newsletter.is-error .if-newsletter__done, body.if-palette-varsity .if-basket__error { color: #eb0015; }
 body.if-palette-varsity .if-promo { background: #002060; }
 body.if-palette-varsity { --if-error: #eb0015; }
+body.if-fonts-etsy {
+	--if-body: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+	--if-label: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+body.if-fonts-etsy h1, body.if-fonts-etsy .heading-font,
+body.if-fonts-etsy .product-info .product-title,
+body.if-fonts-etsy .if-plp-head h1,
+body.if-fonts-etsy .if-heading--center h2,
+body.if-fonts-etsy .if-hero .text-box h1, body.if-fonts-etsy .if-hero .text-box h2 {
+	font-family: "Source Serif 4", Charter, "Charter Bitstream", Cambria, Georgia, serif;
+	font-weight: 400;
+	letter-spacing: -.04em;
+}
+body.if-fonts-etsy h2, body.if-fonts-etsy h3, body.if-fonts-etsy .section-title { letter-spacing: -.02em; }
 body.if-fonts-podezzy {
 	--if-body: "Onest", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
 	--if-label: "Recursive", "Helvetica Neue", Arial, sans-serif;

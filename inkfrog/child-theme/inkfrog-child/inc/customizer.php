@@ -13,8 +13,8 @@ function if_get_palette() {
 }
 
 function if_get_font_set() {
-	$set = get_theme_mod( 'if_font_set', 'podezzy' );
-	return in_array( $set, array( 'podezzy', 'classic' ), true ) ? $set : 'podezzy';
+	$set = get_theme_mod( 'if_font_set', 'etsy' );
+	return in_array( $set, array( 'etsy', 'podezzy', 'classic' ), true ) ? $set : 'etsy';
 }
 
 function if_get_label_font() {
@@ -63,10 +63,10 @@ add_action(
 		$wp_customize->add_setting(
 			'if_font_set',
 			array(
-				'default'           => 'podezzy',
+				'default'           => 'etsy',
 				'transport'         => 'postMessage',
 				'sanitize_callback' => function ( $val ) {
-					return in_array( $val, array( 'podezzy', 'classic' ), true ) ? $val : 'podezzy';
+					return in_array( $val, array( 'etsy', 'podezzy', 'classic' ), true ) ? $val : 'etsy';
 				},
 			)
 		);
@@ -78,7 +78,8 @@ add_action(
 				'section' => 'inkfrog_appearance',
 				'type'    => 'radio',
 				'choices' => array(
-					'podezzy' => __( 'Recursive + Onest + IBM Plex Mono — Podezzy (mặc định)', 'inkfrog' ),
+					'etsy'    => __( 'Source Serif 4 + Inter — kiểu Etsy (mặc định)', 'inkfrog' ),
+					'podezzy' => __( 'Recursive + Onest + IBM Plex Mono — Podezzy', 'inkfrog' ),
 					'classic' => __( 'Outfit + Saira Semi Condensed — Stacked', 'inkfrog' ),
 				),
 			)

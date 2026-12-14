@@ -9,6 +9,10 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		$if_families = array( 'IBM+Plex+Mono:wght@500;600;700' );
+		if ( 'etsy' === if_get_font_set() || is_customize_preview() ) {
+			$if_families[] = 'Inter:wght@400;500;600;700;800';
+			$if_families[] = 'Source+Serif+4:opsz,wght@8..60,300..700';
+		}
 		if ( 'podezzy' === if_get_font_set() || is_customize_preview() ) {
 			$if_families[] = 'Onest:wght@400;500;600;700';
 			$if_families[] = 'Recursive:wght,CASL@300..1000,0..1';
