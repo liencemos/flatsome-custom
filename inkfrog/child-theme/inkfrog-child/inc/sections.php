@@ -113,10 +113,12 @@ function if_newsletter_subscribe() {
 		);
 		$ip_key   = 'if_sub_' . md5( isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '' );
 		$count    = (int) get_transient( $ip_key );
-		if ( $existing ) {
-			$status = 'already';
-		} elseif ( $count >= 5 ) {
+		if ( $count >= 5 ) {
 			$status = 'limit';
+		} elseif ( $existing ) {
+			// Same reply as a new signup so the form cannot be used to check who is subscribed.
+			set_transient( $ip_key, $count + 1, 10 * MINUTE_IN_SECONDS );
+			$status = 'ok';
 		} else {
 			$id = wp_insert_post(
 				array(
