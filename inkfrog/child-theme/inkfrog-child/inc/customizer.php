@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 function if_get_palette() {
 	$palette = get_theme_mod( 'if_color_palette', 'stacked' );
-	return in_array( $palette, array( 'stacked', 'agronomy' ), true ) ? $palette : 'stacked';
+	return in_array( $palette, array( 'stacked', 'agronomy', 'varsity' ), true ) ? $palette : 'stacked';
 }
 
 function if_get_label_font() {
@@ -24,7 +24,7 @@ add_action(
 			'inkfrog_appearance',
 			array(
 				'title'       => __( 'Inkfrog: Bảng màu & Phong cách', 'inkfrog' ),
-				'description' => __( 'Chuyển nhanh bảng màu toàn trang giữa bản Kem/Cam (Stacked Store) và Trắng/Xanh (Agronomy Workshop).', 'inkfrog' ),
+				'description' => __( 'Chuyển nhanh bảng màu toàn trang giữa bản Kem/Cam (Stacked Store), Trắng/Xanh (Agronomy Workshop) và Trắng/Đen/Xanh Digital (Varsity).', 'inkfrog' ),
 				'priority'    => 25,
 			)
 		);
@@ -35,7 +35,7 @@ add_action(
 				'default'           => 'stacked',
 				'transport'         => 'postMessage',
 				'sanitize_callback' => function ( $val ) {
-					return in_array( $val, array( 'stacked', 'agronomy' ), true ) ? $val : 'stacked';
+					return in_array( $val, array( 'stacked', 'agronomy', 'varsity' ), true ) ? $val : 'stacked';
 				},
 			)
 		);
@@ -44,12 +44,13 @@ add_action(
 			'if_color_palette',
 			array(
 				'label'       => __( 'Bảng màu (Color Palette)', 'inkfrog' ),
-				'description' => __( 'Kem/Cam: #f5f0e4 · #ede2cc · #fc6b38 | Trắng/Xanh: #ffffff · #eeede8 · #0076ff', 'inkfrog' ),
+				'description' => __( 'Kem/Cam: #f5f0e4 · #ede2cc · #fc6b38 | Trắng/Xanh: #ffffff · #eeede8 · #0076ff | Varsity: #ffffff · #000000 · #0a6cff · #ffc71f', 'inkfrog' ),
 				'section'     => 'inkfrog_appearance',
 				'type'        => 'radio',
 				'choices'     => array(
 					'stacked'  => __( 'Kem / Cam — Stacked Store (mặc định)', 'inkfrog' ),
 					'agronomy' => __( 'Trắng / Xanh — Agronomy Workshop (tối giản)', 'inkfrog' ),
+					'varsity'  => __( 'Trắng / Đen / Xanh Digital — Varsity (viền đen, nhấn vàng)', 'inkfrog' ),
 				),
 			)
 		);

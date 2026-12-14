@@ -21,6 +21,27 @@ body.if-palette-agronomy {
 	--if-orange-hover: #005fd1;
 	--if-yellow: #eaf2ff;
 }
+/* Varsity: white page, black 1px lines, Digital Blue actions, School Bus Yellow highlights. */
+body.if-palette-varsity {
+	--if-bg: #ffffff;
+	--if-card: #f2f2f2;
+	--if-ink: #000000;
+	--if-muted: #4d4d4d;
+	--if-line: #000000;
+	--if-orange: #0a6cff;
+	--if-orange-hover: #002060;
+	--if-yellow: #ffc71f;
+	--if-cream: #ffffff;
+	--if-cream-2: #f4f2e7;
+}
+body.if-palette-varsity .price ins, body.if-palette-varsity .price ins .amount, body.if-palette-varsity .if-item__price ins { color: #eb0015; }
+body.if-palette-varsity .ux-swatches-attribute-ux_label .ux-swatch.selected { background: #f4f2e7; }
+body.if-palette-varsity .if-ship__bar { background: #f2f2f2; box-shadow: inset 0 0 0 1px #000; }
+body.if-palette-varsity .if-ship__bar span { background: #00b050; }
+body.if-palette-varsity .if-checkout { background: #ffc71f !important; }
+body.if-palette-varsity .if-wish--card { background: rgba(255, 255, 255, .92); }
+body.if-palette-varsity .if-newsletter.is-error .if-newsletter__done, body.if-palette-varsity .if-basket__error { color: #eb0015; }
+body.if-palette-varsity .if-promo { background: #002060; }
 body.if-labels-mono {
 	--if-label: "IBM Plex Mono", ui-monospace, monospace;
 }

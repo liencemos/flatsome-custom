@@ -8,8 +8,8 @@
 	wp.customize('if_color_palette', function (value) {
 		value.bind(function (to) {
 			$('body')
-				.removeClass('if-palette-stacked if-palette-agronomy')
-				.addClass('if-palette-' + (to === 'agronomy' ? 'agronomy' : 'stacked'));
+				.removeClass('if-palette-stacked if-palette-agronomy if-palette-varsity')
+				.addClass('if-palette-' + (['agronomy', 'varsity'].indexOf(to) > -1 ? to : 'stacked'));
 		});
 	});
 
