@@ -15,6 +15,8 @@ add_action(
 		}
 		if ( 'classic' === if_get_font_set() || is_customize_preview() ) {
 			$if_families[] = 'Outfit:wght@400;500;600;700';
+		}
+		if ( 'classic' === if_get_font_set() || 'saira' === if_get_label_font() || is_customize_preview() ) {
 			$if_families[] = 'Saira+Semi+Condensed:wght@500;600;700;800';
 		}
 		wp_enqueue_style( 'inkfrog-fonts', 'https://fonts.googleapis.com/css2?family=' . implode( '&family=', $if_families ) . '&display=swap', array(), null );

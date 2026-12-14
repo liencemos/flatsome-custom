@@ -24,8 +24,8 @@
 	wp.customize('if_label_font', function (value) {
 		value.bind(function (to) {
 			$('body')
-				.removeClass('if-labels-saira if-labels-mono')
-				.addClass('if-labels-' + (to === 'mono' ? 'mono' : 'saira'));
+				.removeClass('if-labels-set if-labels-saira if-labels-mono')
+				.addClass('if-labels-' + (['saira', 'mono'].indexOf(to) > -1 ? to : 'set'));
 		});
 	});
 })(jQuery);

@@ -68,6 +68,9 @@ body.if-fonts-podezzy .badge-inner, body.if-fonts-podezzy .if-badge {
 	font-family: var(--if-mono);
 	font-weight: 500;
 }
+body.if-labels-saira {
+	--if-label: "Saira Semi Condensed", "Arial Narrow", sans-serif;
+}
 body.if-labels-mono {
 	--if-label: "IBM Plex Mono", ui-monospace, monospace;
 }

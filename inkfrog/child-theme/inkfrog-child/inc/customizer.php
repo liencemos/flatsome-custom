@@ -18,8 +18,8 @@ function if_get_font_set() {
 }
 
 function if_get_label_font() {
-	$font = get_theme_mod( 'if_label_font', 'saira' );
-	return in_array( $font, array( 'saira', 'mono' ), true ) ? $font : 'saira';
+	$font = get_theme_mod( 'if_label_font', 'set' );
+	return in_array( $font, array( 'set', 'saira', 'mono' ), true ) ? $font : 'set';
 }
 
 add_action(
@@ -87,10 +87,10 @@ add_action(
 		$wp_customize->add_setting(
 			'if_label_font',
 			array(
-				'default'           => 'saira',
+				'default'           => 'set',
 				'transport'         => 'postMessage',
 				'sanitize_callback' => function ( $val ) {
-					return in_array( $val, array( 'saira', 'mono' ), true ) ? $val : 'saira';
+					return in_array( $val, array( 'set', 'saira', 'mono' ), true ) ? $val : 'set';
 				},
 			)
 		);
@@ -102,7 +102,8 @@ add_action(
 				'section' => 'inkfrog_appearance',
 				'type'    => 'radio',
 				'choices' => array(
-					'saira' => __( 'Saira Semi Condensed (mặc định)', 'inkfrog' ),
+					'set'   => __( 'Theo bộ font (mặc định)', 'inkfrog' ),
+					'saira' => __( 'Saira Semi Condensed', 'inkfrog' ),
 					'mono'  => __( 'IBM Plex Mono (nhãn kỹ thuật Agronomy)', 'inkfrog' ),
 				),
 			)
