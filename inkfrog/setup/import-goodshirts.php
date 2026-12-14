@@ -151,25 +151,35 @@ function if_gs_import( $item, $store ) {
 	$existing = array();
 	foreach ( $product->get_children() as $child_id ) {
 		$attrs = wc_get_product( $child_id )->get_attributes();
-		$existing[ ( $attrs['pa_fit'] ?? '' ) . '|' . ( $attrs['pa_color'] ?? '' ) ] = $child_id;
+		$existing[ ( $attrs['pa_fit'] ?? '' ) . '|' . ( $attrs['pa_color'] ?? '' ) . '|' . ( $attrs['pa_size'] ?? '' ) ] = $child_id;
 	}
+	// One "any size" variation per color when it offers every size at one price; otherwise one per Shopify size.
 	$keep = array();
 	foreach ( $colors as $color => $variants ) {
 		$color_slug = sanitize_title( $color );
-		$key        = 'classic|' . $color_slug;
-		$price      = (float) $variants[0]['price'];
-		$compare    = (float) $variants[0]['compare_at_price'];
-		$variation  = new WC_Product_Variation( isset( $existing[ $key ] ) ? $existing[ $key ] : 0 );
-		$variation->set_parent_id( $product_id );
-		$variation->set_attributes( array( 'pa_fit' => 'classic', 'pa_color' => $color_slug, 'pa_size' => '' ) );
-		$variation->set_regular_price( (string) ( $compare > $price ? $compare : $price ) );
-		$variation->set_sale_price( $compare > $price ? (string) $price : '' );
-		$variation->set_image_id( $color_images[ $color_slug ] );
-		$variation->set_sku( strtoupper( 'GS-' . substr( md5( $item['handle'] ), 0, 6 ) . '-' . $color_slug ) );
-		$variation->set_status( 'publish' );
-		$variation->set_manage_stock( false );
-		$variation->set_stock_status( 'instock' );
-		$keep[] = $variation->save();
+		$prices     = array_unique( array_map( function ( $v ) { return $v['price'] . '|' . $v['compare_at_price']; }, $variants ) );
+		$rows       = count( $variants ) === count( $sizes ) && 1 === count( $prices ) ? array( '' => $variants[0] ) : array();
+		if ( ! $rows ) {
+			foreach ( $variants as $variant ) {
+				$rows[ sanitize_title( $variant[ $option['Size'] ] ) ] = $variant;
+			}
+		}
+		foreach ( $rows as $size_slug => $variant ) {
+			$key       = 'classic|' . $color_slug . '|' . $size_slug;
+			$price     = (float) $variant['price'];
+			$compare   = (float) $variant['compare_at_price'];
+			$variation = new WC_Product_Variation( isset( $existing[ $key ] ) ? $existing[ $key ] : 0 );
+			$variation->set_parent_id( $product_id );
+			$variation->set_attributes( array( 'pa_fit' => 'classic', 'pa_color' => $color_slug, 'pa_size' => (string) $size_slug ) );
+			$variation->set_regular_price( (string) ( $compare > $price ? $compare : $price ) );
+			$variation->set_sale_price( $compare > $price ? (string) $price : '' );
+			$variation->set_image_id( $color_images[ $color_slug ] );
+			$variation->set_sku( strtoupper( 'GS-' . substr( md5( $item['handle'] ), 0, 6 ) . '-' . $color_slug . ( $size_slug ? '-' . $size_slug : '' ) ) );
+			$variation->set_status( 'publish' );
+			$variation->set_manage_stock( false );
+			$variation->set_stock_status( 'instock' );
+			$keep[] = $variation->save();
+		}
 	}
 	foreach ( array_diff( $existing, $keep ) as $stale_id ) {
 		wp_delete_post( $stale_id, true );
