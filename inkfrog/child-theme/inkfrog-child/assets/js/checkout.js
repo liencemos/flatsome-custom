@@ -142,6 +142,20 @@
 		updateSummaryCard();
 	});
 
+	$form.on('checkout_place_order', function () {
+		if (currentStep() !== 'payment') {
+			$wrap.find('[data-step-pane="' + currentStep() + '"] .if-co-next-btn').first().trigger('click');
+			return false;
+		}
+	});
+
+	$form.on('keydown', 'input:not([type="submit"])', function (e) {
+		if (e.key === 'Enter' && currentStep() !== 'payment') {
+			e.preventDefault();
+			$wrap.find('[data-step-pane="' + currentStep() + '"] .if-co-next-btn').first().trigger('click');
+		}
+	});
+
 	// Inline Coupon Toggle & Apply
 	$(document.body).on('click', '.if-co-coupon-toggle', function () {
 		var $box = $('.if-co-coupon-box');
