@@ -1,0 +1,20 @@
+[section padding="0px" class="if-footer"]
+[row]
+[col span="2" span__sm="6"]
+<h4>Help</h4>
+<ul class="if-footer__links"><li><a href="/contact/">Contact us</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/shipping/">Shipping &amp; delivery</a></li><li><a href="/returns/">Returns &amp; exchanges</a></li><li><a href="/size-guide/">Size guide</a></li><li><a href="/my-account/">My account</a></li></ul>
+[/col]
+[col span="2" span__sm="6"]
+<h4>Discover</h4>
+<ul class="if-footer__links"><li><a href="/shop/">All designs</a></li><li><a href="/product-category/t-shirts/">T-shirts</a></li><li><a href="/product-category/long-sleeve/">Long sleeves</a></li><li><a href="/product-category/hoodies/">Hoodies</a></li></ul>
+[/col]
+[col span="3" span__sm="12"]
+<h4>Inkfrog</h4>
+<p>Original art on apparel, printed on demand. Every piece is made just for you.</p>
+<p class="if-footer__social"><a href="#">Instagram</a> <a href="#">TikTok</a> <a href="#">Pinterest</a></p>
+[/col]
+[col span="5" span__sm="12"]
+[if_newsletter]
+[/col]
+[/row]
+[/section]

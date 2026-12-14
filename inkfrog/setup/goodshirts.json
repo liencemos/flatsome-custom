@@ -1,0 +1,34 @@
+{
+	"store": "https://thegoodshirts.com",
+	"colors": {
+		"White": "#f7f7f5",
+		"Ash": "#e4e4e0",
+		"Sport Grey": "#9d9d9b",
+		"Ice Grey": "#d6d7d2",
+		"Natural": "#eee4cf",
+		"Light Blue": "#a9d3ea",
+		"Sky": "#8fd0e8",
+		"Carolina Blue": "#7ba9d6",
+		"Royal": "#2b4fa1",
+		"Navy": "#25324f",
+		"Purple": "#4c2e74",
+		"Light Pink": "#f4c9d3",
+		"Yellow Haze": "#f0d389",
+		"Red": "#c8202f",
+		"Black": "#222222"
+	},
+	"products": [
+		{ "handle": "dog-person-its-called-a-werewolf", "tags": [ "Funny", "Animals", "Halloween" ] },
+		{ "handle": "be-the-elephant-you-wish-to-see-in-the-room", "tags": [ "Animals", "Parody" ] },
+		{ "handle": "you-should-be-allowed-to-leave-work-early-if-you-really-miss-your-cat", "tags": [ "Animals", "Work", "Cat" ] },
+		{ "handle": "youre-telling-me-a-penguin-actually-wrote-all-those-classics", "tags": [ "Animals", "Books", "Parody" ] },
+		{ "handle": "the-lion-doesn-t-concern-himself-with-credit-card-debt-backprint", "tags": [ "Animals", "Funny", "Backprint" ], "default": "Black" },
+		{ "handle": "your-20s-are-for-trying-soup-making-new-soups-and-discussing-soup-or-soup-related-topics", "tags": [ "Food", "Funny" ] },
+		{ "handle": "yeah-ive-got-adhd-always-devouring-hot-dumplings", "tags": [ "Food", "Funny" ] },
+		{ "handle": "god-i-love-new-york-where-else-in-the-world-can-you-get-a-sandwich", "tags": [ "Food", "City" ] },
+		{ "handle": "doomscrolling-probably-meant-something-a-lot-cooler-in-the-middle-ages", "tags": [ "Funny", "Retro" ] },
+		{ "handle": "i-miss-when-there-was-a-computer-room-and-it-stayed-there", "tags": [ "Retro", "Nostalgia" ] },
+		{ "handle": "the-stock-market-is-just-astrology-for-boys", "tags": [ "Funny", "Work" ] },
+		{ "handle": "dear-hackers-feel-free-to-target-my-student-loans", "tags": [ "Funny", "Tech" ], "default": "Black" }
+	]
+}

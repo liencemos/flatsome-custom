@@ -1,0 +1,7 @@
+<p class="if-policy__lead">Questions about an order, sizing or a return? Send us a message and we will reply within one business day.</p>
+[if_contact_form]
+<div class="if-contact__info">
+<div><p class="if-mega__label">Email</p><p>hello@inkfrog.test</p></div>
+<div><p class="if-mega__label">Hours</p><p>Mon–Fri, 9am–5pm ET</p></div>
+<div><p class="if-mega__label">Quick answers</p><p><a href="/shipping/">Shipping</a> · <a href="/returns/">Returns</a> · <a href="/size-guide/">Size guide</a></p></div>
+</div>

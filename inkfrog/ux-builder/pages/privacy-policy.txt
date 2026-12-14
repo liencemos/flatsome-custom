@@ -1,0 +1,13 @@
+<p class="if-policy__lead">This is a demo store. The text below is a template and needs a legal review before launch.</p>
+<h2>What we collect</h2>
+<p>When you order, we collect your name, email, shipping address and order details. Payments are processed by our payment provider; we never store full card numbers.</p>
+<h2>How we use it</h2>
+<ul>
+<li>To print, ship and support your order. Your shipping details are shared with our print-on-demand partner for fulfillment.</li>
+<li>To send order updates and, if you opt in, our newsletter. You can unsubscribe at any time.</li>
+<li>To keep the store secure and understand how it is used.</li>
+</ul>
+<h2>Cookies</h2>
+<p>We use cookies to keep your basket and wishlist, remember your login and measure site performance.</p>
+<h2>Your rights</h2>
+<p>You can ask us to access, correct or delete your personal data. <a href="/contact/">Contact us</a> and we will respond within 30 days.</p>
