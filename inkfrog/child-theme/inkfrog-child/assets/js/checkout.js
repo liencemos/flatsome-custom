@@ -150,7 +150,8 @@
 	});
 
 	$form.on('keydown', 'input:not([type="submit"])', function (e) {
-		if (e.key === 'Enter' && currentStep() !== 'payment') {
+		var composing = e.isComposing || (e.originalEvent && e.originalEvent.isComposing) || e.keyCode === 229;
+		if (e.key === 'Enter' && !composing && currentStep() !== 'payment') {
 			e.preventDefault();
 			$wrap.find('[data-step-pane="' + currentStep() + '"] .if-co-next-btn').first().trigger('click');
 		}
