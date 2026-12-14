@@ -12,6 +12,11 @@ function if_get_palette() {
 	return in_array( $palette, array( 'stacked', 'agronomy', 'varsity' ), true ) ? $palette : 'stacked';
 }
 
+function if_get_font_set() {
+	$set = get_theme_mod( 'if_font_set', 'podezzy' );
+	return in_array( $set, array( 'podezzy', 'classic' ), true ) ? $set : 'podezzy';
+}
+
 function if_get_label_font() {
 	$font = get_theme_mod( 'if_label_font', 'saira' );
 	return in_array( $font, array( 'saira', 'mono' ), true ) ? $font : 'saira';
@@ -56,6 +61,30 @@ add_action(
 		);
 
 		$wp_customize->add_setting(
+			'if_font_set',
+			array(
+				'default'           => 'podezzy',
+				'transport'         => 'postMessage',
+				'sanitize_callback' => function ( $val ) {
+					return in_array( $val, array( 'podezzy', 'classic' ), true ) ? $val : 'podezzy';
+				},
+			)
+		);
+
+		$wp_customize->add_control(
+			'if_font_set',
+			array(
+				'label'   => __( 'Bộ font (Font Set)', 'inkfrog' ),
+				'section' => 'inkfrog_appearance',
+				'type'    => 'radio',
+				'choices' => array(
+					'podezzy' => __( 'Recursive + Onest + IBM Plex Mono — Podezzy (mặc định)', 'inkfrog' ),
+					'classic' => __( 'Outfit + Saira Semi Condensed — Stacked', 'inkfrog' ),
+				),
+			)
+		);
+
+		$wp_customize->add_setting(
 			'if_label_font',
 			array(
 				'default'           => 'saira',
@@ -85,6 +114,7 @@ add_filter(
 	'body_class',
 	function ( $classes ) {
 		$classes[] = 'if-palette-' . if_get_palette();
+		$classes[] = 'if-fonts-' . if_get_font_set();
 		$classes[] = 'if-labels-' . if_get_label_font();
 		return $classes;
 	}

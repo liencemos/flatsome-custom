@@ -43,6 +43,31 @@ body.if-palette-varsity .if-wish--card { background: rgba(255, 255, 255, .92); }
 body.if-palette-varsity .if-newsletter.is-error .if-newsletter__done, body.if-palette-varsity .if-basket__error { color: #eb0015; }
 body.if-palette-varsity .if-promo { background: #002060; }
 body.if-palette-varsity { --if-error: #eb0015; }
+body.if-fonts-podezzy {
+	--if-body: "Onest", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+	--if-label: "Recursive", "Helvetica Neue", Arial, sans-serif;
+	--if-mono: "IBM Plex Mono", ui-monospace, monospace;
+	font-variation-settings: "CASL" 1;
+}
+body.if-fonts-podezzy h1, body.if-fonts-podezzy h2, body.if-fonts-podezzy h3,
+body.if-fonts-podezzy h4, body.if-fonts-podezzy h5, body.if-fonts-podezzy h6,
+body.if-fonts-podezzy .heading-font, body.if-fonts-podezzy .section-title,
+body.if-fonts-podezzy .product-info .product-title,
+body.if-fonts-podezzy .if-plp-head h1,
+body.if-fonts-podezzy .if-heading h2,
+body.if-fonts-podezzy .if-hero .text-box h1, body.if-fonts-podezzy .if-hero .text-box h2 {
+	font-family: "Recursive", Georgia, serif;
+	font-weight: 800;
+	letter-spacing: -.02em;
+}
+body.if-fonts-podezzy .if-eyebrow, body.if-fonts-podezzy .if-card-type,
+body.if-fonts-podezzy .if-mega__label, body.if-fonts-podezzy .if-hero__eyebrow,
+body.if-fonts-podezzy .if-plp-head p, body.if-fonts-podezzy .woocommerce-result-count,
+body.if-fonts-podezzy .breadcrumbs, body.if-fonts-podezzy th,
+body.if-fonts-podezzy .badge-inner, body.if-fonts-podezzy .if-badge {
+	font-family: var(--if-mono);
+	font-weight: 500;
+}
 body.if-labels-mono {
 	--if-label: "IBM Plex Mono", ui-monospace, monospace;
 }

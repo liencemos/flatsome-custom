@@ -13,6 +13,14 @@
 		});
 	});
 
+	wp.customize('if_font_set', function (value) {
+		value.bind(function (to) {
+			$('body')
+				.removeClass('if-fonts-podezzy if-fonts-classic')
+				.addClass('if-fonts-' + (to === 'classic' ? 'classic' : 'podezzy'));
+		});
+	});
+
 	wp.customize('if_label_font', function (value) {
 		value.bind(function (to) {
 			$('body')
