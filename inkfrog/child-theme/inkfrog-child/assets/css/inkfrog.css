@@ -97,6 +97,8 @@ input[type=text], input[type=email], input[type=search], input[type=tel], input[
 .badge-container .badge-inner, .badge-inner.on-sale, .badge-inner.new-bubble { background: var(--if-yellow) !important; color: var(--if-ink) !important; border: 0; border-radius: 0 !important; font-family: var(--if-label); font-weight: 700; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 4px 8px; height: auto; width: auto; min-width: 0; line-height: 1.2; }
 .badge-container .badge-inner::before, .badge-container .badge-inner::after { display: none; }
 .ux-swatches-in-loop .ux-swatch { border-radius: 50%; }
+.ux-swatches-in-loop .ux-swatch.ux-swatch--image { width: 32px; height: 32px; min-width: 32px; padding: 0; border-radius: 2px; overflow: hidden; background: var(--if-card); }
+.ux-swatches-in-loop .ux-swatch--image .ux-swatch__img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
 
 /* Lined product grid (shop + homepage) */
 .if-lined.row, .shop-container .products.row { margin: 0 auto !important; max-width: 1370px; border-top: 1px solid var(--if-line); border-left: 1px solid var(--if-line); }

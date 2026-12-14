@@ -430,6 +430,11 @@ $attr_ids = array(
 	'size'   => if_seed_attribute( 'Size', 'size', 'ux_label' ),
 );
 
+// Color swatches show each color's variation mockup (Flatsome "Use variation images?").
+$color_swatch_options                            = (array) get_option( 'flatsome_product_attribute-' . $attr_ids['color'], array() );
+$color_swatch_options['swatch_variation_images'] = true;
+update_option( 'flatsome_product_attribute-' . $attr_ids['color'], $color_swatch_options );
+
 $order = 0;
 $fit_names = array();
 foreach ( $if_catalog['fits'] as $fits ) {
