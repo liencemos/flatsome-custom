@@ -324,10 +324,12 @@ function if_seed_settings() {
 }
 
 function if_seed_theme_mods( $color_attr_id, $footer_block ) {
+	if ( ! get_theme_mod( 'if_color_palette' ) ) {
+		set_theme_mod( 'if_color_palette', 'varsity' );
+	}
 	// Mark Flatsome options as initialized so the first admin visit does not reset these mods to defaults.
 	set_theme_mod( 'smof_init', gmdate( 'r' ) );
 	$mods = array(
-		'if_color_palette'                  => 'varsity',
 		'color_primary'                     => '#fc6b38',
 		'color_secondary'                   => '#000000',
 		'color_success'                     => '#000000',
