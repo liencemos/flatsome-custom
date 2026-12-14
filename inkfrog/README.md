@@ -37,6 +37,10 @@ Requires the `~/wp-local` Docker stack (`docker compose up -d`, site at http://l
 
 The script is idempotent: rerun it after editing the catalog, theme or content.
 
+## Importing designs from thegoodshirts.com
+
+`bash setup/import-goodshirts.sh` (after `setup.sh`) imports the designs listed in `setup/goodshirts.json` from the owner's Shopify store, using its public product JSON (`/products/<handle>.json`). Each design becomes a T-Shirt with one **Classic** fit at the Shopify price, the Shopify colors (swatch colors in `goodshirts.json`) and sizes, the Shopify mockup for each color, and other photos (e.g. back prints) in the gallery. Images are downloaded into the Media Library at import time and are not stored in this repo. Rerunning updates the products in place; add or remove handles in `goodshirts.json` to change the selection.
+
 ## Connecting a real POD provider
 
 Mockups and products here are placeholders. To fulfill real orders the site must be public over HTTPS with "Post name" permalinks.
