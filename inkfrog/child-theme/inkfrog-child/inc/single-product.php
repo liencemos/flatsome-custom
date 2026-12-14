@@ -525,6 +525,13 @@ function if_pdp_reviews_html() {
 				</div>
 			<?php endif; ?>
 
+			<?php
+			$pending = isset( $_GET['unapproved'] ) && wp_get_unapproved_comment_author_email() ? get_comment( absint( $_GET['unapproved'] ) ) : null; // phpcs:ignore WordPress.Security.NonceVerification
+			if ( $pending && (int) $pending->comment_post_ID === $product_id && '0' === $pending->comment_approved ) :
+				?>
+				<p class="woocommerce-info if-rv__pending"><?php esc_html_e( 'Thanks! Your review is awaiting approval.', 'inkfrog' ); ?></p>
+			<?php endif; ?>
+
 			<div class="if-rv__form-wrap" data-if-rv-form hidden>
 				<?php comments_template(); ?>
 			</div>
