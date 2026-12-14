@@ -128,3 +128,14 @@ add_action(
 		delete_transient( 'if_cimg_' . (int) $post_id );
 	}
 );
+foreach ( array( 'woocommerce_new_product_variation', 'woocommerce_update_product_variation' ) as $if_hook ) {
+	add_action(
+		$if_hook,
+		function ( $variation_id ) {
+			$parent_id = wp_get_post_parent_id( $variation_id );
+			if ( $parent_id ) {
+				delete_transient( 'if_cimg_' . (int) $parent_id );
+			}
+		}
+	);
+}
