@@ -165,7 +165,8 @@
 			url: window.wc_checkout_params.wc_ajax_url.toString().replace('%%endpoint%%', 'apply_coupon'),
 			data: {
 				security: window.wc_checkout_params.apply_coupon_nonce,
-				coupon_code: code
+				coupon_code: code,
+				billing_email: $form.find('input[name="billing_email"]').val()
 			}
 		}).done(function (res) {
 			$notices.html(res);
