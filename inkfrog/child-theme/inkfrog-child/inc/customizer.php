@@ -1,0 +1,103 @@
+<?php
+/**
+ * WP Customizer controls for Inkfrog color palette & label typography.
+ *
+ * @package inkfrog
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+function if_get_palette() {
+	$palette = get_theme_mod( 'if_color_palette', 'stacked' );
+	return in_array( $palette, array( 'stacked', 'agronomy' ), true ) ? $palette : 'stacked';
+}
+
+function if_get_label_font() {
+	$font = get_theme_mod( 'if_label_font', 'saira' );
+	return in_array( $font, array( 'saira', 'mono' ), true ) ? $font : 'saira';
+}
+
+add_action(
+	'customize_register',
+	function ( $wp_customize ) {
+		$wp_customize->add_section(
+			'inkfrog_appearance',
+			array(
+				'title'       => __( 'Inkfrog: Bảng màu & Phong cách', 'inkfrog' ),
+				'description' => __( 'Chuyển nhanh bảng màu toàn trang giữa bản Kem/Cam (Stacked Store) và Trắng/Xanh (Agronomy Workshop).', 'inkfrog' ),
+				'priority'    => 25,
+			)
+		);
+
+		$wp_customize->add_setting(
+			'if_color_palette',
+			array(
+				'default'           => 'stacked',
+				'transport'         => 'postMessage',
+				'sanitize_callback' => function ( $val ) {
+					return in_array( $val, array( 'stacked', 'agronomy' ), true ) ? $val : 'stacked';
+				},
+			)
+		);
+
+		$wp_customize->add_control(
+			'if_color_palette',
+			array(
+				'label'       => __( 'Bảng màu (Color Palette)', 'inkfrog' ),
+				'description' => __( 'Kem/Cam: #f5f0e4 · #ede2cc · #fc6b38 | Trắng/Xanh: #ffffff · #eeede8 · #0076ff', 'inkfrog' ),
+				'section'     => 'inkfrog_appearance',
+				'type'        => 'radio',
+				'choices'     => array(
+					'stacked'  => __( 'Kem / Cam — Stacked Store (mặc định)', 'inkfrog' ),
+					'agronomy' => __( 'Trắng / Xanh — Agronomy Workshop (tối giản)', 'inkfrog' ),
+				),
+			)
+		);
+
+		$wp_customize->add_setting(
+			'if_label_font',
+			array(
+				'default'           => 'saira',
+				'transport'         => 'postMessage',
+				'sanitize_callback' => function ( $val ) {
+					return in_array( $val, array( 'saira', 'mono' ), true ) ? $val : 'saira';
+				},
+			)
+		);
+
+		$wp_customize->add_control(
+			'if_label_font',
+			array(
+				'label'   => __( 'Font nhãn & nút (Label Typography)', 'inkfrog' ),
+				'section' => 'inkfrog_appearance',
+				'type'    => 'radio',
+				'choices' => array(
+					'saira' => __( 'Saira Semi Condensed (mặc định)', 'inkfrog' ),
+					'mono'  => __( 'IBM Plex Mono (nhãn kỹ thuật Agronomy)', 'inkfrog' ),
+				),
+			)
+		);
+	}
+);
+
+add_filter(
+	'body_class',
+	function ( $classes ) {
+		$classes[] = 'if-palette-' . if_get_palette();
+		$classes[] = 'if-labels-' . if_get_label_font();
+		return $classes;
+	}
+);
+
+add_action(
+	'customize_preview_init',
+	function () {
+		wp_enqueue_script(
+			'inkfrog-customizer-preview',
+			IF_CHILD_URL . '/assets/js/customizer-preview.js',
+			array( 'customize-preview', 'jquery' ),
+			(string) filemtime( IF_CHILD_DIR . '/assets/js/customizer-preview.js' ),
+			true
+		);
+	}
+);

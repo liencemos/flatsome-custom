@@ -11,7 +11,7 @@
 [/row]
 [row class="if-compact-below" width="custom" custom_width="1240px" h_align="center"]
 [col span__sm="12"]
-[if_pdp_reviews]
 [ux_product_related]
+[if_pdp_reviews]
 [/col]
 [/row]

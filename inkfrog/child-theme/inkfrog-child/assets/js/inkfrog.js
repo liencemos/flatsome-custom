@@ -1,12 +1,10 @@
-/* Inkfrog product page: fit pricing, color mockup swap, selected-option labels. */
+/* Inkfrog product page: fit/default pricing, color mockup swap, live ATC total, Design Group color persistence (direct links), compact Merchzine reviews. */
 (function ($) {
 	'use strict';
 
 	var dataEl = document.getElementById('if-product-data');
-	if (!dataEl) return;
-	var data = JSON.parse(dataEl.textContent);
+	var data = dataEl ? JSON.parse(dataEl.textContent) : { fits: {}, colors: {}, basePrice: 0, currency: '$' };
 	var $form = $('form.variations_form');
-	if (!$form.length) return;
 
 	function setAttr($el, name, value) {
 		if (!$el.length || value === undefined) return;
@@ -14,8 +12,14 @@
 		if ($el.attr('data-o_' + name) !== undefined) $el.attr('data-o_' + name, value);
 	}
 
+	function getColorSelect() {
+		var $sel = $form.find('select[name="attribute_pa_color"]');
+		if (!$sel.length) $sel = $form.find('select[name="attribute_color"]');
+		return $sel;
+	}
+
 	function applyColor(slug) {
-		var img = data.colors[slug];
+		var img = slug && data.colors ? data.colors[slug] : null;
 		if (!img) return;
 		var $gallery = $('.product-gallery, .woocommerce-product-gallery').first();
 		var $main = $gallery.find('.woocommerce-product-gallery__image').first();
@@ -31,7 +35,7 @@
 	}
 
 	function applyFit(slug) {
-		var fit = data.fits[slug];
+		var fit = slug && data.fits ? data.fits[slug] : null;
 		if (!fit) return;
 		var $box = $('[data-if-price]');
 		$box.find('.if-price__now').text(fit.price);
@@ -55,18 +59,160 @@
 		});
 	}
 
-	function sync() {
-		// Run after WooCommerce resets/updates the gallery for the current selection.
-		setTimeout(function () {
-			applyColor($form.find('select[name="attribute_pa_color"]').val());
-			applyFit($form.find('select[name="attribute_pa_fit"]').val());
-			labelSelection();
-		}, 0);
+	function formatMoney(amount) {
+		if (typeof window.ifMoney === 'function') return window.ifMoney(amount);
+		var cur = data.currency || '$';
+		return cur + (parseFloat(amount) || 0).toFixed(2);
 	}
 
-	$form.on('woocommerce_variation_has_changed found_variation reset_data change', 'select', sync);
-	$form.on('woocommerce_variation_has_changed found_variation reset_data', sync);
-	sync();
+	if ($form.length) {
+		var sync = function () {
+			setTimeout(function () {
+				applyColor(getColorSelect().val());
+				applyFit($form.find('select[name="attribute_pa_fit"]').val());
+				labelSelection();
+			}, 0);
+		};
+
+		$form.on('found_variation', function (e, variation) {
+			if (variation && typeof variation.display_price === 'number') {
+				var $box = $('[data-if-price]');
+				$box.find('.if-price__now').text(formatMoney(variation.display_price));
+				if (variation.display_regular_price > variation.display_price) {
+					var off = Math.round(((variation.display_regular_price - variation.display_price) / variation.display_regular_price) * 100);
+					$box.find('[data-if-off]').text(off);
+					$box.find('.if-badge').prop('hidden', false);
+					$('.if-was').prop('hidden', false).find('del').text(formatMoney(variation.display_regular_price));
+					$('[data-if-save]').text(formatMoney(variation.display_regular_price - variation.display_price));
+				} else {
+					$box.find('.if-badge').prop('hidden', true);
+					$('.if-was').prop('hidden', true);
+				}
+			}
+			sync();
+		});
+
+		$form.on('reset_data', sync);
+		$form.on('woocommerce_variation_has_changed change', 'select', sync);
+		sync();
+	}
+
+	/* Keep selected color (?color=...) when navigating Gender/Fit Design Group links (direct navigation, no AJAX). */
+	$(document).on('click', '.if-dg [data-if-dg-link]', function () {
+		var colorVal = getColorSelect().val();
+		if (!colorVal || !this.href) return;
+		try {
+			var u = new URL(this.href, window.location.origin);
+			u.searchParams.set('color', colorVal);
+			this.href = u.toString();
+		} catch (err) { /* ignore invalid URL */ }
+	});
+
+	/* Compact Merchzine-style PDP Reviews interactivity. */
+	var $rv = $('[data-if-reviews]');
+	if ($rv.length) {
+		var $starBtns = $rv.find('.if-rv__star-btn');
+		var $formWrap = $rv.find('[data-if-rv-form]');
+		var $filterBar = $rv.find('[data-if-rv-filterbar]');
+		var $filterLabel = $rv.find('[data-if-rv-filterlabel]');
+		var $items = $rv.find('.if-rv__item');
+		var $emptyMsg = $rv.find('[data-if-rv-empty]');
+		var activeFilter = 'all';
+
+		function lightStars(n) {
+			$starBtns.each(function () {
+				$(this).toggleClass('is-lit', parseInt($(this).data('if-rate'), 10) <= n);
+			});
+		}
+
+		$starBtns.on('mouseenter focus', function () {
+			lightStars(parseInt($(this).data('if-rate'), 10));
+		});
+		$rv.find('.if-rv__star-boxes').on('mouseleave', function () {
+			var chosen = parseInt($formWrap.find('select#rating').val(), 10) || 0;
+			lightStars(chosen);
+		});
+		$starBtns.on('click', function () {
+			var r = parseInt($(this).data('if-rate'), 10);
+			lightStars(r);
+			$formWrap.prop('hidden', false);
+			var $wcStar = $formWrap.find('.stars a.star-' + r);
+			if ($wcStar.length) {
+				$wcStar.trigger('click');
+			} else {
+				$formWrap.find('select#rating').val(String(r)).trigger('change');
+			}
+			var $ta = $formWrap.find('textarea#comment');
+			if ($ta.length) {
+				$('html, body').animate({ scrollTop: $formWrap.offset().top - 100 }, 260);
+				$ta.trigger('focus');
+			}
+		});
+
+		function applyFilter(key) {
+			activeFilter = (activeFilter === String(key) && key !== 'all') ? 'all' : String(key);
+			$rv.find('[data-if-rv-filter]').each(function () {
+				var k = String($(this).data('if-rv-filter'));
+				var on = k === activeFilter && activeFilter !== 'all';
+				$(this).toggleClass('is-active', on).attr('aria-pressed', on ? 'true' : 'false');
+			});
+
+			var shown = 0;
+			$items.each(function () {
+				var rating = parseInt($(this).data('rating'), 10);
+				var match = true;
+				if (activeFilter === 'favorable') match = rating >= 4;
+				else if (activeFilter === 'critical') match = rating <= 3;
+				else if (activeFilter !== 'all') match = rating === parseInt(activeFilter, 10);
+				$(this).prop('hidden', !match);
+				if (match) shown++;
+			});
+
+			if (activeFilter === 'all') {
+				$filterBar.prop('hidden', true);
+			} else {
+				var label = activeFilter === 'favorable'
+					? 'Showing 5★ and 4★ reviews (' + shown + ')'
+					: activeFilter === 'critical'
+						? 'Showing 3★, 2★ and 1★ reviews (' + shown + ')'
+						: 'Showing ' + activeFilter + '★ reviews (' + shown + ')';
+				$filterLabel.text(label);
+				$filterBar.prop('hidden', false);
+			}
+			$emptyMsg.prop('hidden', shown > 0);
+		}
+
+		$rv.on('click', '[data-if-rv-filter]', function () {
+			applyFilter($(this).data('if-rv-filter'));
+		});
+
+		$rv.on('click', '.if-rv__toggle-full', function () {
+			var $btn = $(this);
+			var $body = $btn.siblings('.if-rv__feat-body');
+			var expanded = $btn.data('expanded') === true;
+			$body.text(expanded ? $body.data('short') : $body.data('full'));
+			$btn.text(expanded ? 'Show Full Review' : 'Show Less').data('expanded', !expanded);
+		});
+
+		$rv.find('[data-if-helpful]').each(function () {
+			var $btn = $(this);
+			var id = $btn.data('if-helpful');
+			var storeKey = 'if_rv_help_' + id;
+			try {
+				if (window.localStorage && localStorage.getItem(storeKey)) {
+					$btn.addClass('is-voted').find('[data-count]').text('1');
+				}
+			} catch (err) { /* ignore storage errors */ }
+			$btn.on('click', function () {
+				if ($btn.hasClass('is-voted')) return;
+				var c = parseInt($btn.find('[data-count]').text(), 10) || 0;
+				$btn.addClass('is-voted').find('[data-count]').text(String(c + 1));
+				try {
+					if (window.localStorage) localStorage.setItem(storeKey, '1');
+				} catch (err) { /* ignore storage errors */ }
+			});
+		});
+	}
 })(jQuery);
 
 /* Native sticky header: give Flatsome scrolls, anchors and WooCommerce notices the pinned header's height. */
@@ -131,7 +277,9 @@ window.ifMoney = function (amount) {
 		var fit = data.fits[$form.find('select[name="attribute_pa_fit"]').val()];
 		if (fit) return fit.amount;
 		var simple = parseFloat($form.data('if-price'));
-		return isNaN(simple) ? null : simple;
+		if (!isNaN(simple)) return simple;
+		var base = parseFloat(data.basePrice);
+		return !isNaN(base) && base > 0 ? base : null;
 	}
 
 	function update() {

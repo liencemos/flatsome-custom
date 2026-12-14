@@ -20,6 +20,9 @@ add_shortcode(
 		woocommerce_template_single_title();
 		if_pdp_byline();
 		if_pdp_price();
+		if ( function_exists( 'if_dg_render_switcher' ) ) {
+			if_dg_render_switcher();
+		}
 		return ob_get_clean();
 	}
 );
