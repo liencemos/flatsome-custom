@@ -81,11 +81,16 @@ defined( 'ABSPATH' ) || exit;
 				<td>
 					<?php
 					$packages = WC()->shipping()->get_packages();
-					$chosen   = WC()->session->get( 'chosen_shipping_methods' );
+					$chosen   = (array) WC()->session->get( 'chosen_shipping_methods' );
 					$label    = __( 'Calculated at next step', 'inkfrog' );
-					if ( ! empty( $packages[0]['rates'] ) && ! empty( $chosen[0] ) && isset( $packages[0]['rates'][ $chosen[0] ] ) ) {
-						$rate  = $packages[0]['rates'][ $chosen[0] ];
-						$label = $rate->get_cost() > 0 ? wc_price( $rate->get_cost() ) : __( 'Free', 'inkfrog' );
+					$all_set  = ! empty( $packages );
+					foreach ( $packages as $i => $package ) {
+						if ( empty( $chosen[ $i ] ) || ! isset( $package['rates'][ $chosen[ $i ] ] ) ) {
+							$all_set = false;
+						}
+					}
+					if ( $all_set ) {
+						$label = WC()->cart->get_cart_shipping_total();
 					}
 					echo wp_kses_post( $label );
 					?>
