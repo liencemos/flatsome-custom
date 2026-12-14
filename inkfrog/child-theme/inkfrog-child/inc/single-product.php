@@ -144,6 +144,10 @@ add_filter(
 				}
 			}
 		}
+		// Keep the product's default attributes (WooCommerce only resolves them after this filter).
+		if ( empty( $args['selected'] ) && ! empty( $args['product'] ) && ! isset( $_REQUEST[ 'attribute_' . sanitize_title( $attr ) ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			$args['selected'] = $args['product']->get_variation_default_attribute( $attr );
+		}
 		// Auto-select default variation when none is chosen so Add to Basket is ready immediately.
 		if ( empty( $args['selected'] ) && ! empty( $args['options'] ) && is_array( $args['options'] ) ) {
 			if ( in_array( $attr, array( 'pa_size', 'size' ), true ) ) {
